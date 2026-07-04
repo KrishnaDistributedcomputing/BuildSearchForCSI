@@ -1,0 +1,2393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Entity Researcher</title>
+  <script defer src="./assets/static-routes.js"></script>
+  <style>
+    :root{
+      --bg:#f4f7fb;--card:#fff;--ink:#172033;--muted:#64748b;--line:#dbe4f0;--blue:#2563eb;--navy:#0f172a;--green:#16a34a;--amber:#d97706;--red:#dc2626;
+    }
+    *{box-sizing:border-box} body{margin:0;font-family:Segoe UI,Arial,sans-serif;background:linear-gradient(180deg,#eef4ff,var(--bg));color:var(--ink)}
+    .wrap{max-width:1180px;margin:0 auto;padding:28px 18px 60px}.hero{background:linear-gradient(135deg,#0f172a,#1d4ed8 70%,#0891b2);color:#fff;border-radius:24px;padding:30px;box-shadow:0 24px 54px rgba(15,23,42,.22)}
+    .topnav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+    .topnav .brand{font-weight:900;letter-spacing:0;color:#0f172a;font-size:15px}
+    .beta-edition-banner{position:relative;isolation:isolate;overflow:hidden;min-height:260px;margin:0 0 18px;padding:56px 18px 48px;background:radial-gradient(circle at 12% 12%,rgba(45,156,255,.42),transparent 28%),radial-gradient(circle at 92% 32%,rgba(39,126,255,.3),transparent 24%),linear-gradient(135deg,#030b16 0%,#071426 48%,#020712 100%);color:#fff;text-align:center;box-shadow:0 24px 60px rgba(2,7,18,.38)}.beta-edition-banner::before{content:"";position:absolute;left:-8%;top:-48%;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(75,169,255,.9) 0 1px,transparent 2px);background-size:22px 22px;border:1px solid rgba(80,168,255,.26);box-shadow:0 0 80px rgba(38,132,255,.25);opacity:.68}.beta-edition-banner::after{content:"";position:absolute;right:-6%;top:0;width:340px;height:100%;background:linear-gradient(120deg,transparent 18%,rgba(84,151,255,.18) 19%,transparent 21%,transparent 48%,rgba(84,151,255,.34) 49%,transparent 52%),radial-gradient(circle at 82% 44%,rgba(67,163,255,.65),transparent 18%);clip-path:polygon(28% 0,100% 0,78% 100%,4% 100%);opacity:.85}.beta-edition-banner .wave{position:absolute;left:0;right:0;bottom:-18px;height:110px;background:repeating-radial-gradient(ellipse at 48% 100%,rgba(35,132,255,.45) 0 1px,transparent 2px 11px);filter:drop-shadow(0 0 18px rgba(30,136,255,.55));opacity:.7;transform:skewY(-5deg)}.beta-edition-banner .beta-copy{position:relative;z-index:1;max-width:920px;margin:0 auto}.beta-edition-banner .eyebrow{display:flex;align-items:center;justify-content:center;gap:22px;margin:0 0 12px;color:#d7e7ff;font-size:clamp(18px,3vw,34px);font-weight:700;letter-spacing:.34em;text-transform:uppercase;text-shadow:0 0 18px rgba(93,170,255,.65)}.beta-edition-banner .eyebrow::before,.beta-edition-banner .eyebrow::after{content:"";width:92px;height:2px;background:linear-gradient(90deg,transparent,#3aa0ff);box-shadow:0 0 12px #3aa0ff}.beta-edition-banner .eyebrow::after{background:linear-gradient(90deg,#3aa0ff,transparent)}.beta-edition-banner h1{margin:0;font-family:Georgia,"Times New Roman",serif;font-size:clamp(56px,11vw,132px);line-height:.9;letter-spacing:.01em;color:#f8fbff;text-shadow:0 2px 0 #aab6c6,0 0 34px rgba(74,158,255,.44)}.beta-edition-banner .cube{display:inline-grid;place-items:center;margin-top:26px;width:44px;height:44px;border:1px solid rgba(201,223,255,.58);transform:rotate(30deg);box-shadow:0 0 18px rgba(58,160,255,.5)}.beta-edition-banner .cube span{width:18px;height:18px;background:#2f8cff;box-shadow:0 0 16px rgba(58,160,255,.95)}@media(max-width:640px){.beta-edition-banner{min-height:210px;padding:40px 14px 38px}.beta-edition-banner .eyebrow{gap:12px;letter-spacing:.18em}.beta-edition-banner .eyebrow::before,.beta-edition-banner .eyebrow::after{width:42px}.beta-edition-banner::before{width:260px;height:260px}.beta-edition-banner::after{width:190px;opacity:.5}}
+    .topnav .navlinks{display:flex;align-items:center;gap:10px}
+    .topnav .navgroup{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;padding:5px;border:1px solid #e2ece7;border-radius:16px;background:rgba(255,255,255,.42)}
+    .topnav .navgroup-label{padding:0 4px;color:#62726f;font-size:10px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+    .topnav .navlink{padding:7px 14px;border-radius:999px;font-size:13px;font-weight:700;text-decoration:none;color:#334155;border:1px solid #e2e8f0;background:#fff}
+    .topnav .navlink:hover{border-color:#93c5fd;color:#1d4ed8}
+    .topnav .navlink.active{background:#1d4ed8;color:#fff;border-color:#1d4ed8}
+    body.researching .topnav .navlink:not(.active){opacity:.55;cursor:not-allowed}
+    .progress{margin:14px 0 0;padding:16px;border:1px solid #e2e8f0;border-radius:16px;background:#fff;box-shadow:0 10px 26px rgba(15,23,42,.06)}
+    .progress.hidden{display:none}
+    .progress-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+    .spinner{width:18px;height:18px;border-radius:50%;border:3px solid #dbeafe;border-top-color:#1d4ed8;animation:spin 1s linear infinite;flex:0 0 auto}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    .progress-title{font-weight:800;color:#0f172a;font-size:14px}
+    .progress-elapsed{margin-left:auto;font-size:12px;font-weight:800;color:#64748b;font-variant-numeric:tabular-nums}
+    .steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}
+    .steps li{display:flex;align-items:center;gap:9px;font-size:13px;color:#94a3b8;transition:color .3s}
+    .steps li .dot{width:14px;height:14px;border-radius:50%;border:2px solid #cbd5e1;flex:0 0 auto;position:relative}
+    .steps li.active{color:#1d4ed8;font-weight:700}
+    .steps li.active .dot{border-color:#1d4ed8}
+    .steps li.active .dot::after{content:"";position:absolute;inset:2px;border-radius:50%;background:#1d4ed8;animation:pulse 1s ease-in-out infinite}
+    .steps li.done{color:#16a34a}
+    .steps li.done .dot{border-color:#16a34a;background:#16a34a}
+    .steps li.done .dot::after{content:"\2713";position:absolute;inset:-3px 0 0;color:#fff;font-size:10px;text-align:center;font-weight:900}
+    @keyframes pulse{0%,100%{opacity:.4}50%{opacity:1}}
+    .factbox{margin-top:14px;padding:12px 14px;border-radius:12px;background:linear-gradient(135deg,#eff6ff,#f0fdfa);border:1px solid #dbeafe}
+      .factbox .fk{font-size:11px;font-weight:900;letter-spacing:.05em;text-transform:uppercase;color:#0891b2}
+    .factbox .ft{margin-top:4px;font-size:13px;line-height:1.55;color:#0f172a;min-height:38px;transition:opacity .2s ease}
+    /* Main-page building showcase */
+    .showcase{padding:30px}
+    .sc-head{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+    .sc-head .spinner{width:22px;height:22px}
+    .sc-head .t{font-size:18px;font-weight:900;color:#0f172a}
+    .sc-head .t small{display:block;font-size:12px;font-weight:700;color:#64748b;margin-top:2px}
+    .sc-fact{position:relative;padding:22px 24px;border-radius:18px;background:linear-gradient(135deg,#1e3a8a,#0e7490);color:#fff;box-shadow:0 16px 36px rgba(15,23,42,.18);overflow:hidden}
+    .sc-fact .fk{font-size:11px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:#a5f3fc}
+    .sc-fact .ft{margin-top:8px;font-size:18px;line-height:1.55;font-weight:600;min-height:56px;transition:opacity .25s ease}
+    .live-graph{position:relative;margin:18px 0 0;padding:18px;border:1px solid #d8e7df;border-radius:20px;background:linear-gradient(135deg,#fffaf2,#edf7f4);overflow:hidden}
+    .live-graph::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(23,100,107,.08),transparent);transform:translateX(-100%);animation:sweep 3.8s linear infinite}
+    @keyframes sweep{to{transform:translateX(100%)}}
+    .graph-head{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;z-index:1}.graph-head strong{display:block;color:#10231f;font-size:17px}.graph-head span{font-size:12px;font-weight:900;color:#17646b;text-transform:uppercase;letter-spacing:.05em}.graph-count{padding:6px 9px;border:1px solid #bdd4ca;border-radius:999px;background:#fff;color:#173f45!important;white-space:nowrap}
+    .graph-lane{position:relative;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:10px;z-index:1}.graph-lane::before{content:"";position:absolute;left:4%;right:4%;top:28px;height:3px;background:#c8dad1;border-radius:999px}.graph-node{position:relative;min-height:108px;padding:0 6px 8px;text-align:center}.graph-dot{position:relative;z-index:2;width:28px;height:28px;margin:0 auto 9px;border-radius:50%;border:3px solid #bfd3ca;background:#fff;box-shadow:0 0 0 6px rgba(255,255,255,.7)}.graph-node.active .graph-dot{border-color:#17646b;background:#17646b;box-shadow:0 0 0 7px rgba(23,100,107,.16)}.graph-node.done .graph-dot{border-color:#16835d;background:#16835d}.graph-node.done .graph-dot::after{content:"\2713";position:absolute;inset:1px 0 0;color:#fff;font-size:13px;font-weight:900}.graph-node.active .graph-dot::after{content:"";position:absolute;inset:5px;border-radius:50%;background:#fff;animation:pulse 1s ease-in-out infinite}.graph-node b{display:block;color:#10231f;font-size:12px;line-height:1.2}.graph-node small{display:block;margin-top:4px;color:#62726f;font-size:10px;line-height:1.25;font-weight:700}.packet{position:absolute;z-index:3;top:30px;left:4%;width:12px;height:12px;border-radius:50%;background:#d49747;box-shadow:0 0 0 7px rgba(212,151,71,.18),0 0 18px rgba(212,151,71,.7);animation:packetMove 9s linear infinite}@keyframes packetMove{to{left:95%}}
+    .graph-metrics{position:relative;z-index:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}.graph-metric{padding:10px;border:1px solid #d8e7df;border-radius:14px;background:#fff}.graph-metric span{display:block;font-size:10px;font-weight:900;text-transform:uppercase;color:#62726f}.graph-metric b{display:block;margin-top:3px;color:#10231f;font-size:13px}.knowledge-strip{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.knowledge-strip span{padding:6px 9px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.14);color:#e8f6f3;font-size:11px;font-weight:900}
+    .sc-news{margin-top:22px}
+    .sc-news h3{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px;font-weight:900;letter-spacing:.04em;text-transform:uppercase;color:#0e7490;margin:0 0 12px}
+    .sc-news h3 .live{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:900;color:#dc2626;text-transform:uppercase}
+    .sc-news h3 .live::before{content:"";width:8px;height:8px;border-radius:50%;background:#dc2626;animation:pulse 1.2s ease-in-out infinite}
+    .sc-news h3 .fresh{margin-left:auto;font-size:10px;font-weight:800;letter-spacing:0;text-transform:none;color:#64748b}
+    .news-list{display:flex;flex-direction:column;gap:10px}
+    .news-item{display:block;padding:13px 15px;border:1px solid #e2e8f0;border-radius:13px;background:#fff;text-decoration:none;transition:transform .15s,box-shadow .15s,border-color .15s}
+    .news-item:hover{transform:translateY(-1px);box-shadow:0 10px 22px rgba(15,23,42,.08);border-color:#bae6fd}
+    .news-item .nt{font-size:14px;font-weight:700;color:#0f172a;line-height:1.45}
+    .news-item .nm{margin-top:5px;font-size:12px;color:#64748b;display:flex;gap:8px;flex-wrap:wrap}
+    .news-item .nm .src{font-weight:800;color:#0e7490}
+    .news-skel{height:60px;border-radius:13px;background:linear-gradient(90deg,#f1f5f9 25%,#e2e8f0 37%,#f1f5f9 63%);background-size:400% 100%;animation:shimmer 1.4s ease infinite}
+    @keyframes shimmer{0%{background-position:100% 0}100%{background-position:-100% 0}}
+    h1{margin:0 0 10px;font-size:34px;letter-spacing:0}.hero p{margin:0;color:#dbeafe;line-height:1.6;max-width:900px}.grid{display:grid;grid-template-columns:360px minmax(0,1fr);gap:18px;margin-top:18px}.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 12px 28px rgba(15,23,42,.07)}
+    label{display:block;font-size:12px;font-weight:800;color:#334155;text-transform:uppercase;letter-spacing:.06em;margin:14px 0 6px} input,textarea,select{width:100%;border:1px solid #cbd5e1;border-radius:12px;padding:11px 12px;font:inherit;color:var(--ink);background:#fff} textarea{min-height:130px;resize:vertical}.hint{font-size:12px;color:var(--muted);line-height:1.45;margin-top:6px}.share-url{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px;margin-top:9px;padding:7px;border:1px solid #bdd4ca;border-radius:12px;background:#f3faf6}.share-url input{min-height:32px;padding:7px 9px;border:0;background:transparent;color:#17646b;font-size:11px;font-weight:800;overflow:hidden;text-overflow:ellipsis}.share-url .btn{min-height:32px;padding:6px 9px;border-radius:9px;font-size:11px}.typeahead{position:relative}.typeahead-list{position:absolute;z-index:20;left:0;right:0;top:calc(100% + 6px);display:flex;flex-direction:column;gap:4px;max-height:260px;overflow:auto;padding:7px;border:1px solid #bdd4ca;border-radius:14px;background:#fffdf8;box-shadow:0 18px 38px rgba(37,54,48,.16)}.typeahead-list[hidden]{display:none}.typeahead-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px;align-items:stretch}.typeahead-option{width:100%;border:0;border-radius:10px;background:transparent;padding:9px 10px;text-align:left;cursor:pointer;color:#10231f}.typeahead-option:hover,.typeahead-option.active{background:#e8f1e8}.typeahead-option strong{display:block;font-size:13px;line-height:1.25}.typeahead-option span{display:block;margin-top:3px;font-size:11px;font-weight:700;color:#62726f;line-height:1.35}.typeahead-delete{border:0;border-radius:10px;background:#fff1f2;color:#b42318;padding:0 10px;font-size:11px;font-weight:900;cursor:pointer}.typeahead-delete:hover{background:#ffe4e6}.typeahead-empty{padding:8px 10px;color:#62726f;font-size:12px}
+    .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.btn{border:1px solid #cbd5e1;border-radius:12px;padding:10px 13px;font-weight:800;cursor:pointer;background:#fff;color:var(--navy)}.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}.btn.good{background:var(--green);border-color:var(--green);color:#fff}.btn.danger{background:#b42318;border-color:#b42318;color:#fff}
+    .doc{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden}.docbar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line);background:#f8fbff}.docbar strong{color:var(--navy)}.docbody{padding:30px;line-height:1.65}.docbody a{color:#1d4ed8;font-weight:800;text-decoration:none;border-bottom:1px solid #bfdbfe}.docbody a:hover{color:#1e40af;border-bottom-color:#1e40af}.docbody h2{font-size:24px;margin:0 0 4px;color:var(--navy)}.docbody h3{font-size:16px;margin:24px 0 8px;color:#1e3a8a;border-bottom:1px solid #e2e8f0;padding-bottom:6px}.docbody p{margin:7px 0;color:#334155}.docbody ul{margin:8px 0 0 22px}.docbody li{margin:6px 0;color:#334155}.meta{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}.meta div{border:1px solid #e2e8f0;background:#f8fafc;border-radius:12px;padding:10px}.meta span{display:block;color:#64748b;font-size:11px;font-weight:800;text-transform:uppercase}.meta strong{display:block;margin-top:3px;color:#0f172a}.pill{display:inline-block;border-radius:999px;padding:4px 8px;background:#eff6ff;color:#1d4ed8;font-size:11px;font-weight:800}.risk{border-left:4px solid var(--amber);padding:10px 12px;background:#fffbeb;border-radius:10px;margin-top:10px}.empty{color:#94a3b8;font-style:italic}.small{font-size:12px;color:#64748b}.status{font-size:12px;font-weight:800;color:#64748b}.print-only{display:none}
+    @media(max-width:900px){.grid{grid-template-columns:1fr}.meta{grid-template-columns:1fr}} @media print{body{background:#fff}.hero,.card,.docbar{display:none}.wrap{padding:0}.doc{border:0}.docbody{padding:0}.print-only{display:block}}
+
+    /* ---- Deep research profile (rich dossier) ---- */
+    :root{--cyan:#0891b2;--purple:#7c3aed;--soft-amber:#fffbeb;}
+    .rp-kicker{color:var(--blue);font-size:11px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}
+    .rp-section{--section-accent:#1f6feb;--section-soft:rgba(31,111,235,.1);--section-tint:rgba(248,253,255,.92);position:relative;margin:18px 0;padding:20px 18px 18px;border:1px solid color-mix(in srgb,var(--section-accent) 46%,#ffffff);border-radius:20px;background:linear-gradient(145deg,rgba(255,253,248,.97),var(--section-tint));box-shadow:0 0 0 1px color-mix(in srgb,var(--section-accent) 10%,transparent),0 0 26px var(--section-soft),0 16px 34px rgba(37,54,48,.08)}
+    .rp-section::before{content:attr(data-section);position:absolute;left:16px;top:-11px;padding:3px 9px;border:1px solid color-mix(in srgb,var(--section-accent) 35%,#ffffff);border-radius:999px;background:#fffdf8;color:var(--section-accent);box-shadow:0 0 16px var(--section-soft);font-size:10px;font-weight:900;letter-spacing:.06em;text-transform:uppercase}
+    .rp-section.profile{--section-accent:#17646b;--section-soft:rgba(23,100,107,.22);--section-tint:rgba(232,241,232,.9)}.rp-section.readout{--section-accent:#1f6feb;--section-soft:rgba(31,111,235,.22);--section-tint:rgba(239,246,255,.92)}.rp-section.ownership{--section-accent:#16835d;--section-soft:rgba(22,131,93,.22);--section-tint:rgba(236,253,245,.9)}.rp-section.signals{--section-accent:#d49747;--section-soft:rgba(212,151,71,.24);--section-tint:rgba(255,251,235,.92)}.rp-section.tabs-box{--section-accent:#7c3aed;--section-soft:rgba(124,58,237,.2);--section-tint:rgba(245,243,255,.9)}.rp-section.company{--section-accent:#0891b2;--section-soft:rgba(8,145,178,.22);--section-tint:rgba(236,254,255,.9)}.rp-section.products{--section-accent:#0f766e;--section-soft:rgba(15,118,110,.22);--section-tint:rgba(240,253,250,.9)}.rp-section.industry{--section-accent:#b7791f;--section-soft:rgba(183,121,31,.22);--section-tint:rgba(255,251,235,.9)}.rp-section.ai{--section-accent:#7c3aed;--section-soft:rgba(124,58,237,.22);--section-tint:rgba(245,243,255,.92)}.rp-section.audit{--section-accent:#dc2626;--section-soft:rgba(220,38,38,.18);--section-tint:rgba(255,241,242,.88)}.rp-section.data{--section-accent:#2563eb;--section-soft:rgba(37,99,235,.2);--section-tint:rgba(239,246,255,.9)}.rp-section.crm{--section-accent:#c2410c;--section-soft:rgba(194,65,12,.2);--section-tint:rgba(255,247,237,.9)}.rp-section.controls{--section-accent:#475569;--section-soft:rgba(71,85,105,.18);--section-tint:rgba(248,250,252,.92)}.rp-section.caveat{--section-accent:#b42318;--section-soft:rgba(180,35,24,.18);--section-tint:rgba(255,241,238,.9)}.rp-section.sources-box{--section-accent:#15803d;--section-soft:rgba(21,128,61,.2);--section-tint:rgba(240,253,244,.9)}
+    .rp-panel.rp-section{display:none}.rp-panel.rp-section.active{display:block}
+    .rp-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:14px}
+    .rp-head h2{margin:0 0 6px}.rp-head p{margin:6px 0 0;max-width:760px;color:#334155}
+    .rp-identity{display:flex;align-items:flex-start;gap:14px;min-width:0}.rp-logo{flex:0 0 auto;width:64px;height:64px;border:1px solid #d9e1d8;border-radius:16px;background:#fffdf8;display:grid;place-items:center;overflow:hidden;box-shadow:0 10px 22px rgba(37,54,48,.08)}.rp-logo img{max-width:46px;max-height:46px;object-fit:contain}.rp-logo .fallback{font-size:22px;font-weight:900;color:#17646b}.rp-title{min-width:0}.rp-title h2{overflow-wrap:anywhere}
+    .rp-actions{display:flex;gap:8px;flex-wrap:wrap}
+    .rp-site{display:inline-block;padding:8px 11px;border-radius:9px;background:var(--blue);color:#fff!important;text-decoration:none!important;font-size:12px;font-weight:800;border-bottom:0!important}
+    .rp-badges{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:16px}
+    .rp-badge{padding:5px 9px;border-radius:999px;background:#eef2ff;color:#3730a3;border:1px solid #e0e7ff;font-size:11px;font-weight:800}
+    .rp-summary{display:grid;grid-template-columns:1.4fr .9fr;gap:14px;margin:12px 0 18px}
+    .rp-summary-main{padding:18px 20px;border-radius:16px;background:linear-gradient(135deg,#0f172a,#1e3a8a);color:#fff;box-shadow:0 14px 32px rgba(15,23,42,.18)}
+    .rp-summary-main .rp-kicker{color:#bfdbfe}.rp-summary-main p{margin:8px 0 0;color:#e0f2fe;font-size:15px;line-height:1.65;font-weight:600}
+    .rp-summary-main a{color:#fff!important;border-bottom-color:#93c5fd!important}
+    .rp-proof{display:grid;grid-template-columns:1fr;gap:8px}
+    .rp-proof div{padding:11px 12px;border:1px solid #dbeafe;border-radius:12px;background:#f8fbff}
+    .rp-proof span{display:block;font-size:10px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:#64748b}
+    .rp-proof strong{display:block;margin-top:3px;color:#0f172a;font-size:13px;line-height:1.35}
+    .source-btn{display:inline-flex;align-items:center;gap:6px;padding:7px 10px;border:1px solid #bfdbfe;border-radius:999px;background:#eff6ff;color:#1d4ed8!important;font-size:11px;font-weight:900;text-decoration:none!important;border-bottom:1px solid #bfdbfe!important;white-space:nowrap}
+    .source-btn:hover{background:#dbeafe;border-color:#60a5fa!important;color:#1e40af!important}
+    .link-hidden{display:none!important}
+    .rp-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0 18px}
+    .rp-interesting{margin:14px 0 18px;padding:14px;border:1px solid #c7ded5;border-radius:16px;background:linear-gradient(135deg,#f3fbf7,#fffaf2)}
+    .rp-interesting .rp-kicker{color:#17646b}.rp-interesting .rp-sub{margin:0 0 10px;color:#50625d;font-size:13px;line-height:1.5;font-weight:700}
+    .rp-interesting .rp-facts{margin:8px 0 0}
+    .rp-fact{padding:12px;background:#f8fafc;border:1px solid var(--line);border-radius:12px}
+    .rp-fact .l{display:block;color:var(--muted);font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.07em;margin-bottom:4px}
+    .rp-fact .v{display:block;color:var(--navy);font-size:13px;font-weight:700;line-height:1.45}
+    .rp-fact .source-btn{margin-top:7px}
+    .rp-routing{border:1px solid #bfdbfe;border-radius:16px;padding:16px;background:linear-gradient(135deg,#eff6ff,#f8fafc);margin:0 0 18px}
+    .rp-routing h4{margin:2px 0 10px;font-size:16px;color:var(--navy)}
+    .rp-routing-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:10px}
+    .rp-routing-grid>div{padding:10px 12px;background:rgba(255,255,255,.85);border:1px solid #dbeafe;border-radius:10px}
+    .rp-routing-grid span{display:block;color:var(--muted);font-size:11px;font-weight:800}
+    .rp-routing-grid strong{display:block;color:var(--navy);font-size:13px;margin-top:3px}
+    .rp-routing p{margin:8px 0 0;font-size:13px;color:#334155}
+    .rp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:6px}
+    .rp-card{border:1px solid var(--line);border-radius:14px;padding:16px;background:#fff;box-shadow:0 8px 20px rgba(15,23,42,.04)}
+    .rp-card h3{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:15px;margin:0 0 9px;border:0;padding:0}
+    .rp-card ul{margin:0;padding-left:18px}.rp-card li{margin-bottom:7px;line-height:1.55;color:#334155}
+    .rp-card .li-text{display:block}.rp-card .li-source{display:flex;flex-wrap:wrap;gap:6px;margin-top:5px}
+    .rp-card.technical{border-top:4px solid var(--cyan)}.rp-card.software{border-top:4px solid var(--blue)}
+    .rp-card.market{border-top:4px solid var(--green)}.rp-card.financial{border-top:4px solid var(--amber)}
+    .rp-card.opportunity{border-top:4px solid var(--purple)}.rp-card.questions{border-top:4px solid var(--red)}
+    .chip{display:inline-flex;align-items:center;padding:4px 8px;border-radius:999px;font-size:10px;font-weight:800;border:1px solid transparent}
+    .chip.verified{color:#166534;background:#dcfce7;border-color:#bbf7d0}
+    .chip.assessment{color:#1d4ed8;background:#dbeafe;border-color:#bfdbfe}
+    .chip.review{color:#92400e;background:#fef3c7;border-color:#fde68a}
+    .confidence-meter{grid-column:1/-1;padding:15px;border:1px solid #bbf7d0;border-radius:16px;background:linear-gradient(135deg,#ecfdf5,#fffdf8);box-shadow:0 12px 28px rgba(22,101,52,.08)}.confidence-meter.medium{border-color:#bfdbfe;background:linear-gradient(135deg,#eff6ff,#fffdf8);box-shadow:0 12px 28px rgba(29,78,216,.08)}.confidence-meter.low{border-color:#fde68a;background:linear-gradient(135deg,#fffbeb,#fffdf8);box-shadow:0 12px 28px rgba(146,64,14,.08)}.confidence-meter .cm-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:9px}.confidence-meter .cm-label{font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.06em;color:#166534}.confidence-meter.medium .cm-label{color:#1d4ed8}.confidence-meter.low .cm-label{color:#92400e}.confidence-meter .cm-score{font-size:26px;font-weight:900;color:#10231f;line-height:1}.confidence-meter .cm-track{height:10px;border-radius:999px;background:#d9e1d8;overflow:hidden}.confidence-meter .cm-fill{height:100%;width:var(--confidence-score,0%);border-radius:inherit;background:linear-gradient(90deg,#16a34a,#86efac)}.confidence-meter.medium .cm-fill{background:linear-gradient(90deg,#2563eb,#93c5fd)}.confidence-meter.low .cm-fill{background:linear-gradient(90deg,#d97706,#fde68a)}.confidence-meter .cm-note{margin:9px 0 0;color:#334155;font-size:12px;line-height:1.45;font-weight:700}.confidence-high{border-color:#bbf7d0!important;background:linear-gradient(145deg,#f0fdf4,#fffdf8)!important;box-shadow:0 0 0 1px rgba(22,163,74,.08),0 12px 28px rgba(22,101,52,.09)!important}.confidence-high .l,.confidence-high span:first-child{color:#166534!important}.rp-card.confidence-high h3,.rp-product.confidence-high h3{color:#166534!important}.confidence-high .confidence,.confidence-high .pill{background:#dcfce7!important;color:#166534!important;border-color:#bbf7d0!important}
+    .rp-cloud{margin-top:18px;border:1px solid #bfdbfe;border-radius:16px;padding:16px;background:linear-gradient(145deg,#f8fbff,#fff 55%,#ecfeff)}
+    .rp-cloud h3{border:0;margin:0;padding:0;font-size:16px}
+    .rp-cloud-tags{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}
+    .rp-cloud-tag{padding:4px 9px;border-radius:999px;background:#fff;border:1px solid #bae6fd;color:#155e75;font-size:11px;font-weight:800}
+    .rp-cloud-links{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0 12px}.rp-cloud-links .source-btn{background:#ecfeff;border-color:#bae6fd;color:#155e75!important}
+    .rp-cloud-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+    .rp-cloud-card{border:1px solid var(--line);border-radius:12px;padding:13px;background:#fff}
+    .rp-cloud-card h4{margin:0 0 7px;font-size:13px;color:var(--navy)}
+    .rp-cloud-card ul{margin:0;padding-left:17px}.rp-cloud-card li{margin-bottom:6px;font-size:12px;line-height:1.5;color:#334155}
+    .rp-unit{margin:16px 0 14px;padding:14px 16px;border:1px solid #bae6fd;border-radius:14px;background:linear-gradient(135deg,#ecfeff,#f8fbff);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:start}
+    .rp-unit .k{font-size:11px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:#0e7490}
+    .rp-unit .n{margin-top:3px;font-size:18px;font-weight:900;color:#0f172a}
+    .rp-unit .p{margin-top:4px;font-size:13px;font-weight:700;color:#334155}
+    .rp-unit .r{margin-top:6px;font-size:13px;line-height:1.5;color:#475569}
+    .rp-unit .src{align-self:start}
+    .rp-caveat{margin-top:16px;padding:12px 14px;border-left:4px solid var(--amber);border-radius:10px;background:var(--soft-amber);color:#78350f;font-size:12px;line-height:1.55}
+    .rp-sources{margin-top:18px;padding:16px;border:1px solid var(--line);border-radius:16px;background:#f8fafc}
+    .rp-sources h3{font-size:14px;margin:0 0 10px;border:0;padding:0;color:#0f172a}
+    .rp-sources ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:0;margin:0;list-style:none}
+    .rp-sources a{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 10px;border:1px solid #cbd5e1;border-radius:10px;color:#1d4ed8;background:#fff;font-size:12px;font-weight:800;text-decoration:none;border-bottom:1px solid #cbd5e1}
+    .rp-sources a small{color:#64748b;font-size:10px;font-weight:900;text-transform:uppercase;white-space:nowrap}.rp-sources a:hover{background:#eff6ff;border-color:#93c5fd}
+    .rp-audit-grid,.rp-crm-grid,.rp-control-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:10px}.rp-audit-card,.rp-crm-card,.rp-control-card{padding:14px;border:1px solid var(--line);border-radius:14px;background:#fff;box-shadow:0 8px 20px rgba(15,23,42,.04)}.rp-audit-card h3,.rp-crm-card h3,.rp-control-card h3{margin:0 0 8px!important;padding:0!important;border:0!important;color:#173f45!important;font-size:15px!important}.rp-audit-card p,.rp-crm-card p,.rp-control-card p{margin:6px 0;color:#334155;font-size:13px;line-height:1.55}.rp-audit-card ul,.rp-crm-card ul,.rp-control-card ul{margin:6px 0 0;padding-left:18px}.rp-audit-card li,.rp-crm-card li,.rp-control-card li{margin:5px 0;font-size:12px;line-height:1.5}.audit-step{display:flex;gap:8px;align-items:flex-start;margin:7px 0}.audit-step span{flex:0 0 auto;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#e8f1e8;color:#17646b;font-size:11px;font-weight:900}.audit-step strong{display:block;color:#0f172a;font-size:13px}.audit-step small{display:block;color:#64748b;font-size:12px;line-height:1.4}.rp-trace-note{padding:12px 14px;border-left:4px solid #17646b;border-radius:12px;background:#f0fdfa;color:#164e63;font-size:13px;line-height:1.55}.rp-owner-row{display:grid;grid-template-columns:130px minmax(0,1fr);gap:8px;padding:8px 0;border-bottom:1px solid #e2e8f0}.rp-owner-row span{font-size:11px;font-weight:900;text-transform:uppercase;color:#64748b}.rp-owner-row strong{color:#10231f;font-size:13px}.rp-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:18px 0 16px;border-bottom:2px solid #e2e8f0}
+    .rp-tab{border:0;background:none;padding:10px 14px;font:inherit;font-weight:800;font-size:13px;color:#64748b;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px;border-radius:8px 8px 0 0}
+    .rp-tab:hover{color:#1d4ed8;background:#f8fbff}
+    .rp-tab.active{color:#1d4ed8;border-bottom-color:#1d4ed8}
+    .rp-panel{display:none}
+    .rp-panel.active{display:block;animation:fadeIn .25s ease}
+    @keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+    @media print{.rp-tabs{display:none}.rp-panel{display:block!important}}
+    .rp-enh{margin:0 0 18px;padding:16px;border:1px solid #ddd6fe;border-radius:16px;background:linear-gradient(135deg,#faf5ff,#fff 55%,#eff6ff)}
+    .rp-enh .rp-kicker{color:#6d28d9}
+    .rp-enh-brief{margin:6px 0 12px;color:#3730a3;font-size:14px;line-height:1.6;font-weight:600}
+    .rp-people{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+    .rp-people li{display:flex;flex-direction:column;gap:1px;padding:8px 10px;border:1px solid #e2e8f0;border-radius:10px;background:#f8fafc}
+    .rp-people .n{font-weight:700;color:#0f172a;font-size:13px}
+    .rp-people .n a{color:#0f172a;text-decoration:none;border-bottom:1px solid #bfdbfe}.rp-people .n a:hover{color:#1d4ed8;border-bottom-color:#1d4ed8}
+    .rp-people .r{font-size:12px;color:#2563eb;font-weight:600}
+    .rp-people .d{font-size:12px;color:#475569;line-height:1.5}
+    .rp-people .src,.rp-signals .src{margin-top:5px;align-self:flex-start}
+    .rp-person-links{display:flex;gap:7px;flex-wrap:wrap;margin-top:6px}
+    .rp-products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:8px}
+    .rp-product{border:1px solid var(--line);border-radius:12px;padding:14px;background:#fff;border-top:4px solid var(--blue)}
+    .rp-product h3{border:0;margin:0 0 6px;padding:0;color:#0f172a;font-size:15px}
+    .rp-product .cat{display:inline-block;margin-bottom:8px;padding:3px 8px;border-radius:999px;background:#eff6ff;color:#1d4ed8;font-size:11px;font-weight:900}
+    .rp-product .confidence{display:inline-block;margin:0 0 8px 6px;padding:3px 8px;border-radius:999px;background:#ecfdf5;color:#047857;font-size:11px;font-weight:900}
+    .rp-product p{margin:5px 0;color:#334155;font-size:13px;line-height:1.5}
+    .rp-product .evidence{padding:7px 9px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;color:#475569;font-size:12px}
+    .rp-product .url-line{overflow-wrap:anywhere;padding:7px 9px;border:1px solid #bfdbfe;border-radius:9px;background:#eff6ff;color:#1e3a8a;font-size:12px}.rp-product .url-line a{color:#1d4ed8;font-weight:900;text-decoration:none;border-bottom:1px solid #bfdbfe}.rp-product .forum-feedback{margin-top:8px;padding:9px 10px;border:1px solid #ddd6fe;border-radius:11px;background:#faf5ff}.rp-product .forum-feedback>strong{display:block;margin-bottom:6px;color:#4c1d95;font-size:12px}.rp-product .forum-feedback ul{margin:0;padding-left:17px}.rp-product .forum-feedback li{margin:6px 0;color:#334155;font-size:12px;line-height:1.45}.rp-product .forum-sentiment,.rp-product .forum-source{display:inline-block;margin:0 5px 4px 0;padding:2px 6px;border-radius:999px;background:#ede9fe;color:#4c1d95;font-size:10px;font-weight:900}.rp-product .forum-summary{display:block}.rp-product .forum-empty{padding:7px 9px;border:1px dashed #ddd6fe;border-radius:9px;background:#faf5ff;color:#6b7280;font-size:12px}
+    .rp-product .src{margin-top:8px}
+    .rp-signals{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:9px}
+    .rp-signals li{position:relative;padding:8px 10px 8px 12px;border-left:3px solid #a78bfa;background:#faf5ff;border-radius:0 10px 10px 0}
+    .rp-signals .dt{display:inline-block;font-size:11px;font-weight:800;color:#6d28d9;text-transform:uppercase;letter-spacing:.03em;margin-right:6px}
+    .rp-signals .sg{font-size:13px;color:#0f172a;font-weight:600}
+    .rp-signals .im{display:block;font-size:12px;color:#64748b;margin-top:2px;line-height:1.5}
+    .rp-signal-main{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}
+    @media(max-width:900px){.rp-summary{grid-template-columns:1fr}.rp-facts,.rp-cloud-grid{grid-template-columns:1fr 1fr}.rp-grid,.rp-routing-grid,.rp-products,.rp-sources ul{grid-template-columns:1fr}}
+    @media(max-width:620px){.rp-facts,.rp-cloud-grid{grid-template-columns:1fr}}
+
+    /* ---- Bento refresh for hosted profiler ---- */
+    body{font-family:Bahnschrift,"Aptos Display",Segoe UI,Arial,sans-serif;background:radial-gradient(circle at 14% -10%,rgba(20,125,131,.18),transparent 28%),radial-gradient(circle at 92% 2%,rgba(196,122,31,.16),transparent 30%),linear-gradient(135deg,#f7f1e8,#edf5f2 52%,#f8fbff)}
+    .wrap{max-width:1280px;padding:24px 18px 56px}.topnav{padding:10px 12px;border:1px solid #d9e1d8;border-radius:18px;background:rgba(255,253,248,.78);box-shadow:0 12px 30px rgba(37,54,48,.07);backdrop-filter:blur(12px)}.topnav .brand{color:#10231f}.topnav .navlink{border-color:#d9e1d8;border-radius:12px}.topnav .navlink.active{background:#17646b;border-color:#17646b}
+    .grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px;align-items:start;margin-top:14px}.hero{grid-column:span 8;min-height:250px;border-radius:18px;padding:30px;background:linear-gradient(135deg,#10231f,#17646b 58%,#d49747);box-shadow:0 22px 54px rgba(37,54,48,.16);position:relative;overflow:hidden}.hero:after{content:"";position:absolute;right:-88px;bottom:-118px;width:280px;height:280px;border:1px solid rgba(255,255,255,.24);border-radius:48%;transform:rotate(18deg)}.hero h1{font-size:clamp(34px,4.2vw,54px);line-height:1.02;letter-spacing:0}.hero p{color:#e8f6f3;max-width:840px}
+    .bento-note{grid-column:span 4;min-height:250px;border:1px solid #d9e1d8;border-radius:18px;padding:20px;background:linear-gradient(180deg,#fffaf2,#eef5ee);box-shadow:0 18px 44px rgba(37,54,48,.09)}.bento-note strong{font-size:21px;color:#10231f}.bento-note p{margin:10px 0 0;color:#50625d;line-height:1.55}.key-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.key-list span{padding:7px 10px;border:1px solid #d9e1d8;border-radius:999px;background:#fffdf8;color:#173f45;font-size:12px;font-weight:900}.bento-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:20px}.bento-stats div{padding:10px;border:1px solid #d9e1d8;border-radius:14px;background:#fffdf8}.bento-stats span{display:block;font-size:10px;font-weight:900;text-transform:uppercase;color:#62726f}.bento-stats b{display:block;margin-top:3px;color:#10231f}
+    .card.input-bento{grid-column:1/-1;display:grid;grid-template-columns:minmax(210px,.72fr) minmax(360px,1.55fr) minmax(270px,.85fr);gap:14px;align-items:start;border:0;background:transparent;box-shadow:none;padding:0}.input-tile{padding:14px;border:1px solid #d9e1d8;border-radius:18px;background:#fffdf8;box-shadow:0 14px 32px rgba(37,54,48,.07)}.input-tile.action-tile{background:#10231f;color:#fff;display:flex;flex-direction:column;justify-content:flex-start}.input-tile.action-tile .small,.input-tile.action-tile .status{color:#c8d7d2}.input-tile.action-tile .btn{border-color:rgba(255,255,255,.18)}label{letter-spacing:.04em;color:#37504a}input,textarea,select{border-color:#cbd8d2;border-radius:12px;background:#fffdf9}.hint,.small{color:#62726f}.btn{border-color:#cbd8d2;border-radius:12px}.btn.primary{background:#1f6feb;border-color:#1f6feb}.btn.good{background:#16835d;border-color:#16835d}.btn.danger{background:#b42318;border-color:#b42318;color:#fff}
+    .doc.output-bento{grid-column:1/-1;border-color:#d9e1d8;border-radius:18px;background:rgba(255,253,248,.88);box-shadow:0 18px 44px rgba(37,54,48,.09)}.docbar{background:#f8f4ec;border-color:#d9e1d8}.docbody{padding:28px 18px 18px;display:flex;flex-direction:column;line-height:1.65}.docbody>.rp-badges{order:-1;margin:4px 0 22px}.docbody>.rp-section:first-of-type{margin-top:12px}.empty{color:#8a9a95}.pill{background:#e8f1e8;color:#17646b}.rp-head{border:1px solid #d9e1d8;border-radius:18px;padding:18px;background:linear-gradient(135deg,#fffaf2,#e9f3ee);margin-bottom:12px}.rp-summary{grid-template-columns:repeat(12,minmax(0,1fr));gap:12px}.rp-summary-main{grid-column:span 8;border-radius:18px;background:linear-gradient(145deg,#10231f,#1f6b70)}.rp-proof{grid-column:span 4}.rp-key{margin:12px 0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}.rp-key div{padding:11px 12px;border:1px solid #d9e1d8;border-radius:14px;background:#fffdf8;box-shadow:0 8px 20px rgba(37,54,48,.04)}.rp-key span{display:block;font-size:10px;font-weight:900;text-transform:uppercase;color:#62726f}.rp-key strong{display:block;margin-top:4px;color:#10231f;font-size:13px;line-height:1.35}.rp-proof div,.rp-fact,.rp-card,.rp-cloud,.rp-cloud-card,.rp-unit,.rp-sources,.rp-enh,.rp-product{border-color:#d9e1d8;border-radius:16px;background:#fffdf8;box-shadow:0 10px 26px rgba(37,54,48,.05)}.rp-grid,.rp-products{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px}.rp-card,.rp-product{grid-column:span 6}.rp-card{min-height:170px}.rp-card.technical,.rp-card.software,.rp-card.market,.rp-card.financial,.rp-card.opportunity,.rp-card.questions{border-top:0}.rp-card h3{color:#173f45}.rp-facts,.rp-cloud-grid,.rp-routing-grid,.rp-sources ul{gap:12px}.rp-tabs{padding:6px;border:1px solid #d9e1d8;border-radius:16px;background:#fffdf8}.rp-tab{border-radius:12px;margin-bottom:0}.rp-tab.active{background:#17646b;color:#fff;border-bottom-color:transparent}.rp-caveat{border-radius:16px;background:#fff6e8}
+    .topnav .navlinks{gap:10px;flex-wrap:wrap}.topnav .navlink{display:inline-flex;align-items:center;justify-content:center;min-height:36px}.input-tile label:first-child{margin-top:0}.input-tile input{min-height:42px}.input-tile textarea{min-height:112px}.input-tile .hint{font-size:11px;line-height:1.35}.input-tile.action-tile{gap:10px}.input-tile.action-tile .btns{margin-top:0}.input-tile.action-tile .btn{min-height:40px;padding:9px 12px}.input-tile.action-tile .status{display:block;min-height:18px;margin:0;padding:0;font-size:12px;line-height:1.35}.input-tile.action-tile .small{margin:0;line-height:1.4;font-size:11px}.progress{margin:8px 0 0;padding:12px;border-radius:14px}.progress-head{margin-bottom:8px}.progress-title{font-size:12px;line-height:1.3}.progress-elapsed{font-size:11px}.steps{gap:4px}.steps li{gap:7px;font-size:11px;line-height:1.25}.steps li .dot{width:11px;height:11px;border-width:1px}.factbox{margin-top:10px;padding:10px}.factbox .fk{font-size:10px}.factbox .ft{font-size:11px;line-height:1.45;min-height:34px}.docbar strong{font-size:15px}.docbar .btns{margin-top:0}.rp-head{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:18px}.rp-head h2{font-size:32px;line-height:1.08}.rp-head p{max-width:960px}.rp-actions{justify-content:flex-end}.rp-site{min-width:150px;text-align:center}.rp-badges{margin:14px 0 16px}.rp-badge,.pill{line-height:1.25}.rp-summary-main{min-height:150px;display:flex;flex-direction:column;justify-content:center}.rp-proof div,.rp-key div,.rp-fact{overflow-wrap:anywhere}.rp-proof strong,.rp-key strong,.rp-fact .v{font-weight:800}.rp-unit{grid-template-columns:minmax(0,1fr) minmax(170px,max-content);align-items:stretch}.rp-unit .src{display:flex;justify-content:flex-end}.source-btn{display:inline-grid;grid-template-columns:auto auto auto;align-items:center;gap:6px;max-width:100%;border-radius:12px;white-space:normal;text-align:left;line-height:1.25}.source-btn span{min-width:0}.source-btn small{padding:2px 6px;border-radius:999px;background:rgba(255,255,255,.72);color:#475569;font-size:10px;text-transform:uppercase}.rp-tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:20px 0}.rp-tab{display:flex;align-items:center;justify-content:center;min-height:44px;padding:10px 12px;text-align:center;line-height:1.2}.rp-panel>.rp-kicker{margin-top:4px}.rp-card h3,.rp-product h3{align-items:flex-start;justify-content:space-between;gap:10px;line-height:1.25}.rp-card p,.rp-product p{line-height:1.6}.rp-card ul{padding-left:20px}.rp-card li{padding-left:2px}.rp-people li{gap:6px;padding:12px;border-radius:14px}.rp-people .n{font-size:14px}.rp-people .d{line-height:1.6}.rp-people .source-btn,.rp-signals .source-btn,.rp-product .source-btn{margin-top:4px;align-self:flex-start}.rp-sources a{min-height:52px}.rp-sources a span{line-height:1.35}.rp-sources a small{flex:0 0 auto}.rp-cloud-card h4{font-size:14px}.rp-cloud-card li{line-height:1.6}
+    .landing-compact .hero{grid-column:span 7;min-height:0;padding:22px 24px;display:flex;flex-direction:column;justify-content:center}.landing-compact .hero h1{max-width:780px;font-size:clamp(30px,3vw,42px);line-height:1.04}.landing-compact .hero p{font-size:15px;line-height:1.5;max-width:760px}.landing-compact .hero:after{width:190px;height:190px;right:-70px;bottom:-90px}.landing-compact .bento-note{grid-column:span 5;min-height:0;padding:16px 18px;display:flex;align-items:center}.landing-compact .bento-note strong{font-size:18px}.landing-compact .bento-note p{margin-top:6px;font-size:13px;line-height:1.45}.landing-compact .key-list{margin-top:10px;gap:6px}.landing-compact .key-list span{padding:5px 8px;font-size:11px}.landing-compact .card.input-bento{grid-template-columns:minmax(230px,.7fr) minmax(360px,1.45fr) minmax(310px,.9fr);gap:10px}.landing-compact .input-tile{padding:12px;border-radius:14px;box-shadow:0 8px 20px rgba(37,54,48,.055)}.landing-compact .input-tile textarea{min-height:96px;max-height:140px;font-size:14px;line-height:1.35}.landing-compact .input-tile input{min-height:38px}.landing-compact .input-tile .hint{margin-top:5px}.landing-compact .input-tile.action-tile{min-height:0;justify-content:center}.landing-compact .input-tile.action-tile .btns{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}.landing-compact .input-tile.action-tile .btn{min-height:38px}.landing-compact .input-tile.action-tile .small{font-size:10px}.landing-compact .doc.output-bento{box-shadow:0 10px 28px rgba(37,54,48,.07)}.landing-compact .docbar{padding:10px 12px}.landing-compact .docbody{padding:14px}.landing-compact .docbody>.empty{margin:0;padding:16px;border:1px dashed #cbd8d2;border-radius:12px;background:#fffdf8;text-align:center;font-size:13px}.landing-compact .progress{padding:10px}.landing-compact .factbox{display:none}.landing-compact .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 8px}.landing-compact .steps li{font-size:10px}.landing-compact .live-graph{padding:12px;border-radius:14px}.landing-compact .graph-node{min-height:76px}.landing-compact .graph-node b{font-size:10px}.landing-compact .graph-node small{display:none}.landing-compact .graph-dot{width:22px;height:22px;margin-bottom:6px}.landing-compact .graph-lane::before{top:22px}.landing-compact .packet{top:24px}
+    @media(max-width:980px){.hero,.bento-note,.card.input-bento,.doc.output-bento{grid-column:1/-1}.landing-compact .hero{grid-column:span 7}.landing-compact .bento-note{grid-column:span 5}.landing-compact .hero{padding:18px 20px}.landing-compact .hero h1{font-size:clamp(26px,4vw,36px)}.landing-compact .hero p{font-size:13px}.landing-compact .bento-note{padding:14px 16px}.landing-compact .bento-note strong{font-size:17px}.landing-compact .bento-note p{font-size:12px}.card.input-bento{grid-template-columns:repeat(2,minmax(0,1fr))}.landing-compact .card.input-bento{grid-template-columns:minmax(220px,.8fr) minmax(320px,1.2fr)}.input-tile.action-tile,.progress{grid-column:1/-1}.landing-compact .input-tile.action-tile{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(240px,.9fr);gap:12px;align-items:center;padding:12px 16px}.landing-compact .input-tile.action-tile .btns{margin:0}.landing-compact .input-tile.action-tile .small{margin:0}.landing-compact .progress{grid-column:1/-1}.rp-summary-main,.rp-proof{grid-column:1/-1}.rp-key{grid-template-columns:repeat(2,minmax(0,1fr))}.rp-card,.rp-product{grid-column:span 12}.bento-stats{grid-template-columns:repeat(3,1fr)}.graph-lane{grid-template-columns:repeat(3,minmax(0,1fr))}.graph-lane::before,.packet{display:none}.graph-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.rp-audit-grid,.rp-crm-grid,.rp-control-grid{grid-template-columns:1fr 1fr}}
+    @media(max-width:760px){.landing-compact .hero,.landing-compact .bento-note{grid-column:1/-1}}
+    @media(max-width:640px){.wrap{padding:12px 10px 34px}.grid{gap:10px}.hero,.bento-note,.input-tile,.docbody{padding:14px}.hero,.bento-note{min-height:auto}.card.input-bento{grid-template-columns:1fr}.bento-stats,.rp-key,.rp-audit-grid,.rp-crm-grid,.rp-control-grid{grid-template-columns:1fr}.docbar{align-items:flex-start;flex-direction:column}.docbar .btns{margin-top:0!important}.btn{flex:1 1 auto}.rp-head,.rp-summary-main,.rp-card,.rp-product{padding:14px}.rp-identity{gap:10px}.rp-logo{width:50px;height:50px;border-radius:13px}.rp-logo img{max-width:36px;max-height:36px}.graph-metrics{grid-template-columns:1fr}.sc-head .t{font-size:15px}.sc-fact .ft{font-size:14px}.rp-owner-row{grid-template-columns:1fr}}
+    .landing-compact .docbody{padding-top:24px}.docbody>.rp-badges{order:-1}.docbody>.rp-section:first-of-type{margin-top:14px}@media(max-width:640px){.docbody{padding-top:24px}.landing-compact .docbody{padding-top:24px}}
+    .input-tile.action-tile .progress{border-color:rgba(255,255,255,.16);background:linear-gradient(145deg,rgba(255,255,255,.1),rgba(255,255,255,.045));box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 12px 26px rgba(0,0,0,.18);backdrop-filter:blur(10px)}.input-tile.action-tile .progress-title{color:#fff}.input-tile.action-tile .progress-elapsed{color:#a7f3d0}.input-tile.action-tile .spinner{border-color:rgba(167,243,208,.24);border-top-color:#a7f3d0}.input-tile.action-tile .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.input-tile.action-tile .steps li{min-height:32px;gap:6px;padding:6px 7px;border:1px solid rgba(255,255,255,.09);border-radius:10px;background:rgba(255,255,255,.055);color:#b9cac5;font-size:10px}.input-tile.action-tile .steps li .dot{width:9px;height:9px;border-width:1px}.input-tile.action-tile .steps li.active{background:rgba(31,111,235,.24);border-color:rgba(147,197,253,.36);color:#dbeafe}.input-tile.action-tile .steps li.done{background:rgba(22,131,93,.22);border-color:rgba(167,243,208,.28);color:#d1fae5}.input-tile.action-tile .steps li span:last-child{display:-webkit-box;line-clamp:2;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.input-tile.action-tile .factbox{border-color:rgba(167,243,208,.22);background:rgba(16,35,31,.54)}.input-tile.action-tile .factbox .fk{color:#a7f3d0}.input-tile.action-tile .factbox .ft{color:#e8f6f3}.showcase{padding:22px;background:linear-gradient(180deg,#fffdf8,#f3faf6);border-radius:18px}.sc-head{margin-bottom:14px;padding:14px 16px;border:1px solid #d9e1d8;border-radius:16px;background:#fffdf8}.sc-head .t{font-size:16px}.sc-head .t small{max-width:760px;line-height:1.45}.live-graph{margin-top:12px;padding:16px;background:linear-gradient(135deg,#f8f4ec,#eef8f4);box-shadow:0 12px 28px rgba(37,54,48,.06)}.graph-head strong{font-size:14px}.graph-head span{font-size:10px}.graph-node{min-height:82px}.graph-node b{font-size:10px}.graph-node small{display:none}.graph-dot{width:24px;height:24px;margin-bottom:7px}.graph-lane::before{top:24px}.packet{top:26px}.graph-metrics{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.graph-metric{padding:9px;border-radius:12px}.sc-fact{margin-top:12px;padding:16px 18px;border-radius:16px;background:linear-gradient(135deg,#17646b,#1f6feb);box-shadow:0 14px 30px rgba(23,100,107,.16)}.sc-fact .ft{font-size:15px;min-height:44px}.knowledge-strip{margin-top:10px}.knowledge-strip span{padding:5px 8px;font-size:10px}@media(max-width:860px){.input-tile.action-tile .steps{grid-template-columns:1fr}.graph-metrics{grid-template-columns:1fr 1fr}.graph-lane{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.graph-lane::before,.packet{display:none}.graph-node{min-height:70px}}
+    /* Freshworks-inspired homepage polish: soft hero, launch badge, pill CTAs, and AI prompt affordance. */
+    .launch-strip{display:flex;justify-content:center;padding:14px 18px;background:#161b24}.launch-strip a{display:inline-flex;align-items:center;gap:8px;max-width:760px;padding:14px 22px;border:1px solid rgba(255,255,255,.08);border-radius:10px;background:#2b313d;color:#fff;text-decoration:none;font-weight:850;box-shadow:0 12px 30px rgba(0,0,0,.24)}.launch-strip a::after{content:"";width:8px;height:8px;border-top:2px solid currentColor;border-right:2px solid currentColor;transform:rotate(45deg)}.topnav{background:rgba(255,255,255,.92);border-color:#eceff4;border-radius:0;box-shadow:0 10px 26px rgba(23,32,51,.06)}.topnav .brand{font-size:18px}.topnav .navgroup{background:#fff;border-color:#edf0f6;border-radius:18px}.topnav .navlink{border-color:#edf0f6;background:#fff;color:#202735}.topnav .navlink:hover{border-color:#8b5cf6;color:#6d28d9}.topnav .navlink.active{background:linear-gradient(135deg,#1d4ed8,#9d16d8);border-color:transparent;color:#fff}.landing-compact .hero{position:relative;isolation:isolate;align-items:center;text-align:center;padding:56px 30px 34px;background:radial-gradient(circle at 10% 10%,rgba(49,224,215,.22),transparent 30%),radial-gradient(circle at 94% 12%,rgba(180,62,255,.18),transparent 28%),linear-gradient(120deg,#f1fffd 0%,#ffffff 45%,#fbf0ff 100%);color:#121826;border:1px solid #eef1f7;box-shadow:0 22px 54px rgba(70,38,120,.1)}.landing-compact .hero:after{display:none}.hero-launch{display:inline-flex;align-items:center;gap:12px;margin:0 0 18px;padding:5px 16px 5px 5px;border:2px solid #a855f7;border-radius:999px;background:rgba(255,255,255,.8);box-shadow:0 10px 26px rgba(125,37,206,.12);font-weight:900;color:#101828}.hero-launch span{display:inline-grid;place-items:center;min-width:66px;min-height:42px;padding:0 14px;border-radius:999px;background:linear-gradient(135deg,#1d4ed8,#a100ff);color:#fff}.landing-compact .hero h1{max-width:860px;color:#101828;font-size:clamp(40px,5vw,70px);line-height:1.05;font-weight:950}.landing-compact .hero h1 .gradient-word{background:linear-gradient(90deg,#0758ff 0%,#8b19da 78%);-webkit-background-clip:text;background-clip:text;color:transparent}.landing-compact .hero p{margin-top:16px;max-width:820px;color:#202735;font-size:clamp(17px,1.5vw,22px);line-height:1.45}.hero-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:22px}.hero-pill{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 24px;border-radius:11px;border:1px solid transparent;background:linear-gradient(135deg,#8b19da,#b100f2);color:#fff;text-decoration:none;font-weight:900;box-shadow:0 14px 28px rgba(139,25,218,.22)}.hero-pill.secondary{background:#fff;color:#202735;border-color:#dfe4ee;box-shadow:0 10px 22px rgba(23,32,51,.08)}.hero-prompt{display:flex;align-items:center;gap:12px;width:min(720px,100%);margin:24px auto 0;padding:12px 14px;border:1px solid #e4e8f2;border-radius:999px;background:rgba(255,255,255,.88);box-shadow:0 18px 42px rgba(72,76,146,.14);color:#6b7280;text-align:left}.hero-prompt .spark{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#eff6ff,#faf5ff);color:#8b19da;font-size:20px;font-weight:900}.hero-prompt .prompt-copy{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hero-prompt .send{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#edf2fb;color:#627189;font-weight:900}.bento-note{background:#fff;border-color:#eef1f7;box-shadow:0 20px 46px rgba(23,32,51,.08)}.bento-stats div,.key-list span{border-color:#edf0f6;background:#fff}.trust-strip{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:18px;color:#5b6472;font-size:12px;font-weight:850}.trust-strip span{padding:7px 10px;border:1px solid #edf0f6;border-radius:999px;background:rgba(255,255,255,.72)}@media(max-width:640px){.launch-strip{padding:10px}.launch-strip a{width:100%;justify-content:center;font-size:13px}.landing-compact .hero{padding:34px 16px 24px}.hero-launch{font-size:13px}.hero-launch span{min-width:auto;min-height:34px}.hero-actions{display:grid;grid-template-columns:1fr;width:100%}.hero-prompt{border-radius:18px}.hero-prompt .prompt-copy{white-space:normal}.trust-strip{justify-content:flex-start}}
+  </style>
+  <style>
+    .launch-strip{padding:6px 12px!important}.launch-strip a{padding:7px 12px!important;font-size:12px!important;box-shadow:none!important}.beta-edition-banner{min-height:82px!important;padding:16px 14px 14px!important;margin-bottom:8px!important}.beta-edition-banner::before,.beta-edition-banner::after,.beta-edition-banner .wave,.beta-edition-banner .cube{display:none!important}.beta-edition-banner .eyebrow{font-size:12px!important;letter-spacing:.14em!important;margin-bottom:3px!important}.beta-edition-banner .eyebrow::before,.beta-edition-banner .eyebrow::after{width:34px!important}.beta-edition-banner h1{font-size:34px!important;line-height:.95!important}.wrap{padding-top:14px!important;padding-bottom:32px!important}.topnav{gap:8px!important;margin-bottom:10px!important;padding:7px 9px!important;border-radius:12px!important}.navlinks,.topnav .navlinks{gap:5px!important}.navgroup,.topnav .navgroup{gap:4px!important;padding:3px 4px!important;border-radius:10px!important}.navgroup-label,.topnav .navgroup-label{font-size:9px!important;padding:0 3px!important}.navlink,.topnav .navlink{min-height:28px!important;padding:4px 8px!important;border-radius:9px!important;font-size:11px!important;line-height:1.15!important}.hero,.landing-compact .hero{min-height:auto!important;padding:16px 18px!important;border-radius:14px!important;box-shadow:0 10px 24px rgba(37,54,48,.1)!important}.hero h1,.landing-compact .hero h1{font-size:clamp(26px,3vw,38px)!important;line-height:1.06!important}.hero p,.landing-compact .hero p{font-size:13px!important;line-height:1.4!important;margin-top:8px!important}.hero-launch{margin-bottom:8px!important;padding:3px 10px 3px 3px!important;font-size:12px!important}.hero-launch span{min-height:28px!important;min-width:44px!important}.hero-actions{gap:6px!important;margin-top:10px!important}.hero-pill,.btn,button.btn,a.btn{min-height:30px!important;padding:6px 10px!important;border-radius:8px!important;font-size:12px!important;line-height:1.2!important}.hero-prompt{margin-top:12px!important;padding:7px 9px!important;border-radius:14px!important}.hero-prompt .spark,.hero-prompt .send{width:26px!important;height:26px!important;font-size:14px!important}.trust-strip{gap:6px!important;margin-top:10px!important}.trust-strip span,.key-list span{padding:4px 7px!important;font-size:10px!important}.bento-note,.input-tile,.card,.docbody,.rp-section,.rp-card,.rp-product,.rp-cloud,.rp-sources{padding:12px!important;border-radius:12px!important}.btns,.actions{gap:6px!important;margin-top:8px!important}img{max-width:100%;max-height:96px;object-fit:contain}
+    .topnav .logo-brand,
+    .logo-brand{display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:0 0 auto!important;min-width:50px!important;text-decoration:none!important}
+    .topnav .logo-brand::before,
+    .logo-brand::before{display:none!important;content:none!important}
+    .site-logo{display:block!important;width:48px!important;height:48px!important;max-width:48px!important;max-height:48px!important;object-fit:contain!important}
+    @media(max-width:760px){.topnav .logo-brand,.logo-brand{min-width:42px!important}.site-logo{width:40px!important;height:40px!important;max-width:40px!important;max-height:40px!important}}
+  </style>
+  <style>
+    .beta-edition-banner,.launch-strip{display:none!important}.wrap{padding-top:10px!important}.topnav{padding:6px 8px!important;margin-bottom:8px!important}.brand,.topnav .brand{font-size:16px!important}.navlinks,.topnav .navlinks{gap:4px!important}.navgroup,.topnav .navgroup{gap:3px!important;padding:2px 3px!important;border-radius:8px!important}.navgroup-label,.topnav .navgroup-label{font-size:8px!important;letter-spacing:.04em!important}.navlink,.topnav .navlink{min-height:24px!important;padding:3px 7px!important;font-size:10.5px!important;border-radius:7px!important}.landing-compact .bento-note{grid-column:1/-1!important;min-height:auto!important}.hero-pill,.btn,button.btn,a.btn{min-height:26px!important;padding:4px 8px!important;font-size:11px!important}.key-list span{padding:3px 6px!important;font-size:9.5px!important}.bento-note,.input-tile,.card,.docbody,.rp-section,.rp-card,.rp-product,.rp-cloud,.rp-sources{padding:10px!important}img{max-height:64px!important}
+    .rp-tabs{grid-template-columns:repeat(auto-fit,minmax(96px,1fr))!important;gap:5px!important;margin:12px 0 10px!important;padding:4px!important;border-radius:12px!important}.rp-tab{min-height:30px!important;padding:5px 7px!important;border-radius:8px!important;font-size:11px!important;line-height:1.12!important;font-weight:850!important}.rp-tab.active{box-shadow:0 5px 12px rgba(23,100,107,.18)!important}@media(max-width:640px){.rp-tabs{grid-template-columns:repeat(2,minmax(0,1fr))!important}.rp-tab{min-height:28px!important;padding:5px 6px!important;font-size:10.5px!important}}
+  </style>
+  <style>
+    .topnav{background:linear-gradient(135deg,rgba(255,255,255,.97),rgba(247,251,255,.92))!important;border:1px solid rgba(15,23,42,.08)!important;border-radius:14px!important;box-shadow:0 12px 28px rgba(15,23,42,.08)!important}.topnav .brand,.brand{display:inline-flex!important;align-items:center!important;gap:7px!important;color:#10231f!important;font-weight:950!important}.topnav .brand::before,.brand::before{content:"";width:10px;height:10px;border-radius:50%;background:linear-gradient(135deg,#16a34a,#1d4ed8,#d97706);box-shadow:0 0 0 4px rgba(29,78,216,.09)}.topnav .navlinks,.navlinks{align-items:center!important;gap:5px!important}.topnav .navgroup,.navgroup{--menu-accent:#1d4ed8;--menu-soft:#eff6ff;--menu-text:#1e3a8a;position:relative!important;gap:4px!important;padding:3px 4px 4px!important;border:1px solid color-mix(in srgb,var(--menu-accent) 24%,#ffffff)!important;border-radius:10px!important;background:linear-gradient(135deg,#ffffff,color-mix(in srgb,var(--menu-soft) 76%,#ffffff))!important;box-shadow:inset 3px 0 0 var(--menu-accent),0 5px 13px rgba(15,23,42,.045)!important}.topnav .navlinks .navgroup:nth-of-type(1),.navlinks .navgroup:nth-of-type(1){--menu-accent:#16835d;--menu-soft:#ecfdf5;--menu-text:#14532d}.topnav .navlinks .navgroup:nth-of-type(2),.navlinks .navgroup:nth-of-type(2){--menu-accent:#1f6feb;--menu-soft:#eff6ff;--menu-text:#1e3a8a}.topnav .navlinks .navgroup:nth-of-type(3),.navlinks .navgroup:nth-of-type(3){--menu-accent:#b7791f;--menu-soft:#fffbeb;--menu-text:#78350f}.topnav .navlinks .navgroup:nth-of-type(4),.navlinks .navgroup:nth-of-type(4){--menu-accent:#7c3aed;--menu-soft:#f5f3ff;--menu-text:#4c1d95}.topnav .navlinks .navgroup:nth-of-type(5),.navlinks .navgroup:nth-of-type(5){--menu-accent:#0891b2;--menu-soft:#ecfeff;--menu-text:#164e63}.topnav .navgroup-label,.navgroup-label{display:inline-flex!important;align-items:center!important;gap:4px!important;color:var(--menu-text)!important;opacity:1!important;font-weight:950!important}.topnav .navgroup-label::before,.navgroup-label::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--menu-accent)}.topnav .navlink,.navlink{border-color:rgba(15,23,42,.08)!important;background:rgba(255,255,255,.86)!important;color:#253247!important;font-weight:850!important;box-shadow:0 1px 0 rgba(255,255,255,.7)!important;transition:background .15s ease,border-color .15s ease,color .15s ease,box-shadow .15s ease,transform .15s ease!important}.topnav .navlink:hover,.navlink:hover{background:var(--menu-soft)!important;border-color:var(--menu-accent)!important;color:var(--menu-text)!important;box-shadow:0 6px 14px color-mix(in srgb,var(--menu-accent) 16%,transparent)!important;transform:translateY(-1px)}.topnav .navlink:focus-visible,.navlink:focus-visible{outline:3px solid color-mix(in srgb,var(--menu-accent) 38%,transparent)!important;outline-offset:2px!important}.topnav .navlink.active,.navlink.active{background:linear-gradient(135deg,var(--menu-accent),color-mix(in srgb,var(--menu-accent) 72%,#111827))!important;border-color:transparent!important;color:#fff!important;box-shadow:0 7px 16px color-mix(in srgb,var(--menu-accent) 28%,transparent)!important}@media(max-width:760px){.topnav .navgroup,.navgroup{width:100%!important}.topnav .navlink,.navlink{flex:1 1 auto!important;text-align:center!important}}
+  </style>
+  <style>
+    .landing-compact .card.input-bento{grid-template-columns:minmax(560px,1.35fr) minmax(360px,.9fr)!important;gap:12px!important}
+    .entity-share-row{display:grid;grid-template-columns:minmax(210px,1fr) minmax(230px,.78fr);gap:10px;align-items:start}
+    .entity-field{min-width:0}
+    .entity-share-row .share-url{margin-top:0}
+    .entity-share-row .share-url input{min-width:0}
+    .entity-share-row .share-url label{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+    .entity-action-row{display:grid!important;grid-template-columns:minmax(210px,1fr) auto auto!important;gap:8px!important;align-items:center;margin-top:10px!important}
+    .entity-action-row .btn{min-height:34px!important;padding:7px 11px!important;width:auto!important;white-space:nowrap;text-align:center}
+    .entity-action-row #aiBtn{min-width:220px}
+    .entity-run-note{margin-top:7px!important;font-size:10.5px!important;line-height:1.35!important}
+    .entity-run-status:empty{display:none}
+    .landing-compact .input-tile.action-tile .btns{display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important;width:100%}
+    .landing-compact .input-tile.action-tile .btns #aiBtn{grid-column:1/-1}
+    .landing-compact .input-tile.action-tile .btn{width:100%;white-space:normal;text-align:center}
+    @media(max-width:1180px){.landing-compact .card.input-bento{grid-template-columns:minmax(0,1fr) minmax(340px,.7fr)!important}}
+    @media(max-width:760px){.landing-compact .card.input-bento{grid-template-columns:1fr!important}.landing-compact .input-tile:first-child,.landing-compact .input-tile:nth-child(2){grid-column:auto;grid-row:auto}.entity-share-row{grid-template-columns:1fr}.entity-action-row{grid-template-columns:1fr!important}.entity-action-row .btn,.entity-action-row #aiBtn{width:100%!important;min-width:0!important}}
+    @media(max-width:480px){.topnav{display:grid!important;grid-template-columns:46px minmax(0,1fr)!important;align-items:start!important;gap:7px!important}.topnav .logo-brand,.logo-brand{min-width:42px!important;grid-row:1!important}.topnav .navlinks,.navlinks{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;width:100%!important;gap:5px!important}.topnav .navlink,.topnav .navgroup-label{width:100%!important;min-height:28px!important;padding:4px 6px!important;font-size:9.5px!important;text-align:center!important}.topnav .navlink.active{background:#17646b!important;color:#fff!important;border-color:#17646b!important}.topnav .navgroup,.navgroup{display:block!important;min-width:0!important;width:100%!important;padding:2px!important}.topnav .navgroup[open]{grid-column:1/-1!important}.topnav .navgroup[open] .navlink{margin-top:4px!important}.entity-share-row .share-url{grid-template-columns:minmax(0,1fr) auto!important}.entity-share-row .share-url input{font-size:10px!important}}
+  </style>
+  <style>
+    body{font-family:Bahnschrift,"Aptos Display","Segoe UI",Arial,sans-serif!important;font-size:14px!important;line-height:1.5!important;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+    .topnav .navlink,.navlink{min-height:32px!important;padding:6px 10px!important;font-size:12px!important;line-height:1.2!important;font-weight:850!important;letter-spacing:0!important}
+    .topnav .navgroup-label,.navgroup-label{min-height:30px!important;padding:5px 8px!important;font-size:10px!important;line-height:1.2!important;letter-spacing:.04em!important}
+    label{font-size:11.5px!important;line-height:1.25!important;letter-spacing:.045em!important;margin:0 0 7px!important;color:#2f4843!important}
+    input,textarea,select{font-size:14px!important;line-height:1.45!important;min-height:40px!important}
+    textarea{min-height:118px!important}
+    .hint,.small,.status,.entity-run-note{font-size:12.5px!important;line-height:1.45!important;color:#52645f!important}
+    .input-tile.action-tile .small,.input-tile.action-tile .status,.input-tile.action-tile .entity-run-note{color:#d7e5e0!important}
+    .share-url input{font-size:12px!important;line-height:1.35!important;color:#17646b!important}
+    .btn,button.btn,a.btn,.hero-pill{min-height:34px!important;padding:7px 11px!important;font-size:13px!important;line-height:1.22!important;font-weight:850!important}
+    .entity-action-row .btn{min-height:36px!important;font-size:13px!important;white-space:normal!important}
+    .typeahead-option strong{font-size:14px!important;line-height:1.25!important}.typeahead-option span{font-size:12px!important;line-height:1.35!important}.typeahead-delete,.typeahead-empty{font-size:12px!important}
+    .docbar strong{font-size:15px!important;line-height:1.3!important}.docbody{font-size:15px!important;line-height:1.65!important}.docbody>.empty{font-size:14px!important;line-height:1.55!important;color:#667871!important;font-style:normal!important}
+    .rp-kicker,.rp-section::before,.rp-fact .l,.rp-proof span,.rp-key span,.meta span,.graph-metric span{font-size:11px!important;letter-spacing:.045em!important}.rp-badge,.pill,.source-btn{font-size:12px!important;line-height:1.25!important}.rp-fact .v,.rp-proof strong,.rp-key strong,.meta strong,.rp-card li,.rp-product p{font-size:14px!important;line-height:1.5!important}.rp-card h3,.rp-product h3{font-size:16px!important;line-height:1.25!important}.rp-summary-main p{font-size:15px!important;line-height:1.6!important}
+    .steps li{font-size:12px!important;line-height:1.3!important}.progress-title{font-size:13px!important}.progress-elapsed{font-size:12px!important}.factbox .fk{font-size:11px!important}.factbox .ft{font-size:12.5px!important;line-height:1.45!important}
+    @media(max-width:640px){body{font-size:14px!important}.topnav .navlink,.topnav .navgroup-label{font-size:11.5px!important;min-height:30px!important}.btn,button.btn,a.btn,.hero-pill{font-size:12.5px!important;min-height:34px!important}.hint,.small,.status,.entity-run-note{font-size:12px!important}.landing-compact .steps li,.graph-node b{font-size:11.5px!important}.key-list span{font-size:11px!important}}
+  </style>
+  <style>
+    :root{
+      --portal-bg:#fff7e8;
+      --portal-ink:#182132;
+      --portal-muted:#5f6878;
+      --portal-line:#f0d7c3;
+      --portal-teal:#008b83;
+      --portal-aqua:#00b8c8;
+      --portal-blue:#2563eb;
+      --portal-coral:#f05d5e;
+      --portal-gold:#f59e0b;
+      --portal-lime:#76b82a;
+    }
+    body{
+      min-height:100vh!important;
+      background:
+        radial-gradient(circle at 8% 6%,rgba(240,93,94,.16),transparent 25%),
+        radial-gradient(circle at 92% 10%,rgba(0,184,200,.18),transparent 28%),
+        linear-gradient(135deg,#fff7e8 0%,#eefbf7 46%,#fff1d8 100%)!important;
+      color:var(--portal-ink)!important;
+    }
+    .wrap{
+      max-width:1360px!important;
+      min-height:100vh!important;
+      padding:12px 14px 16px!important;
+      display:flex!important;
+      flex-direction:column!important;
+      gap:10px!important;
+    }
+    .topnav{
+      margin:0!important;
+      padding:8px 10px!important;
+      border-radius:14px!important;
+      background:rgba(255,255,255,.94)!important;
+      border-color:rgba(23,100,107,.16)!important;
+      box-shadow:0 12px 30px rgba(31,41,55,.07)!important;
+      flex-wrap:nowrap!important;
+    }
+    .topnav .navlinks,.navlinks{
+      display:grid!important;
+      grid-template-columns:repeat(5,minmax(108px,1fr))!important;
+      gap:8px!important;
+      flex:1 1 auto!important;
+      min-width:0!important;
+    }
+    .topnav .navlink,.navlink{
+      min-height:32px!important;
+      border-radius:9px!important;
+      background:#fff!important;
+      border-color:#d9e6e0!important;
+      color:#253047!important;
+    }
+    .topnav .navlink.active,.navlink.active{
+      background:linear-gradient(135deg,var(--portal-teal),var(--portal-aqua) 55%,var(--portal-blue))!important;
+      color:#fff!important;
+      border-color:transparent!important;
+      box-shadow:0 10px 24px rgba(0,139,131,.24)!important;
+    }
+    .topnav .navgroup,.navgroup{
+      background:#fff!important;
+      border-color:#d9e6e0!important;
+      width:auto!important;
+      min-width:0!important;
+      justify-content:center!important;
+    }
+    .topnav .navgroup-label,.navgroup-label{
+      color:#173f45!important;
+    }
+    .grid.landing-compact{
+      flex:1 1 auto!important;
+      display:grid!important;
+      grid-template-columns:minmax(340px,380px) minmax(0,1fr)!important;
+      grid-auto-rows:auto!important;
+      gap:14px!important;
+      margin:0!important;
+      min-height:0!important;
+      align-items:stretch!important;
+    }
+    .landing-compact .card.input-bento{
+      grid-column:1!important;
+      display:grid!important;
+      grid-template-columns:1fr!important;
+      grid-template-rows:auto auto!important;
+      gap:12px!important;
+      min-height:0!important;
+      height:auto!important;
+      align-self:stretch!important;
+    }
+    .landing-compact .input-tile{
+      padding:14px!important;
+      border-radius:14px!important;
+      border-color:#d9e6e0!important;
+      background:rgba(255,255,255,.96)!important;
+      box-shadow:0 12px 26px rgba(31,41,55,.06)!important;
+    }
+    .landing-compact .input-tile:first-child{
+      background:linear-gradient(135deg,#ffffff,#f7fbff 58%,#f0fdfa)!important;
+      border-top:4px solid #17646b!important;
+    }
+    .landing-compact .input-tile:nth-child(2){
+      min-height:0!important;
+      display:flex!important;
+      flex-direction:column!important;
+      background:linear-gradient(135deg,#ffffff,#f5fbf8)!important;
+      border-top:4px solid #22a699!important;
+    }
+    .landing-compact .input-tile:nth-child(2) textarea{
+      flex:1 1 auto!important;
+      min-height:72px!important;
+      max-height:none!important;
+      resize:none!important;
+    }
+    .entity-share-row{
+      grid-template-columns:1fr!important;
+      gap:8px!important;
+    }
+    .entity-share-row .share-url{
+      grid-template-columns:minmax(0,1fr) auto!important;
+      padding:6px!important;
+    }
+    .entity-action-row{
+      display:grid!important;
+      grid-template-columns:1fr 1fr!important;
+      gap:8px!important;
+      margin-top:8px!important;
+    }
+    .entity-action-row #aiBtn{
+      grid-column:1/-1!important;
+      min-width:0!important;
+    }
+    .entity-action-row .btn{
+      width:100%!important;
+      min-width:0!important;
+      min-height:40px!important;
+      padding:9px 12px!important;
+      border-radius:11px!important;
+      font-size:12px!important;
+      line-height:1.1!important;
+      white-space:nowrap!important;
+    }
+    .typeahead{
+      position:relative!important;
+      z-index:40!important;
+    }
+    .typeahead-list{
+      display:block!important;
+      left:0!important;
+      right:auto!important;
+      top:calc(100% + 8px)!important;
+      width:min(680px,calc(100vw - 32px))!important;
+      max-height:340px!important;
+      overflow-y:auto!important;
+      padding:8px!important;
+      background:#fffdfa!important;
+      border-color:#cbd8d2!important;
+      box-shadow:0 20px 44px rgba(31,41,55,.16)!important;
+    }
+    .typeahead-list[hidden]{display:none!important}
+    .typeahead-row{
+      display:grid!important;
+      grid-template-columns:1fr!important;
+      gap:0!important;
+      align-items:stretch!important;
+      min-height:58px!important;
+      margin:0 0 6px!important;
+    }
+    .typeahead-row:last-child{margin-bottom:0!important}
+    #entitySuggestions button.typeahead-option{
+      display:flex!important;
+      flex-direction:column!important;
+      align-items:flex-start!important;
+      justify-content:center!important;
+      width:100%!important;
+      height:auto!important;
+      min-height:58px!important;
+      padding:11px 13px!important;
+      border:1px solid transparent!important;
+      border-radius:11px!important;
+      background:#f8fafc!important;
+      color:#172033!important;
+      text-align:left!important;
+      white-space:normal!important;
+      line-height:1.25!important;
+      box-shadow:0 8px 20px rgba(31,41,55,.07)!important;
+    }
+    #entitySuggestions .typeahead-row[data-tone="0"] button.typeahead-option{background:linear-gradient(135deg,#ecfeff,#eff6ff)!important;border-color:#93c5fd!important}
+    #entitySuggestions .typeahead-row[data-tone="1"] button.typeahead-option{background:linear-gradient(135deg,#f0fdf4,#ecfdf5)!important;border-color:#86efac!important}
+    #entitySuggestions .typeahead-row[data-tone="2"] button.typeahead-option{background:linear-gradient(135deg,#fff7ed,#fffbeb)!important;border-color:#fbbf24!important}
+    #entitySuggestions .typeahead-row[data-tone="3"] button.typeahead-option{background:linear-gradient(135deg,#fdf2f8,#f5f3ff)!important;border-color:#d8b4fe!important}
+    #entitySuggestions button.typeahead-option:hover,
+    #entitySuggestions button.typeahead-option.active{
+      border-color:#0f766e!important;
+      box-shadow:0 14px 28px rgba(15,118,110,.18)!important;
+      transform:translateY(-1px)!important;
+    }
+    #entitySuggestions button.typeahead-option strong,
+    #entitySuggestions button.typeahead-option span{
+      display:block!important;
+      max-width:100%!important;
+      overflow-wrap:anywhere!important;
+      white-space:normal!important;
+    }
+    .typeahead-list .typeahead-delete{display:none!important}
+    .typeahead-empty{
+      display:block!important;
+      padding:11px 12px!important;
+      line-height:1.4!important;
+      white-space:normal!important;
+    }
+    @media(max-width:520px){
+      .typeahead-list{width:100%!important;right:0!important}
+      .typeahead-row{grid-template-columns:1fr!important}
+    }
+    label{
+      color:#344154!important;
+    }
+    input,textarea,select{
+      border-color:#cbd8d2!important;
+      background:#fffdfa!important;
+    }
+    input:focus,textarea:focus,select:focus{
+      outline:3px solid rgba(0,184,200,.22)!important;
+      border-color:#1f6feb!important;
+    }
+    #entityName{
+      border-color:#17646b!important;
+      box-shadow:0 0 0 0 rgba(23,100,107,.34),0 10px 22px rgba(23,100,107,.08)!important;
+      animation:entityNameGlow 2.8s ease-in-out infinite!important;
+    }
+    #entityName:focus{
+      animation:none!important;
+      box-shadow:0 0 0 4px rgba(31,111,235,.18),0 12px 26px rgba(31,111,235,.14)!important;
+    }
+    @keyframes entityNameGlow{
+      0%,100%{box-shadow:0 0 0 0 rgba(23,100,107,.28),0 10px 22px rgba(23,100,107,.08)}
+      50%{box-shadow:0 0 0 7px rgba(23,100,107,.08),0 14px 28px rgba(31,111,235,.14)}
+    }
+    @media(prefers-reduced-motion:reduce){#entityName{animation:none!important}}
+    .hint,.small,.status,.entity-run-note{
+      color:var(--portal-muted)!important;
+    }
+    .btn,button.btn,a.btn{
+      border-radius:10px!important;
+      border-color:#d9e6e0!important;
+      background:#fff!important;
+      color:#273247!important;
+      box-shadow:0 8px 16px rgba(31,41,55,.06)!important;
+    }
+    .btn.good,button.btn.good,a.btn.good{
+      background:linear-gradient(135deg,#17646b,#1f6feb)!important;
+      border-color:transparent!important;
+      color:#fff!important;
+    }
+    .entity-action-row #aiBtn{
+      background:linear-gradient(135deg,#17646b,#22a699)!important;
+      border-color:transparent!important;
+      color:#fff!important;
+      box-shadow:0 12px 22px rgba(23,100,107,.2)!important;
+    }
+    .entity-action-row .btn:not(#aiBtn){
+      background:linear-gradient(135deg,#ffffff,#f8fbff)!important;
+      border:1px solid #9fb8c9!important;
+      color:#173f45!important;
+      box-shadow:0 8px 16px rgba(15,23,42,.07)!important;
+    }
+    .entity-action-row .btn:not(#aiBtn):hover{
+      background:linear-gradient(135deg,#eef8f5,#eff6ff)!important;
+      border-color:#17646b!important;
+      color:#10231f!important;
+    }
+    .landing-compact .entity-action-row button.btn,
+    .landing-compact .entity-action-row #refreshDataBtn,
+    .landing-compact .entity-action-row button[onclick="clearForm()"]{
+      min-height:42px!important;
+      height:42px!important;
+      padding:10px 12px!important;
+      border-radius:11px!important;
+      font-size:12px!important;
+      line-height:1.1!important;
+      white-space:nowrap!important;
+    }
+    .landing-compact .entity-action-row #refreshDataBtn,
+    .landing-compact .entity-action-row button[onclick="clearForm()"]{
+      border:1px solid #9fb8c9!important;
+      background:linear-gradient(135deg,#ffffff,#f8fbff)!important;
+      color:#173f45!important;
+      box-shadow:0 8px 16px rgba(15,23,42,.07)!important;
+    }
+    .doc.output-bento{
+      grid-column:2!important;
+      min-height:0!important;
+      height:auto!important;
+      min-height:560px!important;
+      align-self:stretch!important;
+      display:flex!important;
+      flex-direction:column!important;
+      border-radius:16px!important;
+      border-color:#d9e6e0!important;
+      background:rgba(255,255,255,.96)!important;
+      box-shadow:0 16px 34px rgba(31,41,55,.09)!important;
+      overflow:hidden!important;
+    }
+    .docbar{
+      flex:0 0 auto!important;
+      padding:10px 12px!important;
+      background:linear-gradient(135deg,#f8fbff,#f0fdfa)!important;
+      border-color:#d9e6e0!important;
+    }
+    .docbar strong{
+      color:#1d2a3d!important;
+    }
+    .docbody{
+      flex:1 1 auto!important;
+      min-height:0!important;
+      overflow:auto!important;
+      padding:18px!important;
+      background:linear-gradient(180deg,#ffffff,#f8fbff)!important;
+    }
+    .docbody>.empty{
+      min-height:420px!important;
+      display:grid!important;
+      place-items:center!important;
+      margin:0!important;
+      border:1px dashed #b7c9c1!important;
+      border-radius:14px!important;
+      background:
+        radial-gradient(circle at 18% 18%,rgba(23,100,107,.08),transparent 28%),
+        radial-gradient(circle at 82% 22%,rgba(31,111,235,.1),transparent 30%),
+        #fffdf8!important;
+      color:#475569!important;
+      text-align:center!important;
+      font-size:15px!important;
+      font-weight:800!important;
+    }
+    .progress{
+      border-color:rgba(255,255,255,.18)!important;
+      background:linear-gradient(135deg,rgba(0,139,131,.14),rgba(245,158,11,.12))!important;
+    }
+    .steps li.done .dot,.steps li.active .dot::after{
+      background:var(--portal-lime)!important;
+    }
+    @media(max-width:760px) and (min-width:561px){
+      .topnav .navlinks,.navlinks{grid-template-columns:repeat(4,minmax(100px,1fr))!important;gap:6px!important;}
+      .topnav .navlink,.navlink,.topnav .navgroup-label,.navgroup-label{min-height:30px!important;font-size:11px!important;padding:5px 7px!important;}
+      .grid.landing-compact{
+        grid-template-columns:minmax(285px,.74fr) minmax(240px,1.26fr)!important;
+        grid-auto-rows:1fr!important;
+      }
+      .landing-compact .card.input-bento{grid-column:1!important;height:100%!important;}
+      .doc.output-bento{grid-column:2!important;height:100%!important;min-height:0!important;}
+      .landing-compact .input-tile{padding:10px!important;}
+      .landing-compact .input-tile:nth-child(2) textarea{min-height:68px!important;}
+      .entity-run-note{font-size:11.5px!important;line-height:1.35!important;}
+      .docbody>.empty{font-size:13px!important;}
+    }
+    @media(max-width:560px){
+      .wrap{min-height:auto!important;}
+      .grid.landing-compact{grid-template-columns:1fr!important;grid-auto-rows:auto!important;}
+      .landing-compact .card.input-bento,.doc.output-bento{grid-column:1!important;height:auto!important;}
+      .landing-compact .card.input-bento{grid-template-rows:auto!important;}
+      .doc.output-bento{min-height:360px!important;}
+    }
+    @media(max-width:640px){
+      .wrap{padding:10px!important;}
+      .entity-share-row{grid-template-columns:1fr!important;}
+      .landing-compact .input-tile:nth-child(2) textarea{min-height:92px!important;}
+      .doc.output-bento{min-height:300px!important;}
+    }
+  </style>
+  <style>
+    .rp-section.signals{padding:0;border:0;background:transparent}.rp-decision-board{display:grid!important;grid-template-columns:minmax(260px,.95fr) minmax(320px,1.35fr);gap:12px;margin:10px 0 18px!important}.rp-decision-primary,.rp-decision-card,.rp-decision-next{border:1px solid #d9e1d8;border-radius:16px;background:#fffdf8;box-shadow:0 12px 28px rgba(37,54,48,.06);overflow-wrap:anywhere}.rp-decision-primary{min-height:100%;padding:18px;background:linear-gradient(145deg,#10231f,#17646b 62%,#d49747);color:#fff;display:flex;flex-direction:column;justify-content:space-between}.rp-decision-primary span,.rp-decision-card span,.rp-decision-next span{display:block;font-size:10px;font-weight:950;letter-spacing:.08em;text-transform:uppercase}.rp-decision-primary span{color:#c8f5ec}.rp-decision-primary h3{margin:9px 0 12px;color:#fff;font-size:22px;line-height:1.08}.rp-decision-primary p{margin:0;color:#f3fbf8;font-size:15px;line-height:1.55;font-weight:800}.rp-decision-stack{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}.rp-decision-card{padding:13px 14px;border-top:5px solid #1f6feb}.rp-decision-card:nth-child(2){border-top-color:#16835d}.rp-decision-card:nth-child(3){border-top-color:#d49747}.rp-decision-card:nth-child(4){border-top-color:#7c3aed}.rp-decision-card span,.rp-decision-next span{color:#62726f}.rp-decision-card strong,.rp-decision-next strong{display:block;margin-top:5px;color:#10231f;font-size:14px}.rp-decision-card p,.rp-decision-next p{margin:7px 0 0;color:#334155;font-size:13px;line-height:1.45;font-weight:750}.rp-decision-next{grid-column:1/-1;padding:14px 16px;border-color:#fcd34d;background:linear-gradient(135deg,#fffbeb,#fffdf8)}.rp-decision-next strong{color:#92400e}@media(max-width:900px){.rp-decision-board{grid-template-columns:1fr}.rp-decision-stack{grid-template-columns:1fr 1fr}}@media(max-width:640px){.rp-decision-stack{grid-template-columns:1fr}.rp-decision-primary h3{font-size:19px}}
+  </style>
+</head>
+<body>
+  <section class="beta-edition-banner" aria-label="Beta Edition of Entity Researcher">
+    <div class="wave" aria-hidden="true"></div>
+    <div class="beta-copy">
+      <div class="eyebrow">Beta Edition of</div>
+      <h1>Entity Researcher</h1>
+      <div class="cube" aria-hidden="true"><span></span></div>
+    </div>
+  </section>
+  <div class="wrap">
+    <nav class="topnav">
+      <a class="brand logo-brand" href="/research" title="Entity Researcher home" aria-label="Entity Researcher home">
+        <img class="site-logo" src="assets/entity-intelligence-logo.svg" alt="Entity Researcher" />
+      </a>
+      <span class="navlinks" aria-label="Main navigation">
+        <a class="navlink active" href="/portal" title="Research an entity and generate the intelligence dossier">User Portal</a>
+        <a class="navlink" href="/markets" title="Browse CSI entities by vertical market and operating group">Search CSI Company</a>
+        <a class="navlink" href="/feedback" title="Submit a quick correction for an entity">Feedback</a>
+        <a class="navlink" href="/dashboard" title="Monitor portfolio coverage, usage, latency, and operational health">Portfolio Dashboard</a>
+        <details class="navgroup" aria-label="Admin portal menu">
+          <summary class="navgroup-label" title="Open admin and support pages">Admin Portal</summary>
+          <a class="navlink" href="/admin" title="Manage registry data, deletions, feedback, lessons, and admin checks">Admin Home</a>
+          <a class="navlink" href="/scan" title="Review CSI acquisition and vertical scan results">New Acquisitons</a>
+          <a class="navlink" href="/markets" title="Browse CSI entities by vertical market and operating group">Search CSI Company</a>
+          <a class="navlink" href="/people" title="Explore people, leaders, and relationship signals for an entity">People Graph</a>
+          <a class="navlink" href="/workflow" title="See how documents and public sources are captured, extracted, and reconciled">Extraction Workflow</a>
+          <a class="navlink" href="/flow" title="View the data flow, architecture, and system process map">Data Flow</a>
+          <a class="navlink" href="/lessons" title="Review analyst lessons, data-quality patterns, and research improvements">Lessons Learned</a>
+          <a class="navlink" href="/usage" title="Inspect AI token usage, costs, and request-volume trends">Token Usage</a>
+          <a class="navlink" href="/help" title="Open user guidance, workflow notes, and troubleshooting help">Help</a>
+        </details>
+      </span>
+    </nav>
+    <div class="grid landing-compact">
+      <aside class="card input-bento">
+        <div class="input-tile">
+        <label for="entityName">Entity name</label>
+        <div class="entity-share-row">
+          <div class="entity-field">
+            <div class="typeahead">
+              <input id="entityName" placeholder="Search or pick an uploaded CSI AIF entity" autocomplete="off" aria-autocomplete="list" aria-controls="entitySuggestions" aria-expanded="false" />
+              <div id="entitySuggestions" class="typeahead-list" role="listbox" hidden></div>
+            </div>
+          </div>
+          <div class="share-url" aria-label="Shareable entity URL">
+            <label for="entityShareUrl">Share URL</label>
+            <input id="entityShareUrl" type="text" readonly value="Share link appears after search" title="Shareable entity URL" />
+            <button class="btn" type="button" onclick="copyEntityShareUrl()" title="Copy a direct link for this entity">Copy URL</button>
+          </div>
+        </div>
+        <div class="hint">Click to open the uploaded AIF entity list, then type to narrow by company, alias, operating group, or jurisdiction.</div>
+        <div class="btns entity-action-row">
+          <button class="btn good" id="aiBtn" onclick="generateWithAI()">Research with Microsoft AI</button>
+          <button class="btn" id="refreshDataBtn" onclick="refreshCurrentEntityData()" title="Fetch the latest live-web dossier for the current entity and update the saved research record">Refresh Data</button>
+          <button class="btn" onclick="clearForm()">Reset</button>
+          <a class="btn" href="/feedback" title="Submit a quick correction for this data">Feedback</a>
+        </div>
+        <p class="status entity-run-status" id="aiStatus"></p>
+        <div class="progress hidden" id="progress">
+          <div class="progress-head">
+            <span class="spinner"></span>
+            <span class="progress-title" id="progressTitle">Researching…</span>
+            <span class="progress-elapsed" id="progressElapsed">0s</span>
+          </div>
+          <ul class="steps" id="steps"></ul>
+          <div class="factbox">
+            <div class="fk">Did you know?</div>
+            <div class="ft" id="factText"></div>
+          </div>
+        </div>
+        <p class="small entity-run-note">Runs server-side on Azure using Microsoft AI and live web grounding. Research can take up to ~2.5 minutes.</p>
+        </div>
+
+        <div class="input-tile">
+        <label for="evidenceNotes">Research context and source links</label>
+        <textarea id="evidenceNotes" placeholder="Paste public findings, customer context, product URLs, support notes, architecture hints, or source links."></textarea>
+        <div class="hint">Optional. Add known facts and URLs so the dossier is grounded and not over-confident.</div>
+        </div>
+      </aside>
+
+      <main class="doc output-bento">
+        <div class="docbar">
+          <strong>Key Intelligence Output</strong>
+          <div class="btns" style="margin:0">
+            <button class="btn" onclick="copyDocument()">Copy</button>
+            <button class="btn good" onclick="printDocument()">Print / Save PDF</button>
+          </div>
+        </div>
+        <article id="businessDoc" class="docbody">
+          <p class="empty">Enter an entity name and click “Research with Microsoft AI.”</p>
+        </article>
+      </main>
+    </div>
+  </div>
+
+<script>
+// Server-side proxy endpoint. On the Azure static site it calls the Azure App
+// Service proxy; when served locally (e.g. by proxy-app/server.js) it uses the
+// same origin so the local Phi-enhanced proxy is used automatically.
+const AZURE_PROXY_ORIGIN = "https://csi-proxy-ca-18145.azurewebsites.net";
+const PROXY_URL = /web\.core\.windows\.net$/i.test(location.hostname)
+  ? (AZURE_PROXY_ORIGIN + "/api/extract")
+  : (location.origin + "/api/extract");
+const NEWS_URL = PROXY_URL.replace(/\/api\/extract$/, '/api/news');
+const LINK_CHECK_URL = PROXY_URL.replace(/\/api\/extract$/, '/api/check-links');
+const DOSSIER_CACHE_URL = PROXY_URL.replace(/\/api\/extract$/, '/api/dossier-cache');
+const ENTITY_SUGGESTIONS_URL = PROXY_URL.replace(/\/api\/extract$/, '/api/entity-suggestions');
+const ENTITY_DELETE_URL = PROXY_URL.replace(/\/api\/extract$/, '/api/entity-registry/delete');
+const today = new Date().toLocaleDateString(undefined,{year:'numeric',month:'short',day:'numeric'});
+const UI_STATE_KEY = 'csiEntityProfiler.uiState.v2';
+const OUTPUT_FLOW_VERSION = 3;
+const ENTITY_SUGGESTION_DELETED_KEY = 'csiEntityProfiler.deletedSuggestions.v1';
+let restoringUiState = false;
+let researchInFlight = false;
+let researchRunId = 0;
+let activeResearchController = null;
+let entitySuggestionCache = [];
+let deletedEntitySuggestionKeys = new Set(JSON.parse(localStorage.getItem(ENTITY_SUGGESTION_DELETED_KEY) || '[]'));
+let activeSuggestionIndex = -1;
+let entitySuggestionTimer = null;
+
+const ENTITY_SUGGESTION_SEEDS = [
+  {name:'Constellation Software Inc.', entityType:'parent company', operatingGroup:'Constellation Software'},
+  {name:'Harris Computer', entityType:'operating group', operatingGroup:'Harris Computer'},
+  {name:'Volaris Group', entityType:'operating group', operatingGroup:'Volaris Group'},
+  {name:'Jonas Software', entityType:'operating group', operatingGroup:'Jonas Software'},
+  {name:'Topicus', entityType:'public subsidiary', operatingGroup:'Topicus'},
+  {name:'Perseus Group', entityType:'operating group', operatingGroup:'Perseus Group'},
+  {name:'Vela Software', entityType:'operating group', operatingGroup:'Vela Software'},
+  {name:'Lumine Group', entityType:'public subsidiary', operatingGroup:'Lumine Group'},
+  {name:'Modaxo', entityType:'operating group', operatingGroup:'Modaxo'},
+  {name:'Andromeda', entityType:'operating group', operatingGroup:'Andromeda'},
+  {name:'Kinetic Solutions', entityType:'portfolio company', operatingGroup:'Volaris Group'},
+  {name:'Squirrel Systems', entityType:'portfolio company', operatingGroup:'Volaris Group'},
+  {name:'eScholar', entityType:'portfolio company', operatingGroup:'Harris Computer'},
+  {name:'iMDsoft', entityType:'portfolio company', operatingGroup:'Harris Computer'}
+];
+
+function esc(s){return String(s||'').replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));}
+
+function decodeTextEntities(value){
+  return String(value || '')
+    .replace(/&amp;/gi, '&')
+    .replace(/&nbsp;/gi, ' ')
+    .replace(/&quot;/gi, '"')
+    .replace(/&#39;|&apos;/gi, "'")
+    .replace(/&lt;/gi, '<')
+    .replace(/&gt;/gi, '>');
+}
+
+function cleanDisplayText(value){
+  let text = decodeTextEntities(value)
+    .replace(/\r?\n+/g, ' ')
+    .replace(/^\s*#{1,6}\s*/g, '')
+    .replace(/\*\*([^*]+)\*\*/g, '$1')
+    .replace(/__([^_]+)__/g, '$1')
+    .replace(/`([^`]+)`/g, '$1')
+    .replace(/\s+/g, ' ')
+    .trim();
+  text = text.replace(/^Next question\s*\*{0,2}\s*/i, 'Next question: ');
+  text = text.replace(/^Next question(?=[A-Z])/i, 'Next question: ');
+  text = text.replace(/\s+([,.;:!?])/g, '$1').replace(/(:)(\S)/g, '$1 $2');
+  return text;
+}
+
+function isProductCatalogHousekeeping(value){
+  return /^Product catalog validation:/i.test(cleanDisplayText(value))
+    || /^Validate product catalog manually/i.test(cleanDisplayText(value));
+}
+
+function displayTitle(value){
+  return esc(cleanDisplayText(value));
+}
+
+function entityTypeTitle(value){
+  const text = cleanDisplayText(value).replace(/_/g, ' ').toLowerCase();
+  if(!text) return '';
+  const known = {
+    'operating group': 'Operating Group',
+    'parent company': 'Parent Company',
+    'portfolio company': 'Portfolio Company',
+    'public subsidiary': 'Public Subsidiary'
+  };
+  return known[text] || text.replace(/\b\w/g, char => char.toUpperCase());
+}
+
+function suggestionKey(value){
+  return cleanDisplayText(value).toLowerCase().replace(/\b(inc|incorporated|limited|ltd|llc|corp|corporation|company|co|software|systems)\b/g, ' ').replace(/[^a-z0-9]+/g, ' ').trim();
+}
+
+function suggestionDeleteKey(item){
+  return `${suggestionKey(item?.operatingGroup || '*')}|${suggestionKey(item?.name || item?.canonicalName || '')}`;
+}
+
+function mergeEntitySuggestions(items){
+  const byName = new Map();
+  [...ENTITY_SUGGESTION_SEEDS, ...entitySuggestionCache, ...asArray(items)].forEach(item => {
+    const name = cleanDisplayText(item?.name || item?.canonicalName || '');
+    const key = [suggestionKey(name), suggestionKey(item?.operatingGroup || ''), suggestionKey(item?.jurisdiction || '')].filter(Boolean).join('|');
+    const normalized = {...item, name};
+    if(!key || deletedEntitySuggestionKeys.has(suggestionDeleteKey(normalized)) || byName.has(key)) return;
+    byName.set(key, normalized);
+  });
+  entitySuggestionCache = [...byName.values()];
+  return entitySuggestionCache;
+}
+
+function localEntitySuggestions(query){
+  const wanted = suggestionKey(query);
+  const all = mergeEntitySuggestions([]);
+  if(!wanted) return all.slice(0, 24);
+  return all.map(item => {
+    const names = [item.name, item.legalName, ...(item.aliases || [])].map(suggestionKey).filter(Boolean);
+    const exact = names.some(name => name === wanted);
+    const starts = names.some(name => name.startsWith(wanted));
+    const contains = names.some(name => name.includes(wanted));
+    return contains ? {...item, _score: exact ? 3 : starts ? 2 : 1} : null;
+  }).filter(Boolean).sort((a,b) => b._score - a._score || cleanDisplayText(a.name).localeCompare(cleanDisplayText(b.name))).slice(0, 24);
+}
+
+function suggestionMeta(item){
+  const bits = [];
+  if(item.entityType) bits.push(entityTypeTitle(item.entityType));
+  if(item.operatingGroup && suggestionKey(item.operatingGroup) !== suggestionKey(item.name)) bits.push(`Group: ${cleanDisplayText(item.operatingGroup)}`);
+  if(item.jurisdiction) bits.push(cleanDisplayText(item.jurisdiction));
+  if(item.source === 'CSI AIF 2026') bits.push(`AIF p.${cleanDisplayText(item.printedPage || item.sourcePdfPage || '') || 'source'}`);
+  const domain = urlDomain(item.officialWebsite || '');
+  if(domain) bits.push(domain);
+  return bits.join(' • ');
+}
+
+function hideEntitySuggestions(){
+  const input = document.getElementById('entityName');
+  const list = document.getElementById('entitySuggestions');
+  if(list) list.hidden = true;
+  if(input) input.setAttribute('aria-expanded', 'false');
+  activeSuggestionIndex = -1;
+}
+
+function chooseEntitySuggestion(item){
+  const input = document.getElementById('entityName');
+  if(!input || !item?.name) return;
+  const name = cleanDisplayText(item.name);
+  const typeTitle = entityTypeTitle(item.entityType);
+  input.value = name;
+  input.title = typeTitle ? `${typeTitle}: ${name}` : name;
+  input.setAttribute('aria-label', typeTitle ? `${typeTitle} name` : 'Entity name');
+  hideEntitySuggestions();
+  updateShareEntityUrl(true);
+  saveUiState();
+  input.focus();
+}
+
+async function deleteEntitySuggestion(item, reason, lesson){
+  if(!item?.name) return;
+  const name = cleanDisplayText(item.name);
+  const operatingGroup = cleanDisplayText(item.operatingGroup || '');
+  if(!confirm(`Purge "${name}" from the User Portal registry data?\n\nThis removes it from typeahead suggestions and dataset-backed lookups.`)) return;
+  const learning = lesson || prompt(`What should future data generation learn from purging "${name}"?`, `Do not include ${name} as an active CSI entity unless a current official source verifies the relationship.`);
+  if(learning === null) return;
+  try{
+    const res = await fetch(ENTITY_DELETE_URL, {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        name,
+        operatingGroup,
+        reason:reason || 'Purged as incorrect from Entity Researcher User Portal',
+        lesson:learning.trim() || `Do not include ${name} as an active CSI entity unless a current official source verifies the relationship.`,
+        preventionRule:'Compare future generated candidates against purge tombstones and require current official-source evidence before re-adding.'
+      })
+    });
+    const data = await res.json().catch(() => ({}));
+    if(!res.ok || data.error) throw new Error(data.error || `Delete failed with HTTP ${res.status}`);
+    const key = suggestionDeleteKey({name, operatingGroup});
+    deletedEntitySuggestionKeys.add(key);
+    localStorage.setItem(ENTITY_SUGGESTION_DELETED_KEY, JSON.stringify([...deletedEntitySuggestionKeys]));
+    entitySuggestionCache = entitySuggestionCache.filter(entry => suggestionDeleteKey(entry) !== key);
+    renderEntitySuggestions(localEntitySuggestions(document.getElementById('entityName')?.value || ''));
+    setStatus(`Purged ${name} from registry data and captured the lesson learned.`, '#16835d');
+  }catch(error){
+    setStatus(error.message || 'Could not purge registry entry.', '#b42318');
+  }
+}
+
+function purgeCurrentEntityData(){
+  const input = document.getElementById('entityName');
+  const name = cleanDisplayText(input?.value || '');
+  if(!name){
+    setStatus('Enter or select the incorrect entity name first.', '#b42318');
+    input?.focus();
+    return;
+  }
+  const match = entitySuggestionCache.find(item => suggestionKey(item.name) === suggestionKey(name));
+  const reason = prompt(`Why should "${name}" be purged?`, 'Incorrect entity data reported from User Portal');
+  if(reason === null) return;
+  const lesson = prompt(`What should future datasets learn so this mistake is not repeated?`, `Do not include ${name} as an active CSI entity unless a current official source verifies the relationship.`);
+  if(lesson === null) return;
+  deleteEntitySuggestion(match || { name }, reason.trim() || 'Incorrect entity data reported from User Portal', lesson.trim());
+}
+
+function renderEntitySuggestions(items){
+  const input = document.getElementById('entityName');
+  const list = document.getElementById('entitySuggestions');
+  if(!input || !list) return;
+  activeSuggestionIndex = Math.min(activeSuggestionIndex, items.length - 1);
+  if(!items.length){
+    list.innerHTML = input.value.trim().length >= 2 ? '<div class="typeahead-empty">No local match yet. You can still research this exact name.</div>' : '';
+    list.hidden = !list.innerHTML;
+    input.setAttribute('aria-expanded', list.hidden ? 'false' : 'true');
+    return;
+  }
+  list.innerHTML = items.map((item, index) => `<div class="typeahead-row" data-tone="${index % 4}" role="option" aria-selected="${index === activeSuggestionIndex ? 'true' : 'false'}"><button type="button" class="typeahead-option${index === activeSuggestionIndex ? ' active' : ''}" data-index="${index}"><strong>${displayTitle(item.name)}</strong><span>${esc(suggestionMeta(item) || 'Known CSI registry entity')}</span></button></div>`).join('');
+  list.hidden = false;
+  input.setAttribute('aria-expanded', 'true');
+  list.querySelectorAll('.typeahead-option').forEach(btn => {
+    btn.addEventListener('mousedown', event => event.preventDefault());
+    btn.addEventListener('click', () => chooseEntitySuggestion(items[Number(btn.dataset.index)]));
+  });
+}
+
+async function refreshEntitySuggestions(query){
+  try{
+    const res = await fetch(`${ENTITY_SUGGESTIONS_URL}?q=${encodeURIComponent(query || '')}&top=120`, { signal: AbortSignal.timeout(5000) });
+    if(!res.ok) return;
+    const data = await res.json();
+    mergeEntitySuggestions(data.items || []);
+    const input = document.getElementById('entityName');
+    if(input && input.value.trim() === query.trim()) renderEntitySuggestions(localEntitySuggestions(query));
+  }catch(_){ }
+}
+
+function initEntityTypeahead(){
+  mergeEntitySuggestions([]);
+  const input = document.getElementById('entityName');
+  const list = document.getElementById('entitySuggestions');
+  if(!input || !list) return;
+  input.addEventListener('input', () => {
+    const query = input.value || '';
+    input.title = query;
+    input.setAttribute('aria-label', 'Entity name');
+    activeSuggestionIndex = -1;
+    renderEntitySuggestions(localEntitySuggestions(query));
+    clearTimeout(entitySuggestionTimer);
+    entitySuggestionTimer = setTimeout(() => refreshEntitySuggestions(query), 180);
+  });
+  input.addEventListener('focus', () => {
+    renderEntitySuggestions(localEntitySuggestions(input.value || ''));
+    refreshEntitySuggestions(input.value || '');
+  });
+  input.addEventListener('keydown', event => {
+    const options = [...list.querySelectorAll('.typeahead-option')];
+    if(list.hidden || !options.length) return;
+    if(event.key === 'ArrowDown'){
+      event.preventDefault();
+      activeSuggestionIndex = (activeSuggestionIndex + 1) % options.length;
+      renderEntitySuggestions(localEntitySuggestions(input.value || ''));
+    }else if(event.key === 'ArrowUp'){
+      event.preventDefault();
+      activeSuggestionIndex = (activeSuggestionIndex - 1 + options.length) % options.length;
+      renderEntitySuggestions(localEntitySuggestions(input.value || ''));
+    }else if(event.key === 'Enter' && activeSuggestionIndex >= 0){
+      event.preventDefault();
+      chooseEntitySuggestion(localEntitySuggestions(input.value || '')[activeSuggestionIndex]);
+    }else if(event.key === 'Escape'){
+      hideEntitySuggestions();
+    }
+  });
+  document.addEventListener('click', event => {
+    if(!event.target.closest('.typeahead')) hideEntitySuggestions();
+  });
+}
+
+function displayEntityName(raw, dossier){
+  const candidates = [
+    dossier?.entityName,
+    dossier?.canonicalName,
+    dossier?.companyName,
+    dossier?.name,
+    raw
+  ];
+  for(const candidate of candidates){
+    const firstLine = String(candidate || '').split(/\r?\n/).find(Boolean) || '';
+    let name = cleanDisplayText(firstLine)
+      .replace(/^Dedicated entity research profile\b/i, '')
+      .trim();
+    if(!name) continue;
+    if(/^imdsoft$/i.test(name)) return 'iMDsoft';
+    if(/^eschoolar$/i.test(name)) return 'eScholar';
+    if(name === name.toLowerCase()) name = name.replace(/\b\w/g, c => c.toUpperCase());
+    return name;
+  }
+  return 'Entity';
+}
+
+function entityShareBaseUrl(){
+  if(location.protocol === 'file:') return 'https://csiwebca18145.z9.web.core.windows.net/research';
+  return `${location.origin}${location.pathname || '/research'}`;
+}
+
+function buildEntityShareUrl(entity){
+  const name = cleanDisplayText(entity || document.getElementById('entityName')?.value || '');
+  if(!name) return '';
+  const url = new URL(entityShareBaseUrl());
+  url.searchParams.set('entity', name);
+  return url.toString();
+}
+
+function updateShareEntityUrl(updateAddressBar = false){
+  const field = document.getElementById('entityShareUrl');
+  const entity = cleanDisplayText(document.getElementById('entityName')?.value || '');
+  const shareUrl = buildEntityShareUrl(entity);
+  if(field) field.value = shareUrl || 'Share link appears after search';
+  if(updateAddressBar && history.replaceState && location.protocol !== 'file:'){
+    const next = new URL(location.href);
+    if(entity) next.searchParams.set('entity', entity);
+    else next.searchParams.delete('entity');
+    next.searchParams.delete('name');
+    next.searchParams.delete('q');
+    history.replaceState(null, '', next.toString());
+  }
+  return shareUrl;
+}
+
+async function copyEntityShareUrl(){
+  const shareUrl = updateShareEntityUrl(true);
+  if(!shareUrl){
+    setStatus('Enter an entity name first to create a share URL.', '#d97706');
+    document.getElementById('entityName')?.focus();
+    return;
+  }
+  try{
+    await navigator.clipboard.writeText(shareUrl);
+    setStatus('Entity share URL copied. Anyone can open it to preload this entity.', '#16a34a');
+  }catch(_){
+    const field = document.getElementById('entityShareUrl');
+    field?.select();
+    setStatus('Share URL is ready. Select and copy it from the URL field.', '#17646b');
+  }
+}
+
+function firstCleanParagraph(value){
+  return String(value || '')
+    .split(/\r?\n/)
+    .map(cleanDisplayText)
+    .find(Boolean) || '';
+}
+
+function formatResearchDate(value){
+  const date = value ? new Date(value) : null;
+  if(!date || Number.isNaN(date.getTime())) return '';
+  return date.toLocaleString(undefined, {year:'numeric', month:'short', day:'numeric', hour:'2-digit', minute:'2-digit'});
+}
+
+function lastResearchAt(dossier){
+  const cache = dossier?.cache || {};
+  return cache.cachedAt || cache.updatedAt || dossier?.researchedAt || dossier?.updatedAt || '';
+}
+
+function linkify(s){
+  const text = esc(cleanDisplayText(s));
+  return text.replace(/https?:\/\/[^\s<]+/g, raw => {
+    const trailing = raw.match(/[).,;:!?]+$/)?.[0] || '';
+    const url = raw.slice(0, raw.length - trailing.length);
+    return `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(url)} ↗</a>${trailing}`;
+  });
+}
+
+const GLOSSARY_TERMS = [
+  ['vertical market software', 'https://en.wikipedia.org/wiki/Vertical_market_software'],
+  ['operating group', 'https://www.csisoftware.com/'],
+  ['product catalog', 'https://en.wikipedia.org/wiki/Product_catalog'],
+  ['propensity signals', 'https://en.wikipedia.org/wiki/Lead_scoring'],
+  ['interoperability', 'https://en.wikipedia.org/wiki/Interoperability'],
+  ['clinical information system', 'https://en.wikipedia.org/wiki/Hospital_information_system'],
+  ['perioperative', 'https://en.wikipedia.org/wiki/Perioperative'],
+  ['ICU', 'https://en.wikipedia.org/wiki/Intensive_care_unit'],
+  ['HL7', 'https://www.hl7.org/'],
+  ['FHIR', 'https://www.hl7.org/fhir/'],
+  ['CRM', 'https://en.wikipedia.org/wiki/Customer_relationship_management'],
+  ['Azure AI Search', 'https://learn.microsoft.com/azure/search/search-what-is-azure-search'],
+  ['Bing grounding', 'https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/bing-grounding']
+];
+
+function linkGlossaryTerms(html){
+  let linked = html;
+  for(const [term, url] of GLOSSARY_TERMS){
+    const pattern = new RegExp(`(^|[^A-Za-z0-9])(${term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})(?=$|[^A-Za-z0-9])`, 'i');
+    linked = linked.split(/(<a\b[^>]*>[\s\S]*?<\/a>)/i).map(part => {
+      if(/^<a\b/i.test(part) || !pattern.test(part)) return part;
+      return part.replace(pattern, `$1<a href="${esc(url)}" target="_blank" rel="noopener noreferrer" title="Learn about ${esc(term)}">$2</a>`);
+    }).join('');
+  }
+  return linked;
+}
+
+function safeUrl(url){
+  const raw = (url || '').toString().trim();
+  if(!raw) return '';
+  if(/^https?:\/\//i.test(raw)) return raw;
+  if(/^[a-z0-9.-]+\.[a-z]{2,}(\/.*)?$/i.test(raw)) return 'https://' + raw;
+  return '';
+}
+
+function urlDomain(url){
+  try{return new URL(url).hostname.replace(/^www\./,'');}
+  catch(_){return '';}
+}
+
+function toDisplayText(value){
+  if(value === null || value === undefined) return '';
+  if(typeof value === 'string' || typeof value === 'number' || typeof value === 'boolean') return cleanDisplayText(value);
+  if(Array.isArray(value)) return value.map(toDisplayText).filter(Boolean).join('; ');
+  if(typeof value === 'object'){
+    const preferred = ['name','title','label','value','description','summary','signal','note','evidence','implication','role','sector','marketSize','historicalGrowth','projectedGrowth','positioning'];
+    for(const key of preferred){
+      const text = toDisplayText(value[key]);
+      if(text) return text;
+    }
+    return Object.entries(value)
+      .filter(([,v]) => v !== null && v !== undefined && v !== '')
+      .slice(0, 4)
+      .map(([k,v]) => `${k.replace(/([A-Z])/g, ' $1').replace(/^./, c => c.toUpperCase())}: ${toDisplayText(v)}`)
+      .filter(Boolean)
+      .join('; ');
+  }
+  return String(value).trim();
+}
+
+function formatted(value, fallback){
+  return linkify(toDisplayText(value) || fallback || 'Not publicly disclosed - validate through discovery.');
+}
+
+function formattedDidYouKnow(value, fallback){
+  return linkGlossaryTerms(formatted(value, fallback));
+}
+
+function sourceUrlFrom(value){
+  if(!value || typeof value !== 'object') return '';
+  return value.sourceUrl || value.url || value.evidenceUrl || value.marketSizeSourceUrl || value.projectedGrowthSourceUrl || value.historicalGrowthSourceUrl || '';
+}
+
+function titleCaseField(label){
+  return String(label || '')
+    .replace(/([A-Z])/g, ' $1')
+    .replace(/[_-]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .replace(/^./, c => c.toUpperCase());
+}
+
+function initials(name){
+  const parts = String(name || '').replace(/[^a-z0-9\s]/gi, ' ').trim().split(/\s+/).filter(Boolean);
+  return (parts.length ? parts.slice(0, 2).map(p => p[0]).join('') : 'EI').toUpperCase();
+}
+
+function companyLogoHtml(entity, siteSafe, d){
+  const explicitLogo = safeUrl(d.logoUrl || d.logo || d.brandLogoUrl);
+  const domain = siteSafe ? urlDomain(siteSafe) : urlDomain(safeUrl(d.officialDomain || d.domain || ''));
+  const logo = explicitLogo || (domain ? `https://www.google.com/s2/favicons?domain=${encodeURIComponent(domain)}&sz=128` : '');
+  const fallback = esc(initials(entity));
+  if(!logo) return `<div class="rp-logo" aria-hidden="true"><span class="fallback">${fallback}</span></div>`;
+  return `<div class="rp-logo"><img src="${esc(logo)}" alt="${esc(entity)} logo" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'fallback',textContent:'${fallback}'}))"></div>`;
+}
+
+function sourceLink(url, label){
+  const safe = safeUrl(url);
+  if(!safe) return '';
+  const domain = urlDomain(safe);
+  const text = `${cleanDisplayText(label || 'Open source')}${domain ? ' - ' + domain : ''}`;
+  return `<a class="source-btn" href="${esc(safe)}" data-check-url="${esc(safe)}" target="_blank" rel="noopener noreferrer"><span>${displayTitle(text)}</span><span aria-hidden="true">↗</span></a>`;
+}
+
+function visibleUrl(url, hoverText){
+  const safe = safeUrl(url);
+  if(!safe) return '';
+  const title = hoverText ? ` title="${esc(hoverText)}"` : '';
+  return `<p class="url-line"${title}><strong>URL:</strong> <a href="${esc(safe)}" target="_blank" rel="noopener noreferrer"${title}>${esc(safe)}</a></p>`;
+}
+
+function productFeedbackItems(value){
+  const raw = Array.isArray(value)
+    ? value
+    : asArray(value?.forumFeedback || value?.reviews || value?.publicReviews || value?.customerFeedback || value?.feedback);
+  return raw.filter(item => item && (item.summary || item.url || item.source || item.sentiment));
+}
+
+function productHoverText(product){
+  const safe = safeUrl(product?.sourceUrl);
+  const feedback = productFeedbackItems(product);
+  const reviewText = feedback.length
+    ? feedback.slice(0, 3).map(item => [item.source, item.sentiment, item.summary || item.note].map(cleanDisplayText).filter(Boolean).join(': ')).filter(Boolean).join(' | ')
+    : 'No public Reddit/forum/review feedback was found in this research run.';
+  return [
+    `Product: ${cleanDisplayText(product?.name || 'Product / offering')}`,
+    `URL: ${safe || 'No verified product URL returned.'}`,
+    `Public reviews: ${reviewText}`
+  ].join('\n');
+}
+
+function productFeedbackHtml(items){
+  const feedback = productFeedbackItems(items);
+  if(!feedback.length) return '<p class="forum-empty">No public Reddit/forum feedback was found in this research run.</p>';
+  return `<div class="forum-feedback"><strong>Public forum feedback</strong><ul>${feedback.slice(0, 4).map(item => {
+    const sentiment = item.sentiment ? `<span class="forum-sentiment">${esc(item.sentiment)}</span>` : '';
+    const source = item.source ? `<span class="forum-source">${esc(item.source)}</span>` : '';
+    const summary = item.summary ? `<span class="forum-summary">${linkify(item.summary)}</span>` : '';
+    return `<li>${sentiment}${source}${summary}${sourceLink(item.url, 'Feedback source')}</li>`;
+  }).join('')}</ul></div>`;
+}
+
+async function hideBrokenSourceLinks(){
+  const links = [...document.querySelectorAll('a[data-check-url]')];
+  const urls = [...new Set(links.map(a => a.getAttribute('data-check-url')).filter(Boolean))];
+  if(!urls.length) return;
+  try{
+    const res = await fetch(LINK_CHECK_URL, {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({ urls })
+    });
+    const data = await parseJsonResponse(res);
+    const hidden = new Set((data.results || []).filter(r => r.hidden).map(r => r.url));
+    if(!hidden.size) return;
+    links.forEach(a => {
+      const url = a.getAttribute('data-check-url');
+      if(!hidden.has(url)) return;
+      const item = a.closest('.rp-source-item');
+      (item || a).classList.add('link-hidden');
+      a.removeAttribute('href');
+    });
+    saveUiState();
+  }catch(err){
+    console.warn('Link validation failed:', err.message);
+  }
+}
+
+function linkedInPersonLink(person, entity){
+  const explicit = safeUrl(person?.linkedinUrl || person?.linkedInUrl || person?.linkedin || '');
+  if(explicit) return sourceLink(explicit, 'LinkedIn profile');
+  const name = cleanDisplayText(person?.name || '');
+  if(!name) return '';
+  const query = [name, displayEntityName(entity, {}), cleanDisplayText(person?.role || '')]
+    .filter(Boolean)
+    .join(' ');
+  return sourceLink(`https://www.linkedin.com/search/results/people/?keywords=${encodeURIComponent(query)}`, 'LinkedIn search');
+}
+
+function linkedPersonName(person, entity){
+  const name = cleanDisplayText(person?.name || 'Leadership contact');
+  const primary = safeUrl(person?.sourceUrl || person?.url || person?.evidenceUrl || '');
+  const explicit = safeUrl(person?.linkedinUrl || person?.linkedInUrl || person?.linkedin || '');
+  const query = [name, displayEntityName(entity, {}), cleanDisplayText(person?.role || '')]
+    .filter(Boolean)
+    .join(' ');
+  const url = primary || explicit || `https://www.linkedin.com/search/results/people/?keywords=${encodeURIComponent(query)}`;
+  const title = primary ? `Open primary source for ${name}` : `Open LinkedIn for ${name}`;
+  return `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer" title="${esc(title)}">${displayTitle(name)} ↗</a>`;
+}
+
+function setStatus(msg, color){
+  const el = document.getElementById('aiStatus');
+  el.textContent = msg || '';
+  el.style.color = color || '#64748b';
+  saveUiState();
+}
+
+function readUiState(){
+  try { return JSON.parse(localStorage.getItem(UI_STATE_KEY) || '{}'); }
+  catch(_) { return {}; }
+}
+
+function saveUiState(){
+  if(restoringUiState) return;
+  const doc = document.getElementById('businessDoc');
+  const activePanel = doc?.querySelector('.rp-panel.active');
+  const status = document.getElementById('aiStatus');
+  const state = {
+    entityName: document.getElementById('entityName')?.value || '',
+    evidenceNotes: document.getElementById('evidenceNotes')?.value || '',
+    businessDocHtml: doc?.innerHTML || '',
+    outputFlowVersion: OUTPUT_FLOW_VERSION,
+    activeTabId: activePanel?.id || '',
+    statusText: status?.textContent || '',
+    statusColor: status?.style.color || '',
+    researchInFlight,
+    savedAt: new Date().toISOString()
+  };
+  try { localStorage.setItem(UI_STATE_KEY, JSON.stringify(state)); }
+  catch(_) {}
+}
+
+function restoreUiState(){
+  const state = readUiState();
+  if(!state || (!state.entityName && !state.evidenceNotes && !state.businessDocHtml)) return;
+  restoringUiState = true;
+  const entity = document.getElementById('entityName');
+  const notes = document.getElementById('evidenceNotes');
+  const doc = document.getElementById('businessDoc');
+  const status = document.getElementById('aiStatus');
+  if(entity) entity.value = state.entityName || '';
+  if(notes) notes.value = state.evidenceNotes || '';
+  const hasStaleOutputFlow = state.businessDocHtml && (
+    state.outputFlowVersion !== OUTPUT_FLOW_VERSION
+    || /KI-(?:0[6-9]|1[01])/.test(state.businessDocHtml)
+    || state.businessDocHtml.includes('rp-panel ' + 'rp-section')
+  );
+  if(doc && state.businessDocHtml && !hasStaleOutputFlow) doc.innerHTML = state.businessDocHtml;
+  if(status){
+    status.textContent = state.statusText || '';
+    status.style.color = state.statusColor || '#64748b';
+  }
+  restoringUiState = false;
+  activateSavedTab('tab-profile');
+  if(state.researchInFlight){
+    if(doc) doc.innerHTML = '<p class="empty">Previous research was interrupted by a page change. Your entity and notes were saved; click “Research with Microsoft AI” to resume.</p>';
+    setStatus('Previous research was interrupted by a page change. Click Research with Microsoft AI to resume.', '#d97706');
+  }
+}
+
+function applyUrlEntityPrefill(){
+  const params = new URLSearchParams(location.search);
+  const requestedEntity = cleanDisplayText(params.get('entity') || params.get('name') || params.get('q') || '');
+  if(!requestedEntity) return;
+  const input = document.getElementById('entityName');
+  const doc = document.getElementById('businessDoc');
+  if(!input) return;
+  const previous = cleanDisplayText(input.value || '');
+  input.value = requestedEntity;
+  if(doc && suggestionKey(previous) !== suggestionKey(requestedEntity)) {
+    doc.innerHTML = '<p class="empty">Entity name loaded from the landing page. Click “Research with Microsoft AI” for the deeper profile.</p>';
+  }
+  updateShareEntityUrl(true);
+  setStatus(`Loaded ${requestedEntity}. Click Research with Microsoft AI for the deeper profile.`, '#17646b');
+  saveUiState();
+}
+
+function activateSavedTab(id){
+  const doc = document.getElementById('businessDoc');
+  const panel = id ? doc?.querySelector(`#${CSS.escape(id)}`) : null;
+  const tab = panel ? doc.querySelector(`.rp-tab[onclick*="${id}"]`) : null;
+  if(!panel || !tab) return;
+  doc.querySelectorAll('.rp-tab').forEach(t => t.classList.remove('active'));
+  doc.querySelectorAll('.rp-panel').forEach(p => p.classList.remove('active'));
+  tab.classList.add('active');
+  panel.classList.add('active');
+  saveUiState();
+}
+
+function clearUiState(){
+  try { localStorage.removeItem(UI_STATE_KEY); }
+  catch(_) {}
+}
+
+function setResearchInFlight(active){
+  researchInFlight = !!active;
+  document.body.classList.toggle('researching', researchInFlight);
+  const btn = document.getElementById('aiBtn');
+  if(btn) btn.disabled = researchInFlight;
+  const refreshBtn = document.getElementById('refreshDataBtn');
+  if(refreshBtn) refreshBtn.disabled = researchInFlight;
+  document.querySelectorAll('.topnav .navlink:not(.active)').forEach(link => {
+    link.setAttribute('aria-disabled', researchInFlight ? 'true' : 'false');
+  });
+  saveUiState();
+}
+
+function cancelActiveResearch(){
+  researchRunId++;
+  if(activeResearchController){
+    activeResearchController.abort();
+    activeResearchController = null;
+  }
+  setResearchInFlight(false);
+}
+
+function guardSearchAction(label){
+  if(!researchInFlight) return false;
+  setStatus(`${label} is paused while research is running. Wait for the dossier to finish, or use Reset to intentionally cancel it.`, '#d97706');
+  saveUiState();
+  return true;
+}
+
+function initUiPersistence(){
+  restoreUiState();
+  applyUrlEntityPrefill();
+  updateShareEntityUrl(false);
+  initEntityTypeahead();
+  ['entityName','evidenceNotes'].forEach(id => {
+    const el = document.getElementById(id);
+    if(el) el.addEventListener('input', saveUiState);
+  });
+  const entityInput = document.getElementById('entityName');
+  if(entityInput) entityInput.addEventListener('input', () => updateShareEntityUrl(true));
+  document.querySelectorAll('.topnav .navlink:not(.active)').forEach(link => {
+    link.addEventListener('click', event => {
+      if(guardSearchAction('Navigation')) event.preventDefault();
+    });
+  });
+}
+
+// ---- Live search progress + interesting CSI facts ------------------------
+const SEARCH_STEPS = [
+  'Capture entity intent',
+  'Check CSI reference data',
+  'Query investor document index',
+  'Search official product evidence',
+  'Trace ownership & acquisitions',
+  'Detect technology signals',
+  'Map market & competitors',
+  'Run open-source quality review',
+  'Render source-backed dossier'
+];
+const CSI_FACT_SEEDS = [
+  'CSI — Constellation Software Inc. — is a Canadian company founded in 1995 that acquires and holds vertical-market software businesses for the long term.',
+  'Constellation Software trades on the Toronto Stock Exchange (TSX: CSU) and is one of Canada\u2019s most valuable technology companies.',
+  'CSI rarely sells the businesses it buys — its model is to "buy, hold and build" vertical-market software companies forever.',
+  'Volaris Group is one of CSI\u2019s six operating groups, acquiring and growing software businesses across dozens of industry verticals.',
+  'Constellation Software is organised into six operating groups: Volaris, Harris, Jonas, Vela, Perseus and Topicus.',
+  'CSI has acquired hundreds of vertical-market software companies spanning healthcare, government, transportation, retail and more.',
+  'Vertical-market software (VMS) is purpose-built for a specific industry — exactly the niche businesses CSI specialises in.',
+  'CSI\u2019s decentralised model lets each acquired business keep its brand, team and product roadmap while sharing best practices.',
+  'Many CSI/Volaris entities run mission-critical software with long customer lifecycles — a strong fit for cloud modernization.',
+  'Constellation\u2019s founder, Mark Leonard, is known for famously candid annual shareholder letters on capital allocation.'
+];
+const CSI_GROUPS = ['Harris Computer','Volaris Group','Jonas Software','Vela Software','Perseus Group','Topicus','Lumine Group','Modaxo','Andromeda','Friedman Corporation'];
+const CSI_COMPANIES = [
+  {name:'eScholar', group:'Harris Computer', vertical:'K-12 education data and analytics', angle:'student identity, data quality and agency reporting'},
+  {name:'Squirrel Systems', group:'Volaris Group', vertical:'hospitality point-of-sale', angle:'restaurant POS workflows and venue operations'},
+  {name:'Kinetic Solutions', group:'Volaris Group', vertical:'higher education events and accommodation', angle:'campus commercial operations and conference scheduling'},
+  {name:'Trapeze Group', group:'Modaxo', vertical:'public transit and mobility', angle:'route planning, dispatch and passenger transport operations'},
+  {name:'TripSpark', group:'Modaxo', vertical:'transportation software', angle:'paratransit, fixed route and mobility management'},
+  {name:'AssetWorks', group:'Constellation public-sector portfolio', vertical:'fleet and asset management', angle:'public-sector fleet, facilities and asset lifecycle management'},
+  {name:'Cayenta', group:'Harris Computer', vertical:'utility and local government software', angle:'billing, customer information and municipal operations'},
+  {name:'NorthStar Utilities', group:'Harris Computer', vertical:'utility customer information systems', angle:'utility billing and customer engagement'},
+  {name:'Systems & Software', group:'Harris Computer', vertical:'utility billing software', angle:'meter-to-cash and customer service operations'},
+  {name:'Cogsdale', group:'Harris Computer', vertical:'local government and utility ERP', angle:'municipal finance, utility billing and citizen services'},
+  {name:'Jonas Club Software', group:'Jonas Software', vertical:'club management', angle:'member experience, tee times, dining and back-office workflows'},
+  {name:'Jonas Construction', group:'Jonas Software', vertical:'construction management', angle:'job costing, project accounting and construction ERP'},
+  {name:'Bookassist', group:'Jonas Software', vertical:'hospitality booking technology', angle:'hotel direct booking and digital guest acquisition'},
+  {name:'Gladstone', group:'Jonas Software', vertical:'leisure and health club software', angle:'membership operations for gyms, leisure centers and recreation'},
+  {name:'Friedman Corporation', group:'Vela Software', vertical:'make-to-order manufacturing ERP', angle:'configure-to-order manufacturing and operational planning'},
+  {name:'Vela Software', group:'Vela Software', vertical:'industrial and specialized software', angle:'operating discipline for niche software companies'},
+  {name:'Aquatic Informatics', group:'Volaris Group', vertical:'water data management', angle:'environmental monitoring and water-quality analytics'},
+  {name:'Wired Informatics', group:'Volaris Group', vertical:'healthcare data and NLP', angle:'clinical data interoperability and text intelligence'},
+  {name:'Incognito Software Systems', group:'Lumine Group', vertical:'telecom OSS and device management', angle:'broadband provisioning and subscriber operations'},
+  {name:'WideOrbit', group:'Lumine Group', vertical:'media advertising software', angle:'broadcast advertising sales, traffic and revenue workflows'},
+  {name:'Velocix', group:'Lumine Group', vertical:'video streaming infrastructure', angle:'content delivery and video platform operations'},
+  {name:'Netadmin Systems', group:'Lumine Group', vertical:'fiber network operations', angle:'broadband OSS and network service automation'},
+  {name:'Topicus', group:'Topicus', vertical:'European vertical-market software', angle:'education, healthcare, finance and public-sector workflows'},
+  {name:'TSS', group:'Topicus', vertical:'European software operations', angle:'regional vertical-market software acquisition and operation'},
+  {name:'Perseus Group', group:'Perseus Group', vertical:'industrial and public-sector software', angle:'mission-critical operating platforms across niche markets'},
+  {name:'Market Leader', group:'Perseus Group', vertical:'real estate marketing software', angle:'lead generation and marketing automation for real estate professionals'},
+  {name:'Conquest Planning', group:'Volaris Group', vertical:'financial planning software', angle:'goal-based financial planning and advisor workflows'},
+  {name:'Aleyant', group:'Volaris Group', vertical:'print software', angle:'print automation, web-to-print and production workflows'},
+  {name:'Gallery Systems', group:'Volaris Group', vertical:'museum collection management', angle:'cultural-heritage collection records and exhibition operations'},
+  {name:'Aquila', group:'Constellation Software', vertical:'software portfolio operations', angle:'long-term ownership and operating discipline for vertical software'}
+];
+const CSI_FACT_PATTERNS = [
+  item => `${item.name} is an interesting CSI-related company because it focuses on ${item.vertical}, a niche where customers often run mission-critical workflows for years.`,
+  item => `${item.name} sits in the ${item.group} orbit and is useful to research through the lens of ${item.angle}.`,
+  item => `When evaluating ${item.name}, the first evidence question is whether official pages confirm ${item.vertical} products and current ownership under ${item.group}.`,
+  item => `${item.name} shows why CSI likes vertical-market software: ${item.angle} is specialized enough that generic horizontal tools often do not fit well.`,
+  item => `A good Azure modernization angle for ${item.name} is to look for hosting, API, security and integration signals around ${item.angle}.`,
+  item => `${item.name} can be compared against competitors by checking product depth, customer base, compliance claims and source-backed proof in ${item.vertical}.`,
+  item => `The search flow treats ${item.name} as an evidence problem: registry match first, official source second, model synthesis last.`,
+  item => `${item.name} is a reminder that CSI acquisitions often preserve company brands, so the parent relationship may be easier to find in acquisition news than on the product homepage.`,
+  item => `For ${item.name}, the highest-value diligence question is how ${item.angle} is delivered today: cloud-native, hosted, hybrid, or legacy on-premises.`,
+  item => `${item.name} belongs in a CSI knowledge graph because it connects an entity, operating group, vertical, products, source links and modernization opportunities.`
+];
+const CSI_THEMES = [
+  'operating-group mapping','official source verification','product catalog validation','cloud modernization','AI disruption','customer retention','vertical specialization','regulatory context','data integration','managed services','market positioning','competitive threat','security posture','API ecosystem','legacy migration','acquisition evidence','portfolio fit','pricing model','support model','leadership continuity','international expansion','public-sector trust','compliance operations','workflow automation','document evidence','search quality','citation coverage','telemetry insight','Grafana observability','token cost control','disk IOPS during extraction','network bandwidth during indexing','open-source reranking','Phi analyst critique','Azure AI Search retrieval','Bing grounding','investor-document evidence','reference-table lookup','source-backed confidence','unknown mapping caveat'
+];
+
+function buildCsiFactLibrary(){
+  const facts = new Set(CSI_FACT_SEEDS);
+  CSI_COMPANIES.forEach(item => CSI_FACT_PATTERNS.forEach(pattern => facts.add(pattern(item))));
+  CSI_GROUPS.forEach(group => {
+    CSI_THEMES.forEach(theme => {
+      facts.add(`${group} is worth exploring through ${theme} because CSI operating groups often preserve local product focus while sharing operating discipline.`);
+      facts.add(`A ${theme} review for ${group} should separate official evidence, investor-document evidence and AI-generated interpretation.`);
+    });
+  });
+  CSI_COMPANIES.forEach(item => {
+    CSI_THEMES.forEach(theme => {
+      facts.add(`${item.name} + ${theme}: check whether public sources show how ${item.angle} creates durable value in ${item.vertical}.`);
+      facts.add(`For ${item.name}, ${theme} is more useful when tied to a source URL, an operating group, and a confidence label.`);
+    });
+  });
+  return [...facts];
+}
+const CSI_FACT_LIBRARY = buildCsiFactLibrary();
+let progressTimer = null, factTimer = null, progressStart = 0;
+
+function renderSteps(activeIdx){
+  const ul = document.getElementById('steps');
+  ul.innerHTML = SEARCH_STEPS.map((s,i) => {
+    const cls = i < activeIdx ? 'done' : (i === activeIdx ? 'active' : '');
+    return `<li class="${cls}"><span class="dot"></span><span>${esc(s)}</span></li>`;
+  }).join('');
+  updateLiveGraph(activeIdx);
+}
+
+function renderLiveGraph(activeIdx){
+  const nodes = SEARCH_STEPS.map((step, i) => {
+    const cls = i < activeIdx ? 'done' : (i === activeIdx ? 'active' : '');
+    const subtitles = ['Input','Reference','Filings','Products','Ownership','Tech','Market','Quality','Output'];
+    return `<div class="graph-node ${cls}" data-step="${i}"><div class="graph-dot"></div><b>${esc(step)}</b><small>${esc(subtitles[i] || 'Signal')}</small></div>`;
+  }).join('');
+  return `<div class="live-graph" aria-label="Live animated entity research pipeline">
+    <div class="graph-head"><div><strong>Live search graph</strong><span id="graphStage">${esc(SEARCH_STEPS[activeIdx] || SEARCH_STEPS[0])}</span></div></div>
+    <div class="graph-lane"><span class="packet"></span>${nodes}</div>
+    <div class="graph-metrics">
+      <div class="graph-metric"><span>Evidence path</span><b>Registry → Search → Web → AI</b></div>
+      <div class="graph-metric"><span>Telemetry watched</span><b>Latency · tokens · bandwidth</b></div>
+      <div class="graph-metric"><span>Quality loop</span><b>Rerank · critique · cite</b></div>
+      <div class="graph-metric"><span>Output</span><b>Source-backed dossier</b></div>
+    </div>
+  </div>`;
+}
+
+function updateLiveGraph(activeIdx){
+  document.querySelectorAll('.graph-node').forEach((node, i) => {
+    node.classList.toggle('done', i < activeIdx);
+    node.classList.toggle('active', i === activeIdx);
+  });
+  const stage = document.getElementById('graphStage');
+  if(stage) stage.textContent = SEARCH_STEPS[Math.min(activeIdx, SEARCH_STEPS.length - 1)] || SEARCH_STEPS[0];
+}
+
+function nextCsiFact(index){
+  return CSI_FACT_LIBRARY[index % CSI_FACT_LIBRARY.length];
+}
+
+function entitySearchFacts(entity){
+  const name = entity || 'this entity';
+  return [
+    `Finding what makes ${name} interesting: products, ownership, customer workflows, source-backed signals and evidence gaps.`,
+    `Checking whether ${name} has an official product catalog, documentation, marketplace listing or case-study evidence.`,
+    `Looking for operating-group evidence for ${name}; if ownership is unclear, the dossier will mark it as a caveat instead of guessing.`,
+    `Collecting ${name} signals from registry data, investor documents, official pages, web grounding and source-backed AI synthesis.`,
+    `Preparing CRM-ready points for ${name}: why it matters, what to validate, and what relationship angle is worth pursuing.`
+  ];
+}
+
+function startProgress(){
+  const box = document.getElementById('progress');
+  box.classList.remove('hidden');
+  progressStart = Date.now();
+  let idx = 0;
+  renderSteps(0);
+  document.getElementById('progressTitle').textContent = SEARCH_STEPS[0] + '…';
+
+  // Advance steps on a rough schedule (research ~ up to 2.5 min). The final
+  // step (AI panel) stays active until the real response arrives.
+  const advanceAt = [0, 10, 22, 34, 46, 60, 78, 96, 120];
+  progressTimer = setInterval(() => {
+    const elapsed = (Date.now() - progressStart) / 1000;
+    document.getElementById('progressElapsed').textContent = Math.floor(elapsed) + 's';
+    let next = idx;
+    while (next + 1 < SEARCH_STEPS.length && elapsed >= advanceAt[next + 1]) next++;
+    if (next !== idx){ idx = next; renderSteps(idx); document.getElementById('progressTitle').textContent = SEARCH_STEPS[idx] + '…'; }
+  }, 250);
+
+  // Rotate interesting CSI facts.
+  let fi = Math.floor(Math.random() * CSI_FACT_LIBRARY.length);
+  const ft = document.getElementById('factText');
+  ft.textContent = nextCsiFact(fi);
+  factTimer = setInterval(() => {
+    fi = (fi + 1) % CSI_FACT_LIBRARY.length;
+    ft.style.opacity = 0;
+    setTimeout(() => { ft.textContent = nextCsiFact(fi); ft.style.opacity = 1; }, 200);
+  }, 6000);
+}
+
+function stopProgress(success){
+  clearInterval(progressTimer); clearInterval(factTimer);
+  progressTimer = factTimer = null;
+  if (success){
+    renderSteps(SEARCH_STEPS.length); // all done
+    document.getElementById('progressTitle').textContent = 'Research complete';
+  }
+  document.getElementById('progress').classList.add('hidden');
+}
+
+// ---- Main-page building showcase: facts + latest CSI news ----------------
+let scFactTimer = null;
+
+function startBuildingShowcase(entity){
+  const host = document.getElementById('businessDoc');
+  host.innerHTML = `
+    <div class="showcase">
+      <div class="sc-head">
+        <span class="spinner"></span>
+        <div class="t">Building intelligence dossier for ${esc(entity)}…
+          <small>Watch the pipeline move through reference data, investor documents, web grounding, open-source review and final synthesis.</small></div>
+      </div>
+      ${renderLiveGraph(0)}
+      <div class="sc-fact">
+        <div class="fk">Interesting points being collected</div>
+        <div class="ft" id="scFact"></div>
+        <div class="knowledge-strip"><span>${esc(entity)}</span><span>Products</span><span>Ownership</span><span>Sources</span><span>CRM angle</span></div>
+      </div>
+    </div>`;
+
+  // Rotate only entity-scoped prompts while the real dossier is being built.
+  const entityFacts = entitySearchFacts(entity);
+  let fi = 0;
+  const ft = document.getElementById('scFact');
+  ft.textContent = entityFacts[fi];
+  clearInterval(scFactTimer);
+  scFactTimer = setInterval(() => {
+    fi = (fi + 1) % entityFacts.length;
+    ft.style.opacity = 0;
+    setTimeout(() => { ft.textContent = entityFacts[fi]; ft.style.opacity = 1; }, 250);
+  }, 5500);
+
+  saveUiState();
+}
+
+function stopBuildingShowcase(){
+  clearInterval(scFactTimer); scFactTimer = null;
+}
+
+async function loadCsiNews(){
+  const box = document.getElementById('scNews');
+  if(!box) return;
+  try{
+    const res = await fetch(`${NEWS_URL}?t=${Date.now()}`, { method: 'GET', cache: 'no-store' });
+    if(!res.ok) throw new Error('news ' + res.status);
+    const data = await res.json();
+    const items = Array.isArray(data.items) ? data.items.slice(0, 6) : [];
+    if(!items.length){ box.innerHTML = '<p class="empty">No recent CSI headlines available right now.</p>'; return; }
+    const fresh = document.getElementById('newsFresh');
+    if(fresh) fresh.textContent = 'updated ' + new Date(data.updatedAt || Date.now()).toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'});
+    box.innerHTML = items.map(n => {
+      const date = n.date ? new Date(n.date).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'}) : '';
+      return `<a class="news-item" href="${esc(n.link||'#')}" target="_blank" rel="noopener">
+        <div class="nt">${esc(n.title||'')}</div>
+        <div class="nm">${n.source?`<span class="src">${esc(n.source)}</span>`:''}${date?`<span>${esc(date)}</span>`:''}</div>
+      </a>`;
+    }).join('');
+  }catch(err){
+    // Don't disrupt the build — show a gentle fallback.
+    if(box) box.innerHTML = '<p class="empty">Latest CSI headlines are temporarily unavailable.</p>';
+  }
+}
+
+async function generateWithAI(options = {}){
+  const forceRefresh = Boolean(options.refresh || options.forceRefresh);
+  const entity = document.getElementById('entityName').value.trim();
+  if(!entity){ alert('Please enter an entity name.'); return; }
+  updateShareEntityUrl(true);
+  cancelActiveResearch();
+  const runId = ++researchRunId;
+  activeResearchController = new AbortController();
+
+  const platform = 'Unknown / discovery required';
+  const notes = document.getElementById('evidenceNotes').value.trim();
+  const tone = 'Executive business assessment';
+  const btn = document.getElementById('aiBtn');
+  setResearchInFlight(true);
+  setStatus(forceRefresh ? 'Refreshing with the latest live-web data…' : 'Checking for previously saved research…');
+
+  try{
+    if(!forceRefresh){
+      const cached = await fetchCachedDossier(entity, activeResearchController.signal).catch(err => {
+        console.warn('Saved dossier check failed:', err.message);
+        return null;
+      });
+      if(runId !== researchRunId) return;
+      if(cached?.hit && cached.dossier){
+        const cachedAt = formatResearchDate(lastResearchAt(cached.dossier) || cached.metadata?.updatedAt);
+        stopProgress(false);
+        stopBuildingShowcase();
+        renderAIDocument(entity, platform, tone, cached.dossier);
+        setStatus(`Using saved research${cachedAt ? ` from ${cachedAt}` : ''}. Use Refresh Data to fetch the latest live-web data.`, '#16a34a');
+        saveUiState();
+        return;
+      }
+    }
+
+    setStatus(forceRefresh ? 'Refreshing saved research from live public sources with Microsoft AI… this can take up to ~2.5 min.' : 'Researching on the live web with Microsoft AI… deep research can take up to ~2.5 min.');
+    startProgress();
+    startBuildingShowcase(entity);
+    const res = await fetchExtractWithRetry({ entity, platform, tone, notes, refresh: forceRefresh }, 6, activeResearchController.signal);
+    const data = await parseJsonResponse(res);
+    if(runId !== researchRunId) return;
+    if(!res.ok){ throw new Error(data.error || (res.status + ' ' + res.statusText)); }
+    stopProgress(true);
+    stopBuildingShowcase();
+    renderAIDocument(entity, platform, tone, data);
+    setStatus(forceRefresh ? 'Refresh complete. Saved research has been updated with the latest returned data.' : 'Extraction complete.', '#16a34a');
+    saveUiState();
+  }catch(err){
+    if(runId !== researchRunId || err.name === 'AbortError') return;
+    stopProgress(false);
+    stopBuildingShowcase();
+    document.getElementById('businessDoc').innerHTML = '<p class="empty">Research did not complete: ' + esc(err.message) + '. Please try again.</p>';
+    setStatus('Error: ' + err.message + ' — please try again.', '#dc2626');
+    saveUiState();
+  }finally{
+    if(runId === researchRunId){
+      activeResearchController = null;
+      setResearchInFlight(false);
+    }
+  }
+}
+
+function refreshCurrentEntityData(){
+  if(guardSearchAction('Refresh Data')) return;
+  generateWithAI({ refresh: true });
+}
+
+async function fetchCachedDossier(entity, signal){
+  const url = `${DOSSIER_CACHE_URL}?includeDossier=true&q=${encodeURIComponent(entity)}&t=${Date.now()}`;
+  const res = await fetch(url, { method: 'GET', cache: 'no-store', signal });
+  if(!res.ok) return null;
+  const data = await res.json();
+  const cache = data.cache || {};
+  return cache.hit && cache.dossier ? { hit: true, dossier: cache.dossier, metadata: cache.metadata || data.items?.[0] || null } : null;
+}
+
+async function parseJsonResponse(res){
+  const text = await res.text();
+  if(!text) return {};
+  try { return JSON.parse(text); }
+  catch(err) {
+    return { error: text.slice(0, 500) || err.message };
+  }
+}
+
+const sleep = (ms, signal) => new Promise((resolve, reject) => {
+  if(signal?.aborted){ reject(Object.assign(new Error('Research cancelled'), { name: 'AbortError' })); return; }
+  const timer = setTimeout(resolve, ms);
+  signal?.addEventListener('abort', () => {
+    clearTimeout(timer);
+    reject(Object.assign(new Error('Research cancelled'), { name: 'AbortError' }));
+  }, { once: true });
+});
+
+// Automatically recover from transient failures: a browser "Failed to fetch"
+// (network drop / connection reset) or a 502/503/504 while the proxy is waking
+// up are retried a few times with backoff. Real errors (e.g. 400) are not
+// retried so the user sees the actual problem.
+async function fetchExtractWithRetry(payload, maxAttempts, signal){
+  let lastErr;
+  for(let attempt = 1; attempt <= maxAttempts; attempt++){
+    try{
+      const res = await fetch(PROXY_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+        signal
+      });
+      if([502,503,504].includes(res.status) && attempt < maxAttempts){
+        const wait = 5 + attempt * 4;
+        setStatus(`Proxy is still warming up (HTTP ${res.status}). Keeping this search active and retrying in ${wait}s… (attempt ${attempt + 1}/${maxAttempts})`, '#d97706');
+        await sleep(wait * 1000, signal);
+        continue;
+      }
+      return res;
+    }catch(err){
+      if(err.name === 'AbortError') throw err;
+      lastErr = err;
+      const transient = /failed to fetch|networkerror|load failed|connection|aborted/i.test(err.message);
+      if(transient && attempt < maxAttempts){
+        const wait = 5 + attempt * 4;
+        setStatus(`Temporary connection interruption ("${err.message}"). Your search is still saved; retrying in ${wait}s… (attempt ${attempt + 1}/${maxAttempts})`, '#d97706');
+        await sleep(wait * 1000, signal);
+        continue;
+      }
+      throw err;
+    }
+  }
+  throw lastErr || new Error('Request failed after retries');
+}
+
+function bullets(arr){
+  if(!Array.isArray(arr) || !arr.length) return '<p class="empty">Not publicly disclosed — validate through discovery.</p>';
+  return '<ul>' + arr.map(x => {
+    const src = sourceUrlFrom(x);
+    return `<li><span class="li-text">${formatted(x)}</span>${src ? `<span class="li-source">${sourceLink(src, 'Source')}</span>` : ''}</li>`;
+  }).join('') + '</ul>';
+}
+
+function asArray(v){ return Array.isArray(v) ? v : (v ? [v] : []); }
+
+function firstText(value){
+  return toDisplayText(Array.isArray(value) ? value[0] : value);
+}
+
+function pushInterestingPoint(points, label, value, sourceUrl){
+  const text = firstText(value).toString().trim();
+  if(!text || /^\[object Object\]$/i.test(text) || points.some(p => p.value === text)) return;
+  points.push({ label: titleCaseField(label), value: text, sourceUrl: sourceUrl || sourceUrlFrom(value) });
+}
+
+function pushIndustryStats(points, ind){
+  if(!ind || typeof ind !== 'object') return;
+  pushInterestingPoint(points, 'Industry sector', ind.sector, ind.sourceUrl);
+  pushInterestingPoint(points, 'Industry market size statistic', industryMarketValue(ind), ind.marketSizeSourceUrl || ind.sourceUrl);
+  pushInterestingPoint(points, 'Historical growth statistic', ind.historicalGrowth, ind.historicalGrowthSourceUrl || ind.sourceUrl);
+  pushInterestingPoint(points, 'Projected growth statistic', ind.projectedGrowth, ind.projectedGrowthSourceUrl || ind.sourceUrl);
+  pushInterestingPoint(points, 'Competitive landscape', ind.positioning, ind.positionUrl || ind.positioningSourceUrl || ind.sourceUrl);
+}
+
+function industryMarketValue(ind){
+  const raw = cleanDisplayText(ind?.marketSize || '');
+  if (!raw) return '';
+  const sector = cleanDisplayText(ind?.sector || 'this industry');
+  if (/^not publicly quantified$/i.test(raw)) return `Not publicly quantified for the ${sector} market.`;
+  return raw;
+}
+
+function buildInterestingPoints(entity, d, unit, ind, products, sources, enhBrief, ai){
+  const points = [];
+  pushInterestingPoint(points, 'Why it matters', d.tagline || d.summary || `${entity} is being evaluated through public evidence, source coverage, ownership mapping and product signals.`);
+  if(unit?.name) pushInterestingPoint(points, 'Operating group signal', `${entity} maps to ${unit.name}${unit.parent ? ' under ' + unit.parent : ''}${unit.confidence ? ' with ' + unit.confidence + ' confidence' : ''}.`, unit.sourceUrl);
+  if(products.length) pushInterestingPoint(points, 'Product signal', products[0].description || products[0].name, products[0].sourceUrl);
+  pushIndustryStats(points, ind);
+  pushInterestingPoint(points, 'Market signal', ind?.positioning || ind?.sector || firstText(d.market));
+  pushInterestingPoint(points, 'Technology signal', firstText(d.technical) || d.cloud?.status);
+  pushInterestingPoint(points, 'AI angle', ai?.summary || firstText(ai?.opportunities) || firstText(d.opportunity));
+  pushInterestingPoint(points, 'Analyst insight', enhBrief || firstText(d.valueHypotheses) || firstText(d.recommendedActions));
+  if(sources.length) pushInterestingPoint(points, 'Evidence base', `${sources.length} validated source${sources.length === 1 ? '' : 's'} returned for review; use these links before CRM action.`, sources[0].url);
+  return points.slice(0, 9);
+}
+
+function normalizeReturnedFacts(facts){
+  return asArray(facts).map(f => {
+    if(!f || typeof f !== 'object') return { label: 'Entity point', value: toDisplayText(f), sourceUrl: '' };
+    const value = toDisplayText(f.value || f.description || f.summary || f.note || f.statistic || f);
+    return { label: titleCaseField(f.label || f.name || f.title || 'Entity point'), value, sourceUrl: sourceUrlFrom(f) };
+  }).filter(f => f.value && !/^\[object Object\]$/i.test(f.value));
+}
+
+function confidenceBandFromText(value){
+  const text = cleanDisplayText(value).toLowerCase();
+  if(!text) return '';
+  if(/\b(high|strong|verified|validated|confirmed|exact|official|source-backed|source backed|deterministic)\b/.test(text)) return 'high';
+  if(/\b(low|weak|unknown|missing|not resolved|not disclosed|validate|review required|manual)\b/.test(text)) return 'low';
+  if(/\b(medium|bounded|public|contextual|assessment|directional|inferred)\b/.test(text)) return 'medium';
+  return '';
+}
+
+function confidenceScoreFromText(value){
+  const band = confidenceBandFromText(value);
+  return band === 'high' ? 82 : band === 'medium' ? 62 : band === 'low' ? 38 : 0;
+}
+
+function confidenceBand(score){
+  return score >= 75 ? 'high' : score >= 55 ? 'medium' : 'low';
+}
+
+function confidenceClass(value, fallback){
+  const band = confidenceBandFromText(value) || fallback || '';
+  return band === 'high' ? ' confidence-high' : '';
+}
+
+function buildConfidenceProfile(d, context){
+  const sources = context.sources || [];
+  const products = context.products || [];
+  const unit = context.unit || {};
+  const missing = d.missingData || {};
+  const explicit = confidenceScoreFromText(d.confidence);
+  let score = explicit || 48;
+  score += Math.min(18, sources.length * 4);
+  if(context.siteSafe) score += 8;
+  score += confidenceScoreFromText(unit.confidence) ? Math.round((confidenceScoreFromText(unit.confidence) - 50) / 4) : (unit.name ? 5 : -8);
+  if(products.length) score += Math.min(10, products.length * 3);
+  if(asArray(missing.stillMissing).length) score -= Math.min(14, asArray(missing.stillMissing).length * 3);
+  if(Number.isFinite(Number(missing.completenessScore))) score = Math.round((score * .7) + (Number(missing.completenessScore) * .3));
+  score = Math.max(25, Math.min(96, Math.round(score)));
+  const band = confidenceBand(score);
+  const label = band === 'high' ? 'High confidence' : band === 'medium' ? 'Medium confidence' : 'Needs validation';
+  const note = band === 'high'
+    ? 'High-confidence data is color coded in green because it is supported by source coverage, official or dataset signals, and limited unresolved gaps.'
+    : band === 'medium'
+      ? 'Some data is source-backed, but remaining gaps or contextual assumptions should be reviewed before CRM action.'
+      : 'Several fields need human validation before this dossier should drive outreach or CRM updates.';
+  return { score, band, label, note };
+}
+
+function confidenceMeterHtml(profile){
+  return `<div class="confidence-meter ${profile.band}" style="--confidence-score:${profile.score}%"><div class="cm-head"><span class="cm-label">${esc(profile.label)}</span><strong class="cm-score">${profile.score}%</strong></div><div class="cm-track" aria-hidden="true"><div class="cm-fill"></div></div><p class="cm-note">${esc(profile.note)}</p></div>`;
+}
+
+function cloudReferenceLinks(c){
+  const providerMap = new Map([
+    ['azure', ['https://azure.microsoft.com/', 'Azure']],
+    ['microsoft azure', ['https://azure.microsoft.com/', 'Azure']],
+    ['azure ai search', ['https://learn.microsoft.com/azure/search/search-what-is-azure-search', 'Azure AI Search']],
+    ['bing grounding', ['https://learn.microsoft.com/azure/ai-services/agents/how-to/tools/bing-grounding', 'Bing grounding']],
+    ['microsoft ai', ['https://azure.microsoft.com/solutions/ai', 'Microsoft AI']],
+    ['microsoft cloud', ['https://www.microsoft.com/microsoft-cloud', 'Microsoft Cloud']],
+    ['aws', ['https://aws.amazon.com/', 'AWS']],
+    ['amazon web services', ['https://aws.amazon.com/', 'AWS']],
+    ['google cloud', ['https://cloud.google.com/', 'Google Cloud']],
+    ['gcp', ['https://cloud.google.com/', 'Google Cloud']]
+  ]);
+  const explicit = [
+    ...asArray(c.referenceUrls),
+    ...asArray(c.sourceUrls),
+    ...asArray(c.sources),
+    ...asArray(c.caseStudyUrls),
+    ...asArray(c.publicReferences)
+  ].map(item => ({ url: safeUrl(typeof item === 'string' ? item : sourceUrlFrom(item)), label: toDisplayText(item?.title || item?.label || item?.name || 'Cloud reference') }));
+  const providerLinks = asArray(c.providers).map(provider => {
+    const key = cleanDisplayText(provider).toLowerCase();
+    const match = providerMap.get(key) || [...providerMap.entries()].find(([name]) => key.includes(name))?.[1];
+    return match ? { url: match[0], label: match[1] } : null;
+  }).filter(Boolean);
+  const fromEvidence = [...asArray(c.verifiedEvidence), ...asArray(c.caseStudies), ...asArray(c.correlated)]
+    .map(item => ({ url: safeUrl(sourceUrlFrom(item)), label: toDisplayText(item?.title || item?.label || item?.name || 'Evidence source') }));
+  const unique = new Map();
+  [...explicit, ...providerLinks, ...fromEvidence].forEach(link => {
+    if(link?.url && !unique.has(link.url)) unique.set(link.url, link);
+  });
+  return [...unique.values()].slice(0, 8);
+}
+
+function rpCard(cls, title, chipCls, chipText, arr){
+  const highClass = chipCls === 'verified' ? ' confidence-high' : '';
+  return `<article class="rp-card ${cls}${highClass}"><h3>${displayTitle(title)} <span class="chip ${chipCls}">${displayTitle(chipText)}</span></h3>${bullets(arr)}</article>`;
+}
+
+function renderAIDocument(entity, platform, tone, d){
+  const displayEntity = displayEntityName(entity, d);
+  const profileSummary = firstCleanParagraph(d.tagline || d.summary || d.description || '');
+  const researchDateText = formatResearchDate(lastResearchAt(d));
+  const badges = asArray(d.badges).filter(Boolean);
+  const badgesHtml = badges.length
+    ? '<div class="rp-badges">' + badges.map(b => `<span class="rp-badge">${esc(b)}</span>`).join('') + '</div>'
+    : '';
+
+  const c = d.cloud || {};
+  const cloudTags = asArray(c.providers).filter(Boolean);
+  const cloudLinks = cloudReferenceLinks(c);
+  const cloudHtml = (c.status || cloudTags.length || asArray(c.verifiedEvidence).length)
+    ? `<div class="rp-cloud">
+        <div class="rp-kicker">Cloud evidence &amp; public references</div>
+        <h3>${esc(c.status || 'Cloud, hyperscaler and public case-study intelligence')}</h3>
+        ${cloudTags.length ? '<div class="rp-cloud-tags">' + cloudTags.map(t => `<span class="rp-cloud-tag">${esc(t)}</span>`).join('') + '</div>' : ''}
+        ${cloudLinks.length ? '<div class="rp-cloud-links">' + cloudLinks.map(link => sourceLink(link.url, link.label)).join('') + '</div>' : ''}
+        <div class="rp-cloud-grid">
+          <div class="rp-cloud-card"><h4>Verified cloud evidence</h4>${bullets(c.verifiedEvidence)}</div>
+          <div class="rp-cloud-card"><h4>Public case studies &amp; references</h4>${bullets(c.caseStudies)}</div>
+          <div class="rp-cloud-card"><h4>Correlated to cloud</h4>${bullets(c.correlated)}</div>
+        </div>
+      </div>`
+    : '';
+
+  const sources = asArray(d.sources).filter(s => s && (s.url || s.title));
+  const sourcesHtml = sources.length
+    ? `<div class="rp-sources"><h3>Validated sources</h3><ul>${sources.map(s => {
+        const safe = safeUrl(s.url);
+        const domain = safe ? urlDomain(safe) : '';
+        const label = displayTitle(s.title || domain || s.url || 'Source');
+        const sourceText = `${cleanDisplayText(s.title || domain || s.url || 'Source')}${domain ? ' - ' + domain : ''}`;
+        return safe ? `<li class="rp-source-item"><a href="${esc(safe)}" data-check-url="${esc(safe)}" target="_blank" rel="noopener noreferrer"><span>${displayTitle(sourceText)}</span><span aria-hidden="true">↗</span></a></li>` : `<li><a><span>${label}</span></a></li>`;
+      }).join('')}</ul></div>`
+    : '';
+
+  const unit = d.businessUnit || {};
+  const dsCtx = d.datasetContext || {};
+  const site = (d.officialSite||'').toString();
+  const siteSafe = safeUrl(site);
+  const products = asArray(d.products).filter(p => p && (p.name || p.description));
+  const confidenceProfile = buildConfidenceProfile(d, {sources, siteSafe, unit, products});
+  const unitName = (unit.name || '').toString();
+  const unitHtml = unitName
+    ? `<div class="rp-unit${confidenceClass(unit.confidence, unit.sourceUrl || dsCtx.matchedEntity ? 'high' : '')}">
+        <div>
+          <div class="k">Business unit / operating group</div>
+          <div class="n">${linkify(unitName)}</div>
+          ${unit.parent ? `<div class="p">${linkify(unit.parent)}</div>` : ''}
+          ${unit.rationale ? `<div class="r">${linkify(unit.rationale)}</div>` : ''}
+          ${unit.confidence ? `<span class="pill" style="margin-top:8px">${esc(unit.confidence)} confidence</span>` : ''}
+          ${dsCtx.source ? `<span class="pill" style="margin-top:8px;background:#ecfeff;color:#0e7490">${esc(dsCtx.matchedEntity ? 'Dataset match: ' + dsCtx.matchedEntity : 'Dataset checked: no exact match')}</span>` : ''}
+        </div>
+        ${sourceLink(unit.sourceUrl, 'Ownership source')}
+      </div>`
+    : '';
+
+  const enhBrief = (d.analystBrief||'').toString();
+  const enhRisks = asArray(d.keyRisks).filter(Boolean);
+  const enhActions = asArray(d.recommendedActions).filter(Boolean);
+  const enhCompete = (d.competitivePositioning||'').toString();
+  const enhDiff = asArray(d.differentiators).filter(Boolean);
+  const enhValue = asArray(d.valueHypotheses).filter(Boolean);
+  const enhDiscovery = asArray(d.discoveryQuestions).filter(Boolean);
+  const enhByText = Array.isArray(d.enhancedBy) ? d.enhancedBy.join(', ') : (d.enhancedBy||'');
+  const hasEnh = enhBrief || enhCompete || enhRisks.length || enhActions.length || enhDiff.length || enhValue.length || enhDiscovery.length;
+  const enhHtml = hasEnh
+    ? `<div class="rp-enh">
+        <div class="rp-kicker">AI analyst panel${enhByText ? ' · ' + esc(enhByText) : ''}</div>
+        ${enhBrief ? `<p class="rp-enh-brief">${linkify(enhBrief)}</p>` : ''}
+        ${enhCompete ? `<p class="rp-enh-brief" style="font-weight:500">${linkify(enhCompete)}</p>` : ''}
+        <div class="rp-grid">
+          ${enhRisks.length ? rpCard('financial','Key risks &amp; evidence gaps','review','Phi', enhRisks) : ''}
+          ${enhDiff.length ? rpCard('software','Differentiators','verified','Phi', enhDiff) : ''}
+          ${enhValue.length ? rpCard('opportunity','Azure / AI value hypotheses','assessment','Phi', enhValue) : ''}
+          ${enhActions.length ? rpCard('opportunity','Recommended actions','assessment','Phi', enhActions) : ''}
+          ${enhDiscovery.length ? rpCard('questions','First-call discovery questions','review','Phi', enhDiscovery) : ''}
+        </div>
+      </div>`
+    : '';
+
+  // Web-grounded expanded intelligence (leadership, signals, competitors, etc.)
+  const leadership = asArray(d.leadership).filter(p => p && (p.name || p.role));
+  const peopleCount = new Map([...leadership, ...asArray(d.people)].filter(p => p && p.name).map(p => [cleanDisplayText(p.name).toLowerCase(), p])).size || leadership.length;
+  const peopleGraphUrl = `/people?q=${encodeURIComponent(displayEntity)}`;
+  const leadershipHtml = leadership.length
+    ? `<div class="rp-person-links" style="margin:0 0 10px"><a class="source-btn" href="${esc(peopleGraphUrl)}"><span>Open people graph - ${esc(peopleCount)} people</span><span aria-hidden="true">↗</span></a></div>` + '<ul class="rp-people">' + leadership.map(p => `<li><span class="n">${linkedPersonName(p, displayEntity)}</span>${p.role?`<span class="r">Role: ${displayTitle(p.role)}</span>`:''}${p.note?`<span class="d">Note: ${linkify(p.note)}</span>`:''}<span class="rp-person-links">${sourceLink(p.sourceUrl, 'Person source')}</span></li>`).join('') + '</ul>'
+    : '';
+  const competitors = asArray(d.competitors).filter(p => p && (p.name || p.note));
+  const competitorsHtml = competitors.length
+    ? '<ul class="rp-people">' + competitors.map(p => `<li><span class="n">${displayTitle(p.name || 'Competitor')}</span>${p.note?`<span class="d">${linkify(p.note)}</span>`:''}<span class="rp-person-links">${sourceLink(p.sourceUrl, 'Company source')}</span></li>`).join('') + '</ul>'
+    : '';
+  const signals = asArray(d.recentSignals).filter(s => s && (s.signal || s.date));
+  const signalsHtml = signals.length
+    ? '<ul class="rp-signals">' + signals.map(s => `<li><span class="rp-signal-main">${s.date?`<span class="dt">${displayTitle(s.date)}</span><span aria-hidden="true"> - </span>`:''}<span class="sg">${linkify(s.signal||'')}</span></span>${s.implication?`<span class="im">Why it matters: ${linkify(s.implication)}</span>`:''}<span class="li-source">${sourceLink(s.sourceUrl, 'Signal source')}</span></li>`).join('') + '</ul>'
+    : '';
+  const intelCards = [];
+  if (signalsHtml) intelCards.push(`<article class="rp-card opportunity"><h3>${displayTitle('Recent signals & events')} <span class="chip assessment">Signal</span></h3>${signalsHtml}</article>`);
+  if (leadershipHtml) intelCards.push(`<article class="rp-card market"><h3>${displayTitle('Leadership & key people')} <span class="chip verified">Verified</span></h3>${leadershipHtml}</article>`);
+  if (asArray(d.partnerships).filter(Boolean).length) intelCards.push(rpCard('software','Partnerships &amp; integrations','verified','Verified', d.partnerships));
+  if (asArray(d.buyingSignals).filter(Boolean).length) intelCards.push(rpCard('opportunity','Buying &amp; propensity signals','assessment','Assessment', d.buyingSignals));
+  const intelHtml = intelCards.length
+    ? `<div class="rp-kicker" style="margin:18px 0 -4px">Expanded intelligence</div><div class="rp-grid">${intelCards.join('')}</div>`
+    : '';
+
+  const proofItems = [
+    ['Evidence confidence', d.confidence || (sources.length ? 'Source-backed public research' : 'Public evidence reviewed'), confidenceProfile.band],
+    ['Business unit', unit.name ? `${unit.name}${unit.confidence ? ' · ' + unit.confidence : ''}` : 'Unknown - validate', confidenceBandFromText(unit.confidence) || (unit.name && (unit.sourceUrl || dsCtx.matchedEntity) ? 'high' : '')],
+    ['Source coverage', `${sources.length} validated source${sources.length === 1 ? '' : 's'}${siteSafe ? ' + official site' : ''}`, sources.length >= 3 || siteSafe ? 'high' : sources.length ? 'medium' : 'low']
+  ];
+  const diligenceQuestions = asArray(d.questions).filter(q => q && !isProductCatalogHousekeeping(q));
+  const keyElements = [
+    ['Ownership', unit.name ? `${unit.name}${unit.parent ? ' / ' + unit.parent : ''}` : 'Validate ownership'],
+    ['Products', asArray(d.software).filter(Boolean)[0] || 'Identify core products'],
+    ['Tech signals', asArray(d.technical).filter(Boolean)[0] || (c.status || 'Validate platform evidence')],
+    ['Market', asArray(d.market).filter(Boolean)[0] || 'Confirm customer segment'],
+    ['Azure / AI fit', asArray(d.opportunity).filter(Boolean)[0] || 'Assess modernization opportunity'],
+    ['Validation focus', diligenceQuestions[0] || 'Confirm current architecture, product owner and deployment model']
+  ];
+  const decisionSignals = keyElements.map(k => ({
+    label: k[0],
+    value: k[1],
+    confidence: /Ownership|Products|Tech signals/.test(k[0]) && sources.length ? 'high' : '',
+    cue: ({
+      'Ownership': 'Relationship owner',
+      'Products': 'What they sell',
+      'Tech signals': 'Architecture clue',
+      'Market': 'Customer context',
+      'Azure / AI fit': 'Best next angle',
+      'Validation focus': 'Confirm before outreach'
+    })[k[0]] || 'Decision signal'
+  }));
+  const primaryDecisionSignal = decisionSignals.find(s => s.label === 'Azure / AI fit') || decisionSignals[0];
+  const validationSignal = decisionSignals.find(s => s.label === 'Validation focus');
+  const supportingDecisionSignals = decisionSignals.filter(s => s !== primaryDecisionSignal && s !== validationSignal);
+  const keyElementsHtml = `<div class="rp-key rp-decision-board">
+    <article class="rp-decision-primary${confidenceClass(primaryDecisionSignal.value, primaryDecisionSignal.confidence)}">
+      <span>${displayTitle(primaryDecisionSignal.cue)}</span>
+      <h3>${displayTitle(primaryDecisionSignal.label)}</h3>
+      <p>${formatted(primaryDecisionSignal.value)}</p>
+    </article>
+    <div class="rp-decision-stack">
+      ${supportingDecisionSignals.map(s => `<article class="rp-decision-card${confidenceClass(s.value, s.confidence)}"><span>${displayTitle(s.cue)}</span><strong>${displayTitle(s.label)}</strong><p>${formatted(s.value)}</p></article>`).join('')}
+    </div>
+    ${validationSignal ? `<article class="rp-decision-next"><span>${displayTitle(validationSignal.cue)}</span><strong>${displayTitle(validationSignal.label)}</strong><p>${formatted(validationSignal.value)}</p></article>` : ''}
+  </div>`;
+
+  // ---- Industry growth & competitive landscape tab ----------------------
+  const ind = d.industry || {};
+  const indFacts = [['Industry / vertical', ind.sector, ''],['Industry market size', industryMarketValue(ind), ind.marketSizeSourceUrl],['Historical industry growth', ind.historicalGrowth, ind.historicalGrowthSourceUrl],['Projected industry growth', ind.projectedGrowth, ind.projectedGrowthSourceUrl]].filter(x => x[1]);
+  const indFactsHtml = indFacts.length
+    ? '<div class="rp-facts">' + indFacts.map(f => `<div class="rp-fact"><span class="l">${esc(f[0])}</span><span class="v">${formatted(f[1])}${f[2]?` ${sourceLink(f[2], 'Source')}`:''}</span></div>`).join('') + '</div>'
+    : '';
+  const industryCards = [];
+  if (ind.positioning) industryCards.push(`<article class="rp-card market"><h3>Market positioning <span class="chip assessment">Assessment</span></h3><p>${formatted(ind.positioning)}</p></article>`);
+  if (asArray(ind.trends).filter(Boolean).length) industryCards.push(rpCard('technical','Key industry trends','assessment','Trend', ind.trends));
+  if (asArray(ind.competitiveAdvantages).filter(Boolean).length) industryCards.push(rpCard('software','Competitive advantages','verified','Strength', ind.competitiveAdvantages));
+  if (asArray(ind.threats).filter(Boolean).length) industryCards.push(rpCard('financial','Potential threats','review','Threat', ind.threats));
+  if (competitorsHtml) industryCards.push(`<article class="rp-card technical"><h3>Major competitors <span class="chip verified">Verified / contextual</span></h3>${competitorsHtml}</article>`);
+  const industryHasData = indFactsHtml || industryCards.length;
+  const industryHtml = industryHasData
+    ? `${indFactsHtml}<div class="rp-grid">${industryCards.join('')}</div>`
+    : '<p class="empty">Industry analysis was not returned for this entity. Re-run the research to populate market size, growth and the competitive landscape.</p>';
+
+  // ---- Products offered tab --------------------------------------------
+  const productCatalogIntro = products.length
+    ? `<p class="small" style="margin:0 0 10px;color:#475569;font-weight:800">Showing ${products.length} source-backed product/offering record${products.length === 1 ? '' : 's'} found for this entity. Use Refresh Data to rescan the official catalog and public review sources.</p>`
+    : '';
+  const productsHtml = products.length
+    ? `${productCatalogIntro}<div class="rp-products">${products.map(p => `<article class="rp-product${confidenceClass(p.confidence, p.sourceUrl || p.evidence ? 'high' : '')}" title="${esc(productHoverText(p))}">
+        <h3>${esc(p.name || 'Product / offering')}</h3>
+        ${p.category ? `<span class="cat">${esc(p.category)}</span>` : ''}
+        ${p.confidence ? `<span class="confidence">${esc(p.confidence)}</span>` : ''}
+        ${p.description ? `<p>${linkify(p.description)}</p>` : ''}
+        ${p.targetUsers ? `<p><strong>Users / market:</strong> ${linkify(p.targetUsers)}</p>` : ''}
+        ${visibleUrl(p.sourceUrl, productHoverText(p))}
+        ${p.evidence ? `<p class="evidence"><strong>Evidence:</strong> ${linkify(p.evidence)}</p>` : ''}
+        ${sourceLink(p.sourceUrl, 'Product source')}
+        ${productFeedbackHtml(p)}
+      </article>`).join('')}</div>`
+    : `<article class="rp-card software"><h3>Products offered <span class="chip review">Official source required</span></h3><p>${esc(d.productsEvidenceNote || 'No official product pages were verified for this entity in the current research run.')}</p>${bullets(d.software)}</article>`;
+
+  // ---- AI impact tab ----------------------------------------------------
+  const ai = d.aiImpact || {};
+  const aiReady = ai.readiness || {};
+  const aiCards = [];
+  if (asArray(ai.opportunities).filter(Boolean).length) aiCards.push(rpCard('opportunity','AI opportunities','assessment','Opportunity', ai.opportunities));
+  if (asArray(ai.efficiencies).filter(Boolean).length) aiCards.push(rpCard('software','Operational efficiencies','verified','Efficiency', ai.efficiencies));
+  if (asArray(ai.disruption).filter(Boolean).length) aiCards.push(rpCard('technical','Potential disruption','assessment','Disruption', ai.disruption));
+  if (asArray(ai.competitiveRisks).filter(Boolean).length) aiCards.push(rpCard('financial','Competitive risks of inaction','review','Risk', ai.competitiveRisks));
+  if (asArray(ai.investments).filter(Boolean).length) aiCards.push(rpCard('questions','Required investments','review','Invest', ai.investments));
+  const aiHasData = ai.summary || aiCards.length || aiReady.level || aiReady.note;
+  const aiHtml = aiHasData
+     ? `${ai.summary ? `<p class="rp-enh-brief" style="color:#0f172a;font-weight:600">${linkify(ai.summary)}</p>` : ''}
+       ${(aiReady.level || aiReady.note) ? `<div class="rp-cloud"><div class="rp-kicker">AI adoption readiness</div><h3>${esc(aiReady.level || 'Readiness')}</h3>${aiReady.note ? `<p style="margin:6px 0 0;color:#334155">${linkify(aiReady.note)}</p>` : ''}</div>` : ''}
+       <div class="rp-grid">${aiCards.join('')}</div>`
+    : '<p class="empty">AI-impact analysis was not returned for this entity. Re-run the research to populate AI opportunities, disruption, required investments and readiness.</p>';
+
+  const returnedFacts = normalizeReturnedFacts(d.facts);
+  const derivedFacts = buildInterestingPoints(displayEntity, d, unit, ind, products, sources, enhBrief, ai);
+  const interestingPoints = [...derivedFacts, ...returnedFacts].filter((f, idx, arr) => f.value && arr.findIndex(x => x.value === f.value) === idx).slice(0, 9);
+  const factsHtml = interestingPoints.length
+    ? `<section class="rp-interesting"><div class="rp-kicker">Did you know?</div><p class="rp-sub">Human-readable facts for ${esc(displayEntity)}, prioritizing ownership, products, evidence quality and relevant industry statistics.</p><div class="rp-facts">${interestingPoints.map(f => `<div class="rp-fact${confidenceClass(f.value, f.sourceUrl ? 'high' : '')}"><span class="l">${displayTitle((f.label || 'Entity point') + ':')}</span><span class="v">${formattedDidYouKnow(f.value || '—')}${f.sourceUrl ? ` ${sourceLink(f.sourceUrl, 'Source')}` : ''}</span></div>`).join('')}</div></section>`
+    : '';
+
+  const missing = d.missingData || {};
+  const cache = d.cache || {};
+  const refStore = d.referenceStore || {};
+  const missingRows = asArray(missing.stillMissing).filter(Boolean);
+  const benchmarkRows = asArray(missing.benchmarkEstimates).filter(Boolean);
+  const verifiedRows = asArray(missing.verifiedFields).filter(Boolean);
+  const completedRows = asArray(missing.completedFromReference).filter(Boolean);
+  const friendlyFieldName = value => ({
+    'Official site': 'Official website',
+    'Ownership / operating group': 'Ownership and business group',
+    'Ownership source': 'Ownership evidence',
+    'Technical architecture signals': 'Technology notes',
+    'Industry sector': 'Industry',
+    'Projected growth': 'Growth outlook',
+    'AI impact': 'AI outlook'
+  }[value] || value);
+  const friendlyList = rows => asArray(rows).filter(Boolean).map(row => typeof row === 'string' ? friendlyFieldName(row) : row);
+  const friendlyCompletedList = rows => friendlyList(rows).map(row => typeof row === 'string'
+    ? row
+        .replace(/Ownership and parent-chain candidate from CSI entity registry:/ig, 'Ownership match found in CSI records:')
+        .replace(/CSI entity registry/ig, 'CSI records')
+        .replace(/parent-chain/ig, 'ownership group')
+    : row);
+  const plainMissingStrategy = missing.strategy
+    ? String(missing.strategy)
+        .replace(/Source-backed completion first; curated CSI reference\/cache reuse second; nearest-peer or sector benchmarks only for labelled analytical estimates, never for verified facts\.?/i, 'We fill gaps from trusted public sources first, then from existing CSI records. Estimates are clearly labelled and are not treated as confirmed facts.')
+        .replace(/reference\/cache\/investor data/ig, 'existing CSI and investor information')
+        .replace(/nearest-peer or sector benchmarking/ig, 'similar-company or industry comparisons')
+    : 'We fill gaps from trusted public sources first, then from existing CSI records. Estimates are clearly labelled and are not treated as confirmed facts.';
+  const plainNextStep = missing.recommendedNextStep
+    ? String(missing.recommendedNextStep)
+        .replace(/official product-catalog retrieval/ig, 'official product information')
+        .replace(/retrieval/ig, 'review')
+        .replace(/validate/ig, 'confirm')
+    : 'Refresh the research to fill any remaining gaps.';
+  const cacheSummary = cache.hit
+    ? 'Saved research found and loaded for this company.'
+    : cache.stored
+      ? `Saved for reuse${cache.expiresAt ? ` until ${cache.expiresAt}` : ''}.`
+      : cache.error
+        ? 'Saved research needs attention before it can be reused.'
+        : 'Saved research status will appear after this company is researched.';
+  const referenceSummary = refStore.stored
+    ? 'Matched to an existing CSI company record.'
+    : formatted(refStore.error || 'A CSI company record will be used when confirmed ownership information is available.');
+  const dataQualityHtml = `<div class="rp-control-grid">
+    <article class="rp-control-card"><h3>How gaps are handled</h3><p>${formatted(plainMissingStrategy)}</p><div class="rp-owner-row"><span>Completeness</span><strong>${esc(missing.completenessScore ?? 'Pending')}%</strong></div><div class="rp-owner-row"><span>Next step</span><strong>${formatted(plainNextStep)}</strong></div></article>
+    <article class="rp-control-card"><h3>Saved research</h3><div class="rp-owner-row"><span>Last updated</span><strong>${esc(researchDateText || 'Not published yet')}</strong></div><div class="rp-owner-row"><span>Research record</span><strong>${formatted(cacheSummary)}</strong></div><div class="rp-owner-row"><span>CSI company record</span><strong>${referenceSummary}</strong></div></article>
+    <article class="rp-control-card"><h3>What we confirmed</h3>${verifiedRows.length ? bullets(friendlyList(verifiedRows)) : '<p class="empty">No confirmation summary returned yet.</p>'}${completedRows.length ? `<h3 style="margin-top:12px!important">Filled from CSI records</h3>${bullets(friendlyCompletedList(completedRows))}` : ''}</article>
+  </div>
+  <div class="rp-grid" style="margin-top:12px">
+    <article class="rp-card questions"><h3>Remaining gaps <span class="chip review">Review</span></h3>${missingRows.length ? '<ul>' + missingRows.map(x => `<li><strong>${esc(friendlyFieldName(x.field || 'Field'))}</strong>: ${formatted(x.reason || 'Missing')} <span class="small">Suggested check: ${esc(String(x.recommendedTechnique || 'source review').replace(/retrieval/ig, 'review'))}</span></li>`).join('') + '</ul>' : '<p class="empty">No important gaps were reported.</p>'}</article>
+    <article class="rp-card market"><h3>Comparisons and estimates <span class="chip assessment">Clearly marked</span></h3>${benchmarkRows.length ? '<ul>' + benchmarkRows.map(x => `<li><strong>${esc(friendlyFieldName(x.field || 'Field'))}</strong>: ${formatted(x.value || x.method || 'No estimate used')} <span class="small">${esc(x.caveat || 'Use as directional analysis, not as a confirmed fact.')}</span></li>`).join('') + '</ul>' : '<p class="empty">No comparison-based estimates were needed. Any remaining gaps are left for confirmation from trusted sources.</p>'}</article>
+  </div>`;
+
+  const auditSignals = [
+    ['Entity identity', siteSafe ? 'Official site resolved and linked for inspection.' : 'Official site not resolved; validate manually.'],
+    ['Official-site scan', d.officialSiteScan?.pages?.length ? `Respectfully scanned ${d.officialSiteScan.pages.length} official-site page${d.officialSiteScan.pages.length === 1 ? '' : 's'} and found ${asArray(d.officialSiteScan.people).length} public people candidate${asArray(d.officialSiteScan.people).length === 1 ? '' : 's'} for the People Graph.` : 'Official-site scan did not return page-level people candidates for this run.'],
+    ['Ownership mapping', unit.name ? `${unit.name} with ${unit.confidence || 'bounded'} confidence.` : 'No deterministic operating-group mapping; validate before CRM action.'],
+    ['Dataset check', dsCtx.matchedEntity ? `Matched local CSI dataset entity: ${dsCtx.matchedEntity}.` : 'No exact local dataset match returned.'],
+    ['Source coverage', `${sources.length} source${sources.length === 1 ? '' : 's'} returned for review.`],
+    ['Product evidence', products.length ? `${products.length} product/offering record${products.length === 1 ? '' : 's'} with evidence fields.` : 'No verified product catalog records; use diligence question.'],
+    ['AI enhancement', enhByText ? `Reviewed by ${enhByText}.` : 'Open-source analyst review not attached to this run.']
+  ];
+  const auditHtml = `<div class="rp-trace-note"><strong>Auditable trace, not hidden chain-of-thought:</strong> this section exposes the evidence basis, validation gates, source coverage, and review decisions so a user can inspect why the dossier is usable.</div><div class="rp-audit-grid">
+    <article class="rp-audit-card"><h3>Evidence chain</h3>${auditSignals.map((x,i)=>`<div class="audit-step"><span>${i+1}</span><div><strong>${esc(x[0])}</strong><small>${linkify(x[1])}</small></div></div>`).join('')}</article>
+    <article class="rp-audit-card"><h3>Confidence gates</h3><ul><li>Ownership uses dataset match first, source-backed evidence second, model claim last.</li><li>Products require official product, service, marketplace, or documentation pages.</li><li>Unsupported fields remain caveats or diligence questions instead of being forced.</li><li>Every returned source remains clickable for manual audit.</li></ul></article>
+    <article class="rp-audit-card"><h3>Review checklist</h3><ul><li>Open the official site and ownership source.</li><li>Check whether operating group and parent chain match internal CRM.</li><li>Validate product names before outreach.</li><li>Record caveats in CRM notes before creating an opportunity.</li></ul></article>
+  </div>`;
+
+  const salesParent = unit.name || unit.parent || 'your operating group';
+  const salesSegment = (ind.sector || asArray(d.market)[0] || 'vertical-market software').toString();
+  const salesProduct = products[0]?.name || asArray(d.software)[0] || 'your core platform';
+  const aiSalesAngle = ai.summary || aiReady.note || 'use AI to reduce manual work, improve decision support, and modernize data-heavy workflows without weakening security or trust.';
+  const crmHtml = `<div class="rp-crm-grid">
+    <article class="rp-crm-card"><h3>CRM account setup</h3><div class="rp-owner-row"><span>Account</span><strong>${esc(displayEntity)}</strong></div><div class="rp-owner-row"><span>Parent</span><strong>${esc(unit.parent || unit.name || 'Validate ownership')}</strong></div><div class="rp-owner-row"><span>Segment</span><strong>${esc((ind.sector || asArray(d.market)[0] || 'Vertical-market software').toString())}</strong></div><div class="rp-owner-row"><span>Confidence</span><strong>${esc(unit.confidence || d.confidence || 'Validate')}</strong></div></article>
+    <article class="rp-crm-card"><h3>Relationship workflow</h3><ul><li>Create or update CRM account with CSI parent, operating group, official site, and source links.</li><li>Assign owner: account team for known customer, partner team for CSI operating-group path, or research queue if mapping is unknown.</li><li>Log the top three validated business facts and all caveats.</li><li>Create a 30/60/90-day relationship plan with a clear next meeting ask.</li></ul></article>
+    <article class="rp-crm-card"><h3>Outreach sequence</h3><ul><li>Day 0: validate ownership and product catalog.</li><li>Day 2: send a concise value hypothesis tied to ${esc(unit.name || 'the operating group')} and current tech signals.</li><li>Day 7: ask discovery questions on cloud, security, data, AI, and integration roadmap.</li><li>Day 21: propose a modernization or AI-readiness workshop if interest exists.</li></ul></article>
+    <article class="rp-crm-card"><h3>AI-infused sales strategy</h3><ul><li><strong>Trigger:</strong> ${esc(displayEntity)} serves ${esc(salesSegment)}, where trusted data, workflow speed, and system integration can shape buying priorities.</li><li><strong>Hypothesis:</strong> ${linkify(aiSalesAngle)}</li><li><strong>Offer:</strong> a low-friction AI opportunity scan focused on ${esc(salesProduct)}, data readiness, integration effort, governance, and measurable front-office or operational wins.</li><li><strong>Success path:</strong> convert the first meeting into a documented use-case shortlist, sponsor map, data access plan, and workshop date.</li></ul></article>
+    <article class="rp-crm-card"><h3>Top-of-funnel plays</h3><ul><li><strong>Warm intro:</strong> ask ${esc(salesParent)} contacts for the right product, operations, or data owner tied to modernization and AI readiness.</li><li><strong>Signal-led account:</strong> pair one verified business fact with one AI opportunity, then ask for a 20-minute fit check.</li><li><strong>Workshop path:</strong> position a practical AI-readiness session, not a generic AI pitch.</li><li><strong>Partner angle:</strong> route through the operating group when ownership is clear and direct buyer access is limited.</li></ul></article>
+    <article class="rp-crm-card"><h3>Opening email template</h3><p><strong>Subject:</strong> AI readiness idea for ${esc(displayEntity)}</p><p>Hi [Name], I saw ${esc(displayEntity)} is connected to ${esc(salesParent)} and focused on ${esc(salesSegment)}. We are helping teams identify practical AI use cases that improve workflow speed, data quality, and decision support without adding unnecessary risk.</p><p>Would it be useful to compare notes on where ${esc(salesProduct)} could benefit from an AI-readiness scan?</p></article>
+    <article class="rp-crm-card"><h3>Discovery call template</h3><ul><li>Which workflows still rely on manual review, handoffs, or duplicate data entry?</li><li>Where would better prediction, summarization, or decision support create measurable value?</li><li>Which systems, data sources, and security approvals would shape an AI pilot?</li><li>Who owns product, data, security, and operational approval for a small proof of value?</li><li>What would make a 30-day workshop worth the team's time?</li></ul></article>
+    <article class="rp-crm-card"><h3>CRM opportunity starter</h3><div class="rp-owner-row"><span>Opportunity theme</span><strong>AI readiness and workflow modernization</strong></div><div class="rp-owner-row"><span>Buyer problem</span><strong>Confirm manual bottlenecks, data readiness, and decision-support needs</strong></div><div class="rp-owner-row"><span>Next action</span><strong>Book a 20-minute fit check with product, operations, or data owner</strong></div><div class="rp-owner-row"><span>Stage</span><strong>Top of funnel</strong></div></article>
+  </div>`;
+
+  const securityHtml = `<div class="rp-control-grid">
+    <article class="rp-control-card"><h3>Security layer</h3><ul><li>Classify data as public-source intelligence unless internal notes are pasted by an analyst.</li><li>Keep credentials server-side in the Azure App Service proxy.</li><li>Use source allowlists and official-domain validation for high-risk fields.</li><li>Record privacy, security, compliance, and subprocessor evidence when public.</li></ul></article>
+    <article class="rp-control-card"><h3>Management layer</h3><ul><li>Track owner, review status, last refresh, source count, cache status, and unresolved caveats.</li><li>Require human approval before CRM outreach when ownership is unknown or low confidence.</li><li>Use Grafana/Application Insights for latency, errors, cost, tokens, and search-quality monitoring.</li><li>Refresh cached dossiers by delta: update changed facts, preserve prior audit history.</li></ul></article>
+    <article class="rp-control-card"><h3>Approval states</h3><ul><li><strong>Draft:</strong> generated, not reviewed.</li><li><strong>Evidence reviewed:</strong> official links opened and checked.</li><li><strong>CRM ready:</strong> ownership, products, and caveats logged.</li><li><strong>Relationship active:</strong> outreach started with accountable owner.</li></ul></article>
+  </div>`;
+
+  const strategy = d.salesMarketingStrategy || d.growthStrategy || {};
+  const targetSegments = asArray(strategy.targetSegments).filter(x => x && (x.segment || x.message || x.whyNow));
+  const salesPlays = asArray(strategy.salesPlays).filter(x => x && (x.play || x.trigger || x.action));
+  const marketingPlays = asArray(strategy.marketingPlays).filter(x => x && (x.campaign || x.audience || x.message));
+  const strategySources = [...new Set(asArray(strategy.sourceUrls).map(safeUrl).filter(Boolean))];
+  const industryPointRows = asArray(strategy.industryPoints).filter(Boolean);
+  const marketplaceTrendRows = asArray(strategy.marketplaceTrends).filter(Boolean);
+  const partnerAngleRows = asArray(strategy.partnerAngles).filter(Boolean);
+  const hasGrowthStrategy = strategy.growthThesis || targetSegments.length || salesPlays.length || marketingPlays.length || industryPointRows.length || marketplaceTrendRows.length || partnerAngleRows.length;
+  const targetSegmentsHtml = targetSegments.length ? `<article class="rp-crm-card"><h3>Target segments</h3><ul>${targetSegments.map(x => `<li><strong>${formatted(x.segment || 'Segment')}</strong>${x.whyNow ? `<span class="small">Why now: ${formatted(x.whyNow)}</span>` : ''}${x.message ? `<span class="small">Message: ${formatted(x.message)}</span>` : ''}</li>`).join('')}</ul></article>` : '';
+  const salesPlaysHtml = salesPlays.length ? `<article class="rp-crm-card"><h3>AI-built sales plays</h3><ul>${salesPlays.map(x => `<li><strong>${formatted(x.play || 'Sales play')}</strong>${x.trigger ? `<span class="small">Trigger: ${formatted(x.trigger)}</span>` : ''}${x.action ? `<span class="small">Action: ${formatted(x.action)}</span>` : ''}${x.metric ? `<span class="small">Metric: ${formatted(x.metric)}</span>` : ''}</li>`).join('')}</ul></article>` : '';
+  const marketingPlaysHtml = marketingPlays.length ? `<article class="rp-crm-card"><h3>Marketing growth plays</h3><ul>${marketingPlays.map(x => `<li><strong>${formatted(x.campaign || 'Campaign')}</strong>${x.audience ? `<span class="small">Audience: ${formatted(x.audience)}</span>` : ''}${x.message ? `<span class="small">Message: ${formatted(x.message)}</span>` : ''}${x.channel ? `<span class="small">Channel: ${formatted(x.channel)}</span>` : ''}</li>`).join('')}</ul></article>` : '';
+  const strategySourceHtml = strategySources.length ? `<article class="rp-crm-card"><h3>Strategy evidence URLs</h3><div class="rp-cloud-links">${strategySources.map(url => sourceLink(url, urlDomain(url) || 'Strategy source')).join('')}</div></article>` : '';
+  const growthStrategyHtml = hasGrowthStrategy ? `${strategy.growthThesis ? `<article class="rp-crm-card"><h3>AI-built growth thesis</h3><p>${linkify(strategy.growthThesis)}</p></article>` : ''}${targetSegmentsHtml}${salesPlaysHtml}${marketingPlaysHtml}${industryPointRows.length ? rpCard('market','Industry points for outreach','assessment','Industry', industryPointRows).replace(/rp-card/g, 'rp-crm-card') : ''}${marketplaceTrendRows.length ? rpCard('technical','Latest marketplace trends','assessment','Trend', marketplaceTrendRows).replace(/rp-card/g, 'rp-crm-card') : ''}${partnerAngleRows.length ? rpCard('software','Partner and marketplace angles','assessment','Partner', partnerAngleRows).replace(/rp-card/g, 'rp-crm-card') : ''}${strategySourceHtml}` : '';
+
+  document.getElementById('businessDoc').innerHTML = `
+    <div class="print-only"><strong>CSI Entity Technical Business Document</strong></div>
+    ${badgesHtml}
+
+    <section class="rp-section profile" data-section="KI-01 · Profile Header" data-section-id="KI-01">
+    <div class="rp-head">
+      <div class="rp-identity">
+        ${companyLogoHtml(displayEntity, siteSafe, d)}
+        <div class="rp-title">
+          <div class="rp-kicker">Dedicated entity research profile</div>
+          <h2>${esc(displayEntity)}</h2>
+          ${profileSummary ? `<p>${linkify(profileSummary)}</p>` : ''}
+          <p><span class="pill">${esc(tone)}</span> <span class="pill">Microsoft AI · web-researched</span>${enhByText ? ` <span class="pill" style="background:#ede9fe;color:#5b21b6">Enhanced by ${esc(enhByText)}</span>` : ''} ${researchDateText ? `<span class="pill">Last research ${esc(researchDateText)}</span>` : `<span class="pill">Generated ${today}</span>`}</p>
+        </div>
+      </div>
+      <div class="rp-actions">
+        ${siteSafe ? `<a class="rp-site" href="${esc(siteSafe)}" data-check-url="${esc(siteSafe)}" target="_blank" rel="noopener noreferrer">Official site ↗</a>` : ''}
+      </div>
+    </div>
+    </section>
+
+    <section class="rp-section readout" data-section="KI-02 · Executive Readout" data-section-id="KI-02">
+    <div class="rp-summary">
+      ${confidenceMeterHtml(confidenceProfile)}
+      <div class="rp-summary-main">
+        <div class="rp-kicker">Executive readout</div>
+        <p>${linkify(d.tagline || 'Research dossier generated from public evidence and source-backed analysis.')}</p>
+      </div>
+      <div class="rp-proof">
+        ${proofItems.map(p => `<div class="${confidenceClass(p[1], p[2])}"><span>${esc(p[0])}</span><strong>${linkify(p[1])}</strong></div>`).join('')}
+      </div>
+    </div>
+    </section>
+
+    ${unitHtml ? `<section class="rp-section ownership" data-section="KI-03 · Ownership & Operating Group" data-section-id="KI-03">${unitHtml}</section>` : ''}
+    <section class="rp-section signals" data-section="KI-04 · Key Decision Signals" data-section-id="KI-04">
+    ${keyElementsHtml}
+    </section>
+
+    <section class="rp-section tabs-box" data-section="KI-05 · Output Sections Plane" data-section-id="KI-05">
+    <div class="rp-tabs">
+      <button class="rp-tab active" onclick="switchTab(this,'tab-profile')">Company Profile</button>
+      <button class="rp-tab" onclick="switchTab(this,'tab-products')">Products Offered</button>
+      <button class="rp-tab" onclick="switchTab(this,'tab-industry')">Industry Growth &amp; Competitive Landscape</button>
+      <button class="rp-tab" onclick="switchTab(this,'tab-ai')">AI Impact</button>
+      <button class="rp-tab" onclick="switchTab(this,'tab-governance')">Governance Plane</button>
+      <button class="rp-tab" onclick="switchTab(this,'tab-crm')">Growth Strategy</button>
+    </div>
+
+    <div class="rp-panel company active" id="tab-profile" data-panel="Company Profile">
+      ${enhHtml}
+      ${factsHtml}
+
+      <div class="rp-grid">
+        ${rpCard('software','Software and services','verified','Verified', d.software)}
+        ${rpCard('technical','Public technical stack &amp; architecture signals','verified','Verified / bounded', d.technical)}
+        ${rpCard('market','Customers, market and operating scale','verified','Verified / contextual', d.market)}
+        ${rpCard('financial','Ownership and financial information','verified','Verified / not disclosed', d.financial)}
+        ${rpCard('opportunity','Azure, AI and developer-tooling opportunities','assessment','Assessment', d.opportunity)}
+        ${rpCard('questions','Priority diligence questions','review','Validate internally', diligenceQuestions)}
+      </div>
+
+      ${intelHtml}
+
+      ${cloudHtml}
+    </div>
+
+    <div class="rp-panel products" id="tab-products" data-panel="Products Offered">
+      <div class="rp-kicker" style="margin-bottom:8px">All source-backed products offered by the entity</div>
+      ${productsHtml}
+    </div>
+
+    <div class="rp-panel industry" id="tab-industry" data-panel="Industry Growth & Competitive Landscape">
+      <div class="rp-kicker" style="margin-bottom:8px">Industry growth &amp; competitive landscape</div>
+      ${industryHtml}
+    </div>
+
+    <div class="rp-panel ai" id="tab-ai" data-panel="AI Impact">
+      <div class="rp-kicker" style="margin-bottom:8px">Impact of artificial intelligence on the company &amp; its industry</div>
+      ${aiHtml}
+    </div>
+
+    <div class="rp-panel controls" id="tab-governance" data-panel="Governance Plane">
+      <div class="rp-kicker" style="margin-bottom:8px">Audit trace, data quality, saved research, security and management</div>
+      <div class="rp-kicker" style="margin:12px 0 8px;color:#b42318">Audit trace</div>
+      ${auditHtml}
+      <div class="rp-kicker" style="margin:18px 0 8px;color:#2563eb">Data quality &amp; store</div>
+      ${dataQualityHtml}
+      <div class="rp-kicker" style="margin:18px 0 8px;color:#475569">Security &amp; management</div>
+      ${securityHtml}
+    </div>
+
+    <div class="rp-panel crm" id="tab-crm" data-panel="Growth Strategy">
+      <div class="rp-kicker" style="margin-bottom:8px">AI-built sales and marketing growth strategy</div>
+      ${growthStrategyHtml ? `<div class="rp-crm-grid" style="margin-bottom:12px">${growthStrategyHtml}</div>` : ''}
+      ${crmHtml}
+    </div>
+    </section>
+
+    ${d.caveat ? `<section class="rp-section caveat" data-section="KI-12 · Confidence Caveat" data-section-id="KI-12"><div class="rp-caveat"><strong>Confidence &amp; caveat:</strong> ${linkify(d.caveat)}</div></section>` : ''}
+    ${sourcesHtml ? `<section class="rp-section sources-box" data-section="KI-13 · Validated Sources" data-section-id="KI-13">${sourcesHtml}</section>` : ''}
+  `;
+  hideBrokenSourceLinks();
+}
+
+function switchTab(btn, id){
+  const doc = document.getElementById('businessDoc');
+  doc.querySelectorAll('.rp-tab').forEach(t => t.classList.remove('active'));
+  doc.querySelectorAll('.rp-panel').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  const panel = document.getElementById(id);
+  if (panel) panel.classList.add('active');
+  saveUiState();
+}
+
+function clearForm(){cancelActiveResearch();stopProgress(false);stopBuildingShowcase();hideEntitySuggestions();restoringUiState=true;document.getElementById('entityName').value='';document.getElementById('evidenceNotes').value='';const status=document.getElementById('aiStatus');status.textContent='';status.style.color='#64748b';document.getElementById('businessDoc').innerHTML='<p class="empty">Enter an entity name and click “Research with Microsoft AI.”</p>';restoringUiState=false;updateShareEntityUrl(true);clearUiState();}
+function copyDocument(){if(guardSearchAction('Copy')) return;const text=document.getElementById('businessDoc').innerText.trim();navigator.clipboard.writeText(text).then(()=>alert('Business document copied.'));}
+function printDocument(){if(guardSearchAction('Print')) return;window.print();}
+initUiPersistence();
+</script>
+</body>
+</html>
+

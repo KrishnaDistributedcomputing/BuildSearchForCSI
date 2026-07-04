@@ -1,0 +1,28 @@
+{
+  "name": "csi-extractor-proxy",
+  "version": "3.2.0",
+  "private": true,
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "import:vertical-reference": "node scripts/import-csi-vertical-reference.js",
+    "import:harris-solutions": "node scripts/import-harris-solutions.js",
+    "import:csi-portfolios": "node scripts/import-csi-operating-group-portfolios.js",
+    "ingest:csi-grounding-documents": "node scripts/ingest-csi-grounding-documents.js",
+    "ingest:presidents-letters": "node scripts/ingest-presidents-letters.js",
+    "sync:investor-documents": "node scripts/sync-csi-investor-documents.js",
+    "configure:investor-search": "node scripts/configure-csi-investor-search.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@azure/ai-agents": "^1.0.0",
+    "@azure/ai-projects": "^1.0.0",
+    "@azure/data-tables": "^13.3.1",
+    "@azure/identity": "^4.5.0",
+    "@azure/search-documents": "^12.1.0",
+    "@azure/storage-blob": "^12.27.0",
+    "pdf-parse": "^2.4.5"
+  }
+}

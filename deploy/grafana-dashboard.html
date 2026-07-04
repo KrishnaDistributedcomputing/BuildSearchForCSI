@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CSI Portfolio Intelligence Dashboard | Entity Researcher</title>
+  <script defer src="./assets/static-routes.js"></script>
+  <script>
+    tailwind = { config: { prefix: 'tw-', important: true, corePlugins: { preflight: false }, theme: { extend: { colors: { csiInk: '#07111f', csiPanel: '#0d1b2e', csiCyan: '#22d3ee', csiGreen: '#34d399', csiGold: '#fbbf24' } } } } };
+  </script>
+  <script defer src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root{--bg:#07111f;--panel:#0d1b2e;--panel2:#10233a;--ink:#e6f2ff;--muted:#9fb3c8;--line:#203853;--cyan:#22d3ee;--green:#34d399;--amber:#fbbf24;--rose:#fb7185;--violet:#a78bfa;--blue:#60a5fa;--orange:#fb923c}
+    *{box-sizing:border-box}body{margin:0;font-family:Bahnschrift,"Aptos Display",Segoe UI,Arial,sans-serif;background:radial-gradient(circle at 10% -10%,rgba(34,211,238,.22),transparent 28%),radial-gradient(circle at 88% 4%,rgba(251,113,133,.2),transparent 30%),linear-gradient(180deg,#07111f,#0a1424 44%,#0d1828);color:var(--ink)}
+    .wrap{max-width:1320px;margin:0 auto;padding:24px 18px 56px}.topnav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px;padding:10px 12px;border:1px solid rgba(148,163,184,.22);border-radius:18px;background:rgba(8,18,32,.84);box-shadow:0 14px 40px rgba(0,0,0,.24)}.brand{font-weight:900}.navlinks{display:flex;gap:8px;flex-wrap:wrap}.navlink{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:7px 12px;border:1px solid rgba(148,163,184,.24);border-radius:12px;background:rgba(255,255,255,.04);color:#dbeafe;text-decoration:none;font-size:13px;font-weight:800}.navlink.active{background:#22d3ee;border-color:#22d3ee;color:#07111f}
+    .hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(280px,.85fr);gap:14px;margin-bottom:14px}.hero-main,.panel,.side-card{border:1px solid rgba(148,163,184,.22);border-radius:18px;background:linear-gradient(145deg,rgba(13,27,46,.96),rgba(16,35,58,.9));box-shadow:0 18px 44px rgba(0,0,0,.28)}.hero-main{padding:28px;background:linear-gradient(135deg,#0b1220,#123a5a 54%,#6d28d9);color:#fff}.hero-main h1{margin:0 0 9px;font-size:clamp(34px,4vw,54px);line-height:1.02;letter-spacing:0}.hero-main p{margin:0;color:#d9f0ff;line-height:1.55;max-width:900px}.hero-side{padding:18px}.hero-side strong{display:block;font-size:20px}.hero-side p{margin:8px 0 0;color:var(--muted);line-height:1.5}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.btn{border:1px solid rgba(148,163,184,.34);border-radius:11px;background:rgba(255,255,255,.06);color:#e0f2fe;padding:10px 12px;font-weight:900;cursor:pointer}.btn.primary{background:#22d3ee;border-color:#22d3ee;color:#07111f}.status{font-size:13px;color:var(--muted);font-weight:900;margin-top:10px}
+    .metrics{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:14px 0}.metric{border:1px solid rgba(148,163,184,.22);border-radius:14px;background:rgba(255,255,255,.045);padding:12px}.metric span{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:900}.metric b{display:block;margin-top:4px;font-size:22px;color:#fff}.metric.cyan b{color:var(--cyan)}.metric.green b{color:var(--green)}.metric.amber b{color:var(--amber)}.metric.rose b{color:var(--rose)}.metric.violet b{color:var(--violet)}.metric.blue b{color:var(--blue)}.insights{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 14px}.insight{border:1px solid rgba(148,163,184,.22);border-radius:14px;background:linear-gradient(145deg,rgba(255,255,255,.065),rgba(255,255,255,.028));padding:13px}.insight span{display:block;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.06em;font-weight:900}.insight b{display:block;margin-top:5px;color:#fff;font-size:15px;line-height:1.35}.insight small{display:block;margin-top:4px;color:#b8c8da;font-weight:800;line-height:1.35}
+    .grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}.panel{padding:16px}.panel h2{margin:0 0 10px;font-size:18px}.panel p{margin:0;color:var(--muted);line-height:1.45}.span-8{grid-column:span 8}.span-6{grid-column:span 6}.span-4{grid-column:span 4}.span-12{grid-column:span 12}.bar-chart{display:grid;gap:9px;margin-top:10px}.bar-row{display:grid;grid-template-columns:150px minmax(0,1fr) 52px;gap:8px;align-items:center}.bar-label{font-size:12px;font-weight:900;color:#dbeafe;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bar-track{height:14px;border-radius:999px;background:rgba(148,163,184,.14);overflow:hidden}.bar-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--cyan),var(--violet));box-shadow:0 0 18px rgba(34,211,238,.25)}.bar-value{text-align:right;color:#e5e7eb;font-size:12px;font-weight:900}.donut-wrap{display:grid;grid-template-columns:220px minmax(0,1fr);gap:14px;align-items:center}.donut{width:220px;height:220px}.legend{display:grid;gap:7px}.legend-row{display:grid;grid-template-columns:14px minmax(0,1fr) 44px;gap:8px;align-items:center;font-size:12px;color:#dbeafe;font-weight:800}.swatch{width:14px;height:14px;border-radius:4px}.timeline{display:grid;gap:9px;max-height:430px;overflow:auto;padding-right:4px}.event{display:grid;gap:4px;position:relative;padding:10px 10px 10px 15px;border:1px solid rgba(148,163,184,.18);border-radius:13px;background:rgba(255,255,255,.045);text-decoration:none;color:inherit}.event:before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:4px;border-radius:99px;background:var(--blue)}.event.capital:before{background:var(--amber)}.event b{font-size:13px;line-height:1.35}.event span{font-size:11px;color:var(--muted);font-weight:900}.heatmap{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:7px;margin-top:12px}.heat{min-height:62px;border-radius:12px;border:1px solid rgba(148,163,184,.16);display:grid;align-content:end;padding:8px;background:rgba(255,255,255,.045)}.heat b{font-size:16px}.heat span{font-size:10px;color:#dbeafe;font-weight:900}.cloud{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.chip{border:1px solid rgba(148,163,184,.24);border-radius:999px;background:rgba(255,255,255,.055);padding:7px 10px;color:#dbeafe;font-weight:900}.chip.hot{background:#22d3ee;color:#07111f}.chip.warm{background:#a78bfa;color:#07111f}.table{display:grid;gap:0;border:1px solid rgba(148,163,184,.18);border-radius:14px;overflow:auto}.tr{display:grid;grid-template-columns:minmax(180px,1.2fr) minmax(160px,.9fr) 90px 90px;gap:10px;padding:10px 11px;border-bottom:1px solid rgba(148,163,184,.14);min-width:640px}.tr:last-child{border-bottom:0}.th{background:rgba(255,255,255,.06);color:#9fb3c8;text-transform:uppercase;letter-spacing:.06em;font-size:10px;font-weight:900}.td{font-size:12px;color:#dbeafe;font-weight:800}.empty{border:1px dashed rgba(148,163,184,.26);border-radius:13px;padding:12px;color:var(--muted);font-weight:800}
+    @media(max-width:1080px){.hero{grid-template-columns:1fr}.metrics,.insights{grid-template-columns:repeat(3,minmax(0,1fr))}.span-8,.span-6,.span-4{grid-column:span 12}.heatmap{grid-template-columns:repeat(6,minmax(0,1fr))}}
+    @media(max-width:640px){.wrap{padding:16px 12px 38px}.metrics,.insights{grid-template-columns:1fr 1fr}.bar-row{grid-template-columns:1fr}.bar-value{text-align:left}.heatmap{grid-template-columns:repeat(3,minmax(0,1fr))}.navlinks{width:100%}.navlink{flex:1 1 auto}}
+  </style>
+  <style>
+    .navlinks{align-items:center}.navgroup{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;padding:5px;border:1px solid color-mix(in srgb,currentColor 18%,transparent);border-radius:16px;background:rgba(255,255,255,.08)}.navgroup-label{padding:0 4px;color:inherit;opacity:.72;font-size:10px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}@media(max-width:760px){.navgroup{width:100%;align-items:flex-start}.navgroup-label{width:100%;padding:2px 4px}}
+  </style>
+  <style>
+    .wrap{padding-top:14px!important;padding-bottom:32px!important}.topnav{gap:8px!important;margin-bottom:10px!important;padding:7px 9px!important;border-radius:12px!important}.navlinks{gap:5px!important}.navgroup{gap:4px!important;padding:3px 4px!important;border-radius:10px!important}.navgroup-label{font-size:9px!important;padding:0 3px!important}.navlink{min-height:28px!important;padding:4px 8px!important;border-radius:9px!important;font-size:11px!important;line-height:1.15!important}.hero{min-height:auto!important;padding:14px 16px!important;border-radius:14px!important;box-shadow:0 10px 24px rgba(0,0,0,.18)!important}h1,.hero h1{font-size:clamp(24px,2.4vw,34px)!important;line-height:1.08!important;margin-bottom:4px!important}.hero p{font-size:13px!important;line-height:1.4!important}.btn,button.btn,a.btn{min-height:30px!important;padding:6px 9px!important;border-radius:8px!important;font-size:12px!important;line-height:1.2!important}.btns,.actions,.hero-actions{gap:6px!important;margin-top:8px!important}.card,.panel,.tile,.metric,.chart,.status-card{padding:12px!important;border-radius:12px!important}.grid,.cards,.metrics{gap:10px!important}img{max-width:100%;max-height:96px;object-fit:contain}
+  </style>
+  <style>
+    .wrap{padding-top:10px!important}.topnav{padding:6px 8px!important;margin-bottom:8px!important}.brand,.topnav .brand{font-size:16px!important}.navlinks{gap:4px!important}.navgroup{gap:3px!important;padding:2px 3px!important;border-radius:8px!important}.navgroup-label{font-size:8px!important;letter-spacing:.04em!important}.navlink{min-height:24px!important;padding:3px 7px!important;font-size:10.5px!important;border-radius:7px!important}.hero{padding:12px 14px!important}.hero h1,h1{font-size:clamp(22px,2.5vw,32px)!important}.hero p{font-size:12px!important}.btn,button.btn,a.btn{min-height:26px!important;padding:4px 8px!important;font-size:11px!important}.card,.panel,.tile,.metric,.chart,.status-card{padding:10px!important}img{max-height:64px!important}
+  </style>
+  <style>
+    .topnav{background:linear-gradient(135deg,rgba(255,255,255,.97),rgba(247,251,255,.92))!important;border:1px solid rgba(15,23,42,.08)!important;border-radius:14px!important;box-shadow:0 12px 28px rgba(15,23,42,.08)!important}.topnav .brand,.brand{display:inline-flex!important;align-items:center!important;gap:7px!important;color:#10231f!important;font-weight:950!important}.topnav .brand::before,.brand::before{content:"";width:10px;height:10px;border-radius:50%;background:linear-gradient(135deg,#16a34a,#1d4ed8,#d97706);box-shadow:0 0 0 4px rgba(29,78,216,.09)}.topnav .navlinks,.navlinks{align-items:center!important;gap:5px!important}.topnav .navgroup,.navgroup{--menu-accent:#1d4ed8;--menu-soft:#eff6ff;--menu-text:#1e3a8a;position:relative!important;gap:4px!important;padding:3px 4px 4px!important;border:1px solid color-mix(in srgb,var(--menu-accent) 24%,#ffffff)!important;border-radius:10px!important;background:linear-gradient(135deg,#ffffff,color-mix(in srgb,var(--menu-soft) 76%,#ffffff))!important;box-shadow:inset 3px 0 0 var(--menu-accent),0 5px 13px rgba(15,23,42,.045)!important}.topnav .navlinks .navgroup:nth-of-type(1),.navlinks .navgroup:nth-of-type(1){--menu-accent:#16835d;--menu-soft:#ecfdf5;--menu-text:#14532d}.topnav .navlinks .navgroup:nth-of-type(2),.navlinks .navgroup:nth-of-type(2){--menu-accent:#1f6feb;--menu-soft:#eff6ff;--menu-text:#1e3a8a}.topnav .navlinks .navgroup:nth-of-type(3),.navlinks .navgroup:nth-of-type(3){--menu-accent:#b7791f;--menu-soft:#fffbeb;--menu-text:#78350f}.topnav .navlinks .navgroup:nth-of-type(4),.navlinks .navgroup:nth-of-type(4){--menu-accent:#7c3aed;--menu-soft:#f5f3ff;--menu-text:#4c1d95}.topnav .navlinks .navgroup:nth-of-type(5),.navlinks .navgroup:nth-of-type(5){--menu-accent:#0891b2;--menu-soft:#ecfeff;--menu-text:#164e63}.topnav .navgroup-label,.navgroup-label{display:inline-flex!important;align-items:center!important;gap:4px!important;color:var(--menu-text)!important;opacity:1!important;font-weight:950!important}.topnav .navgroup-label::before,.navgroup-label::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--menu-accent)}.topnav .navlink,.navlink{border-color:rgba(15,23,42,.08)!important;background:rgba(255,255,255,.86)!important;color:#253247!important;font-weight:850!important;box-shadow:0 1px 0 rgba(255,255,255,.7)!important;transition:background .15s ease,border-color .15s ease,color .15s ease,box-shadow .15s ease,transform .15s ease!important}.topnav .navlink:hover,.navlink:hover{background:var(--menu-soft)!important;border-color:var(--menu-accent)!important;color:var(--menu-text)!important;box-shadow:0 6px 14px color-mix(in srgb,var(--menu-accent) 16%,transparent)!important;transform:translateY(-1px)}.topnav .navlink:focus-visible,.navlink:focus-visible{outline:3px solid color-mix(in srgb,var(--menu-accent) 38%,transparent)!important;outline-offset:2px!important}.topnav .navlink.active,.navlink.active{background:linear-gradient(135deg,var(--menu-accent),color-mix(in srgb,var(--menu-accent) 72%,#111827))!important;border-color:transparent!important;color:#fff!important;box-shadow:0 7px 16px color-mix(in srgb,var(--menu-accent) 28%,transparent)!important}@media(max-width:760px){.topnav .navgroup,.navgroup{width:100%!important}.topnav .navlink,.navlink{flex:1 1 auto!important;text-align:center!important}}
+  </style>
+  <style>
+    #tailwind-dashboard{color:#e6f2ff!important;background:radial-gradient(circle at 10% -10%,rgba(34,211,238,.22),transparent 28%),radial-gradient(circle at 88% 4%,rgba(251,113,133,.2),transparent 30%),linear-gradient(180deg,#07111f,#0a1424 44%,#0d1828)!important}
+    #tailwind-dashboard .hero-main,#tailwind-dashboard .panel,#tailwind-dashboard .side-card{border:1px solid rgba(148,163,184,.22)!important;background:linear-gradient(145deg,rgba(13,27,46,.97),rgba(16,35,58,.92))!important;color:#e6f2ff!important;box-shadow:0 18px 44px rgba(0,0,0,.28)!important}
+    #tailwind-dashboard .hero-main{background:linear-gradient(135deg,#0b1220,#123a5a 54%,#6d28d9)!important;color:#fff!important}
+    #tailwind-dashboard .metric,#tailwind-dashboard .insight{border:1px solid rgba(148,163,184,.22)!important;background:linear-gradient(145deg,rgba(255,255,255,.07),rgba(255,255,255,.03))!important;color:#e6f2ff!important;min-width:0!important;overflow:hidden!important}
+    #tailwind-dashboard .metric span,#tailwind-dashboard .insight span,#tailwind-dashboard .panel p,#tailwind-dashboard .event span{color:#9fb3c8!important}
+    #tailwind-dashboard .metric b,#tailwind-dashboard .insight b,#tailwind-dashboard .panel h2{color:#fff!important;overflow-wrap:anywhere!important}
+    #tailwind-dashboard .bar-chart{display:grid!important;gap:10px!important;margin-top:12px!important}
+    #tailwind-dashboard .bar-row{display:grid!important;grid-template-columns:minmax(130px,180px) minmax(180px,1fr) minmax(48px,auto)!important;gap:10px!important;align-items:center!important;min-width:0!important}
+    #tailwind-dashboard .bar-label{color:#dbeafe!important;font-size:12px!important;font-weight:900!important;line-height:1.25!important;white-space:normal!important;overflow-wrap:anywhere!important;min-width:0!important}
+    #tailwind-dashboard .bar-track{height:16px!important;border-radius:999px!important;background:rgba(148,163,184,.18)!important;overflow:hidden!important;min-width:0!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.08)!important}
+    #tailwind-dashboard .bar-fill{height:100%!important;border-radius:999px!important;box-shadow:0 0 18px rgba(34,211,238,.25)!important}
+    #tailwind-dashboard .bar-value{color:#e5e7eb!important;font-size:12px!important;font-weight:900!important;text-align:right!important;font-variant-numeric:tabular-nums!important}
+    #tailwind-dashboard .heatmap{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(116px,1fr))!important;gap:9px!important;margin-top:12px!important}
+    #tailwind-dashboard .heat{min-height:82px!important;border:1px solid rgba(148,163,184,.2)!important;border-radius:14px!important;display:grid!important;align-content:end!important;padding:10px!important;overflow:hidden!important;color:#fff!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.08)!important}
+    #tailwind-dashboard .heat b{font-size:20px!important;color:#fff!important;line-height:1!important}
+    #tailwind-dashboard .heat span{margin-top:6px!important;color:#dbeafe!important;font-size:10.5px!important;font-weight:900!important;line-height:1.2!important;overflow-wrap:anywhere!important}
+    #tailwind-dashboard .empty{border:1px dashed rgba(148,163,184,.3)!important;border-radius:14px!important;background:rgba(255,255,255,.04)!important;color:#cbd5e1!important}
+    @media(max-width:760px){#tailwind-dashboard .bar-row{grid-template-columns:1fr!important;gap:5px!important}#tailwind-dashboard .bar-value{text-align:left!important}#tailwind-dashboard .heatmap{grid-template-columns:repeat(2,minmax(0,1fr))!important}#tailwind-dashboard .metrics,#tailwind-dashboard .insights{grid-template-columns:1fr!important}}
+  </style>
+</head>
+<body>
+  <div id="tailwind-dashboard" class="wrap tw-min-h-screen tw-space-y-3 tw-bg-csiInk tw-text-slate-100">
+    <nav class="topnav">
+      <span class="brand">Entity Researcher</span>
+      <span class="navlinks" aria-label="Main navigation">
+        <a class="navlink" href="/portal" title="Research an entity and generate the intelligence dossier">User Portal</a>
+        <a class="navlink" href="/scan" title="Review CSI acquisition and vertical scan results">New Acquisitons</a>
+        <a class="navlink active" href="/dashboard" title="Monitor portfolio coverage, usage, latency, and operational health">Portfolio Dashboard</a>
+        <details class="navgroup" aria-label="Admin portal menu"><summary class="navgroup-label" title="Open admin and support pages">Admin Portal</summary><a class="navlink" href="/admin" title="Manage registry data, deletions, feedback, lessons, and admin checks">Admin Home</a><a class="navlink" href="/markets" title="Browse CSI entities by vertical market and operating group">Search CSI Company</a><a class="navlink" href="/people" title="Explore people, leaders, and relationship signals for an entity">People Graph</a><a class="navlink" href="/workflow" title="See how documents and public sources are captured, extracted, and reconciled">Extraction Workflow</a><a class="navlink" href="/flow" title="View the data flow, architecture, and system process map">Data Flow</a><a class="navlink" href="/feedback" title="Submit corrections or data-quality feedback for an entity">Feedback</a><a class="navlink" href="/lessons" title="Review analyst lessons, data-quality patterns, and research improvements">Lessons Learned</a><a class="navlink" href="/usage" title="Inspect AI token usage, costs, and request-volume trends">Token Usage</a><a class="navlink" href="/help" title="Open user guidance, workflow notes, and troubleshooting help">Help</a></details>
+      </span>
+    </nav>
+
+    <section class="hero tw-grid tw-gap-4 tw-mb-4 lg:tw-grid-cols-[minmax(0,1.15fr)_minmax(280px,.85fr)]">
+      <div class="hero-main tw-rounded-2xl tw-p-7 tw-shadow-2xl">
+        <h1>CSI Portfolio Intelligence Dashboard</h1>
+        <p>Colorful operations dashboard for Entity Researcher coverage, vertical-market coverage, grounded subsidiary market counts, and jurisdictions.</p>
+        <div class="actions">
+          <button class="btn primary" type="button" id="refreshBtn">Refresh live data</button>
+        </div>
+      </div>
+      <aside class="panel hero-side tw-rounded-2xl tw-p-5">
+        <strong>Validated portfolio view</strong>
+        <p>The dashboard uses live portfolio, jurisdiction, and subsidiary data from the current intelligence APIs.</p>
+      </aside>
+    </section>
+
+    <section class="metrics tw-grid tw-gap-3 md:tw-grid-cols-3 xl:tw-grid-cols-5">
+      <div class="metric cyan"><span>Operating groups</span><b id="mGroups">-</b></div>
+      <div class="metric green"><span>Distinct markets</span><b id="mMarkets">-</b></div>
+      <div class="metric amber"><span>Grounded subsidiaries</span><b id="mSubsidiaries">-</b></div>
+      <div class="metric rose"><span>Largest group subsidiaries</span><b id="mLargestGroup">-</b></div>
+      <div class="metric violet"><span>Jurisdictions covered</span><b id="mLocations">-</b></div>
+    </section>
+
+    <section class="insights tw-grid tw-gap-3 lg:tw-grid-cols-3" id="insights">
+      <div class="insight"><span>Portfolio concentration</span><b>-</b><small>Waiting for operating-group data.</small></div>
+      <div class="insight"><span>Subsidiary coverage</span><b>-</b><small>Waiting for subsidiary data.</small></div>
+      <div class="insight"><span>Jurisdiction footprint</span><b>-</b><small>Waiting for jurisdiction data.</small></div>
+    </section>
+
+    <main class="grid tw-grid tw-grid-cols-12 tw-gap-4">
+      <section class="panel span-12 tw-col-span-12 tw-rounded-2xl tw-p-5"><h2>Subsidiaries by Operating Group</h2><p>Shows where the grounded subsidiary population is concentrated by CSI operating group.</p><div id="subsidiaryBars" class="bar-chart"></div></section>
+      <section class="panel span-12 tw-col-span-12 tw-rounded-2xl tw-p-5"><h2>Jurisdiction Heatmap</h2><p>Material-subsidiary counts by legal jurisdiction from the grounded subsidiary table.</p><div id="locationHeatmap" class="heatmap"></div></section>
+    </main>
+  </div>
+
+<script>
+const AZURE_PROXY_ORIGIN = 'https://csi-proxy-ca-18145.azurewebsites.net';
+const API_ORIGIN = /web\.core\.windows\.net$/i.test(location.hostname) || location.protocol === 'file:' ? AZURE_PROXY_ORIGIN : location.origin;
+const VERTICAL_URL = API_ORIGIN.replace(/\/$/, '') + '/api/vertical-markets';
+const palette = ['#22d3ee','#34d399','#fbbf24','#fb7185','#a78bfa','#60a5fa','#fb923c','#2dd4bf','#f472b6','#c084fc'];
+let dashboardData = { vertical: null };
+function esc(value){return String(value ?? '').replace(/[&<>'"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));}
+function setStatus(){/* Status is intentionally not displayed in the user dashboard. */}
+function renderBars(id, rows, options={}){
+  const host=document.getElementById(id); const max=Math.max(1,...rows.map(r=>Number(r.value)||0));
+  host.innerHTML=rows.length ? rows.map((row,index)=>`<div class="bar-row"><div class="bar-label" title="${esc(row.label)}">${esc(row.label)}</div><div class="bar-track"><div class="bar-fill" style="width:${Math.max(3,Math.round((Number(row.value)||0)/max*100))}%;background:linear-gradient(90deg,${palette[index%palette.length]},${palette[(index+4)%palette.length]})"></div></div><div class="bar-value">${esc(row.value)}</div></div>`).join('') : `<div class="empty">${esc(options.empty || 'No data returned.')}</div>`;
+}
+function jurisdictionRows(vertical){
+  return (vertical.jurisdictions || []).filter(row=>row && row.jurisdiction).map(row=>[row.jurisdiction, Number(row.count)||0, Number(row.groupCount)||0]).sort((a,b)=>b[1]-a[1] || a[0].localeCompare(b[0]));
+}
+function renderInsights(vertical){
+  const groups=(vertical.groups || []).slice();
+  const largest=groups.sort((a,b)=>(b.materialSubsidiaryCount||0)-(a.materialSubsidiaryCount||0))[0];
+  const jurisdictions=jurisdictionRows(vertical);
+  const subsidiaryAverage=groups.length ? Math.round((vertical.materialSubsidiaryCount || 0) / groups.length) : 0;
+  const cards=[
+    ['Portfolio concentration', largest ? largest.name : 'No operating group data', largest ? `${largest.materialSubsidiaryCount || 0} grounded subsidiaries, the largest population in this dataset.` : 'The operating-group payload returned no subsidiary counts.'],
+    ['Subsidiary coverage', vertical.materialSubsidiaryCount ? `${vertical.materialSubsidiaryCount} grounded subsidiaries` : 'No subsidiary data', groups.length ? `${subsidiaryAverage} average subsidiaries per operating group across ${groups.length} groups.` : 'The operating-group payload returned no subsidiary groups.'],
+    ['Jurisdiction footprint', jurisdictions.length ? jurisdictions.slice(0,3).map(row=>row[0]).join(', ') : 'No jurisdiction data', jurisdictions.length ? `${jurisdictions.length} legal jurisdictions represented in the grounded subsidiary table.` : 'The API returned no jurisdiction rows.']
+  ];
+  document.getElementById('insights').innerHTML=cards.map(card=>`<div class="insight"><span>${esc(card[0])}</span><b>${esc(card[1])}</b><small>${esc(card[2])}</small></div>`).join('');
+}
+function renderHeatmap(vertical){
+  const rows=jurisdictionRows(vertical).slice(0,24); const max=Math.max(1,...rows.map(r=>r[1]));
+  document.getElementById('locationHeatmap').innerHTML=rows.map(([label,value,groupCount],index)=>`<div class="heat" title="${esc(groupCount)} operating groups" style="background:linear-gradient(160deg,${palette[index%palette.length]}${Math.round(35+value/max*45).toString(16)},rgba(255,255,255,.045))"><b>${esc(value)}</b><span>${esc(label)}</span></div>`).join('') || '<div class="empty">No jurisdiction rows returned.</div>';
+}
+function renderDashboard(){
+  const vertical=dashboardData.vertical || {}; const groups=vertical.groups || []; const largestGroup=groups.slice().sort((a,b)=>(b.materialSubsidiaryCount||0)-(a.materialSubsidiaryCount||0))[0]; const jurisdictions=jurisdictionRows(vertical);
+  document.getElementById('mGroups').textContent=vertical.groupCount || groups.length || 0;
+  document.getElementById('mMarkets').textContent=vertical.marketCount || (vertical.markets || []).length || 0;
+  document.getElementById('mSubsidiaries').textContent=vertical.materialSubsidiaryCount || 0;
+  document.getElementById('mLargestGroup').textContent=largestGroup ? largestGroup.materialSubsidiaryCount || 0 : 0;
+  document.getElementById('mLocations').textContent=jurisdictions.length;
+  renderBars('subsidiaryBars',groups.slice().sort((a,b)=>(b.materialSubsidiaryCount||0)-(a.materialSubsidiaryCount||0)).map(g=>({label:g.name,value:g.materialSubsidiaryCount||0})));
+  renderHeatmap(vertical);
+  renderInsights(vertical);
+}
+async function loadDashboard(){
+  setStatus();
+  try{
+    const verticalRes=await fetch(VERTICAL_URL,{cache:'no-store',signal:AbortSignal.timeout(15000)});
+    const vertical=await verticalRes.json().catch(()=>({}));
+    if(!verticalRes.ok || vertical.error) throw new Error(vertical.error || `Vertical API HTTP ${verticalRes.status}`);
+    dashboardData={vertical}; renderDashboard(); setStatus();
+  }catch(error){setStatus();}
+}
+document.getElementById('refreshBtn').addEventListener('click', loadDashboard);
+loadDashboard();
+</script>
+</body>
+</html>
+

@@ -1,0 +1,14 @@
+# Secrets — never commit
+config.js
+
+# Local/runtime output
+applogs/
+*.log
+node_modules/
+.env
+.env.*
+!.env.example
+__pycache__/
+*.pyc
+*.zip
+*.xlsx

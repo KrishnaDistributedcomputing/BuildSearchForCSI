@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Search CSI Company</title>
+  <script defer src="./assets/static-routes.js"></script>
+  <style>
+    :root{--bg:#f4f7f3;--panel:#fffdf8;--ink:#10231f;--muted:#62726f;--line:#d9e1d8;--teal:#17646b;--blue:#1f6feb}
+    *{box-sizing:border-box}body{margin:0;font-family:Bahnschrift,"Aptos Display",Segoe UI,Arial,sans-serif;background:linear-gradient(180deg,#eef5ef,var(--bg));color:var(--ink)}
+    .wrap{max-width:1180px;margin:0 auto;padding:24px 18px 56px}.topnav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px;padding:10px 12px;border:1px solid var(--line);border-radius:18px;background:rgba(255,253,248,.88);box-shadow:0 12px 30px rgba(37,54,48,.07)}.brand{font-weight:900}.navlinks{display:flex;gap:8px;flex-wrap:wrap}.navlink{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:7px 14px;border:1px solid #dbe4df;border-radius:12px;background:#fff;color:#334155;text-decoration:none;font-size:13px;font-weight:800}.navlink.active{background:var(--teal);border-color:var(--teal);color:#fff}
+    .hero,.panel{border:1px solid var(--line);border-radius:18px;background:rgba(255,253,248,.96);box-shadow:0 16px 38px rgba(37,54,48,.08)}.hero{padding:26px;margin-bottom:14px;background:linear-gradient(135deg,#10231f,#17646b 62%,#d49747);color:#fff}.hero h1{margin:0 0 8px;font-size:clamp(32px,4vw,48px);line-height:1.04;letter-spacing:0}.hero p{margin:0;color:#e8f6f3;line-height:1.5;max-width:780px}.panel{padding:16px;margin-top:14px}.controls{display:grid;grid-template-columns:minmax(0,1fr) 220px 220px 120px;gap:10px;align-items:end}.field{display:grid;gap:5px}.field label{font-size:11px;text-transform:uppercase;letter-spacing:.06em;font-weight:900;color:var(--muted)}input,select{width:100%;border:1px solid #cbd8d2;border-radius:10px;background:#fff;padding:10px 11px;color:#10231f;font:inherit}.btn{border:1px solid var(--blue);border-radius:11px;padding:10px 12px;font-weight:900;background:var(--blue);color:#fff;cursor:pointer}.status{margin-top:10px;color:var(--muted);font-size:13px;font-weight:800}
+    .table-wrap{overflow:auto;border:1px solid var(--line);border-radius:14px;background:#fff}.rows{min-width:900px}.row{display:grid;grid-template-columns:minmax(220px,1fr) minmax(180px,.8fr) minmax(170px,.75fr) minmax(220px,1fr);gap:12px;align-items:center;border-bottom:1px solid #e4ebe7;padding:11px 12px}.row:last-child{border-bottom:0}.row.header{position:sticky;top:0;background:#f8f4ec;color:#37504a;font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.06em;z-index:1}.sort-head{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;border:0;background:transparent;color:inherit;padding:0;text-align:left;font:inherit;text-transform:inherit;letter-spacing:inherit;cursor:pointer}.sort-head:hover,.sort-head.active{color:#17646b}.sort-arrow{min-width:12px;text-align:right;color:#17646b}.row:not(.header):hover{background:#f8fbf7}.vertical{font-weight:900;color:#10231f}.entity{font-weight:800;color:#243a35}.entity-link{color:#10231f;text-decoration:none;border-bottom:1px solid rgba(23,100,107,.35)}.entity-link:hover{color:#17646b;border-bottom-color:#17646b}.group{font-weight:900;color:#17646b}.region{font-weight:800;color:#405852}.empty{padding:14px;color:#62726f;font-weight:800}
+    @media(max-width:900px){.controls{grid-template-columns:1fr 1fr}.btn{min-height:42px}}
+    @media(max-width:760px){.wrap{padding:16px 12px 38px}.controls{grid-template-columns:1fr}.row{grid-template-columns:1fr;gap:4px;min-width:0}.rows{min-width:0}.row.header{gap:8px}.vertical:before{content:"Vertical: ";color:#62726f}.entity:before{content:"Entity: ";color:#62726f}.group:before{content:"Group: ";color:#62726f}.region:before{content:"Region: ";color:#62726f}}
+  </style>
+  <style>
+    .navlinks{align-items:center}.navgroup{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;padding:5px;border:1px solid color-mix(in srgb,currentColor 18%,transparent);border-radius:16px;background:rgba(255,255,255,.08)}.navgroup-label{padding:0 4px;color:inherit;opacity:.72;font-size:10px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}@media(max-width:760px){.navgroup{width:100%;align-items:flex-start}.navgroup-label{width:100%;padding:2px 4px}}
+  </style>
+  <style>
+    .wrap{padding-top:14px!important;padding-bottom:32px!important}.topnav{gap:8px!important;margin-bottom:10px!important;padding:7px 9px!important;border-radius:12px!important}.navlinks{gap:5px!important}.navgroup{gap:4px!important;padding:3px 4px!important;border-radius:10px!important}.navgroup-label{font-size:9px!important;padding:0 3px!important}.navlink{min-height:28px!important;padding:4px 8px!important;border-radius:9px!important;font-size:11px!important;line-height:1.15!important}.hero{min-height:auto!important;padding:14px 16px!important;border-radius:14px!important;box-shadow:0 10px 24px rgba(37,54,48,.1)!important}h1,.hero h1{font-size:clamp(24px,2.4vw,34px)!important;line-height:1.08!important;margin-bottom:4px!important}.hero p{font-size:13px!important;line-height:1.4!important}.btn,button.btn,a.btn{min-height:30px!important;padding:6px 9px!important;border-radius:8px!important;font-size:12px!important;line-height:1.2!important}.btns,.actions,.hero-actions{gap:6px!important;margin-top:8px!important}.card,.panel,.entity-card,.group-card,.metric,.empty{padding:12px!important;border-radius:12px!important}.grid,.cards,.entities,.groups{gap:10px!important}label{margin:8px 0 4px!important}input,select,textarea{padding:7px 9px!important}img{max-width:100%;max-height:96px;object-fit:contain}
+  </style>
+  <style>
+    .wrap{padding-top:10px!important}.topnav{padding:6px 8px!important;margin-bottom:8px!important}.brand,.topnav .brand{font-size:16px!important}.navlinks{gap:4px!important}.navgroup{gap:3px!important;padding:2px 3px!important;border-radius:8px!important}.navgroup-label{font-size:8px!important;letter-spacing:.04em!important}.navlink{min-height:24px!important;padding:3px 7px!important;font-size:10.5px!important;border-radius:7px!important}.hero{padding:12px 14px!important}.hero h1,h1{font-size:clamp(22px,2.5vw,32px)!important}.hero p{font-size:12px!important}.btn,button.btn,a.btn{min-height:26px!important;padding:4px 8px!important;font-size:11px!important}.card,.panel,.entity-card,.group-card,.metric,.empty{padding:10px!important}img{max-height:64px!important}
+  </style>
+  <style>
+    .topnav{background:linear-gradient(135deg,rgba(255,255,255,.97),rgba(247,251,255,.92))!important;border:1px solid rgba(15,23,42,.08)!important;border-radius:14px!important;box-shadow:0 12px 28px rgba(15,23,42,.08)!important}.topnav .brand,.brand{display:inline-flex!important;align-items:center!important;gap:7px!important;color:#10231f!important;font-weight:950!important}.topnav .brand::before,.brand::before{content:"";width:10px;height:10px;border-radius:50%;background:linear-gradient(135deg,#16a34a,#1d4ed8,#d97706);box-shadow:0 0 0 4px rgba(29,78,216,.09)}.topnav .navlinks,.navlinks{align-items:center!important;gap:5px!important}.topnav .navgroup,.navgroup{--menu-accent:#1d4ed8;--menu-soft:#eff6ff;--menu-text:#1e3a8a;position:relative!important;gap:4px!important;padding:3px 4px 4px!important;border:1px solid color-mix(in srgb,var(--menu-accent) 24%,#ffffff)!important;border-radius:10px!important;background:linear-gradient(135deg,#ffffff,color-mix(in srgb,var(--menu-soft) 76%,#ffffff))!important;box-shadow:inset 3px 0 0 var(--menu-accent),0 5px 13px rgba(15,23,42,.045)!important}.topnav .navlinks .navgroup:nth-of-type(1),.navlinks .navgroup:nth-of-type(1){--menu-accent:#16835d;--menu-soft:#ecfdf5;--menu-text:#14532d}.topnav .navlinks .navgroup:nth-of-type(2),.navlinks .navgroup:nth-of-type(2){--menu-accent:#1f6feb;--menu-soft:#eff6ff;--menu-text:#1e3a8a}.topnav .navlinks .navgroup:nth-of-type(3),.navlinks .navgroup:nth-of-type(3){--menu-accent:#b7791f;--menu-soft:#fffbeb;--menu-text:#78350f}.topnav .navlinks .navgroup:nth-of-type(4),.navlinks .navgroup:nth-of-type(4){--menu-accent:#7c3aed;--menu-soft:#f5f3ff;--menu-text:#4c1d95}.topnav .navlinks .navgroup:nth-of-type(5),.navlinks .navgroup:nth-of-type(5){--menu-accent:#0891b2;--menu-soft:#ecfeff;--menu-text:#164e63}.topnav .navgroup-label,.navgroup-label{display:inline-flex!important;align-items:center!important;gap:4px!important;color:var(--menu-text)!important;opacity:1!important;font-weight:950!important}.topnav .navgroup-label::before,.navgroup-label::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--menu-accent)}.topnav .navlink,.navlink{border-color:rgba(15,23,42,.08)!important;background:rgba(255,255,255,.86)!important;color:#253247!important;font-weight:850!important;box-shadow:0 1px 0 rgba(255,255,255,.7)!important;transition:background .15s ease,border-color .15s ease,color .15s ease,box-shadow .15s ease,transform .15s ease!important}.topnav .navlink:hover,.navlink:hover{background:var(--menu-soft)!important;border-color:var(--menu-accent)!important;color:var(--menu-text)!important;box-shadow:0 6px 14px color-mix(in srgb,var(--menu-accent) 16%,transparent)!important;transform:translateY(-1px)}.topnav .navlink:focus-visible,.navlink:focus-visible{outline:3px solid color-mix(in srgb,var(--menu-accent) 38%,transparent)!important;outline-offset:2px!important}.topnav .navlink.active,.navlink.active{background:linear-gradient(135deg,var(--menu-accent),color-mix(in srgb,var(--menu-accent) 72%,#111827))!important;border-color:transparent!important;color:#fff!important;box-shadow:0 7px 16px color-mix(in srgb,var(--menu-accent) 28%,transparent)!important}@media(max-width:760px){.topnav .navgroup,.navgroup{width:100%!important}.topnav .navlink,.navlink{flex:1 1 auto!important;text-align:center!important}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="topnav">
+      <span class="brand">Entity Researcher</span>
+      <span class="navlinks" aria-label="Main navigation">
+        <a class="navlink" href="/portal" title="Research an entity and generate the intelligence dossier">User Portal</a>
+        <a class="navlink" href="/scan" title="Review CSI acquisition and vertical scan results">New Acquisitons</a>
+        <a class="navlink" href="/dashboard" title="Monitor portfolio coverage, usage, latency, and operational health">Portfolio Dashboard</a>
+        <details class="navgroup" aria-label="Admin portal menu"><summary class="navgroup-label" title="Open admin and support pages">Admin Portal</summary><a class="navlink" href="/admin" title="Manage registry data, deletions, feedback, lessons, and admin checks">Admin Home</a><a class="navlink active" href="/markets" title="Browse CSI entities by vertical market and operating group">Search CSI Company</a><a class="navlink" href="/people" title="Explore people, leaders, and relationship signals for an entity">People Graph</a><a class="navlink" href="/workflow" title="See how documents and public sources are captured, extracted, and reconciled">Extraction Workflow</a><a class="navlink" href="/flow" title="View the data flow, architecture, and system process map">Data Flow</a><a class="navlink" href="/feedback" title="Submit corrections or data-quality feedback for an entity">Feedback</a><a class="navlink" href="/lessons" title="Review analyst lessons, data-quality patterns, and research improvements">Lessons Learned</a><a class="navlink" href="/usage" title="Inspect AI token usage, costs, and request-volume trends">Token Usage</a><a class="navlink" href="/help" title="Open user guidance, workflow notes, and troubleshooting help">Help</a></details>
+      </span>
+    </nav>
+
+    <section class="hero">
+      <h1>Search CSI Company</h1>
+      <p>Vertical name, entity name, and operating group from the CSI grounding data.</p>
+    </section>
+
+    <section class="panel">
+      <div class="controls">
+        <div class="field"><label for="search">Search vertical, entity, group, or region</label><input id="search" placeholder="Example: healthcare, Autosoft, Harris, Ontario"></div>
+        <div class="field"><label for="groupFilter">Group</label><select id="groupFilter"><option value="">All groups</option></select></div>
+        <div class="field"><label for="regionFilter">Region</label><select id="regionFilter"><option value="">All regions</option></select></div>
+        <button class="btn" type="button" id="resetBtn">Reset</button>
+      </div>
+      <div class="status" id="status">Loading CSI company search...</div>
+    </section>
+
+    <section class="panel">
+      <div class="table-wrap">
+        <div class="rows" id="rows">
+          <div class="row header"><button class="sort-head active" type="button" data-sort="entityName">Entity name <span class="sort-arrow">↑</span></button><button class="sort-head" type="button" data-sort="group">Group <span class="sort-arrow"></span></button><button class="sort-head" type="button" data-sort="region">Region <span class="sort-arrow"></span></button><button class="sort-head" type="button" data-sort="vertical">Vertical name <span class="sort-arrow"></span></button></div>
+          <div class="empty">Loading rows...</div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+<script>
+const AZURE_PROXY_ORIGIN = 'https://csi-proxy-ca-18145.azurewebsites.net';
+const API_ORIGIN = /web\.core\.windows\.net$/i.test(location.hostname) || location.protocol === 'file:' ? AZURE_PROXY_ORIGIN : location.origin;
+const API_URL = API_ORIGIN.replace(/\/$/, '') + '/api/vertical-markets';
+let rows = [];
+let sortState = { key: 'entityName', direction: 'asc' };
+const sortCollator = new Intl.Collator(undefined, { sensitivity: 'base', numeric: true, ignorePunctuation: true });
+function esc(value){return String(value ?? '').replace(/[&<>'"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));}
+function norm(value){return String(value || '').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();}
+function sortText(value){return String(value || '').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/^[^a-z0-9]+/i,'').replace(/\s+/g,' ').trim();}
+function headerHtml(){
+  return '<div class="row header">' + [
+    ['entityName','Entity name'],
+    ['group','Group'],
+    ['region','Region'],
+    ['vertical','Vertical name']
+  ].map(([key,label]) => `<button class="sort-head ${sortState.key === key ? 'active' : ''}" type="button" data-sort="${esc(key)}" aria-sort="${sortState.key === key ? (sortState.direction === 'asc' ? 'ascending' : 'descending') : 'none'}">${esc(label)} <span class="sort-arrow">${sortState.key === key ? (sortState.direction === 'asc' ? '↑' : '↓') : ''}</span></button>`).join('') + '</div>';
+}
+function filteredRows(){
+  const wanted = norm(document.getElementById('search').value);
+  const group = document.getElementById('groupFilter').value;
+  const region = document.getElementById('regionFilter').value;
+  return rows.filter(row => (!group || row.group === group) && (!region || row.region === region) && (!wanted || norm([row.vertical,row.entityName,row.group,row.region].join(' ')).includes(wanted)))
+    .sort((a,b) => {
+      const primary = sortCollator.compare(sortText(a[sortState.key]), sortText(b[sortState.key]));
+      const fallback = sortCollator.compare(sortText(a.entityName), sortText(b.entityName));
+      return (sortState.direction === 'asc' ? 1 : -1) * (primary || fallback);
+    });
+}
+function renderFilters(){
+  const groups = [...new Set(rows.map(row => row.group).filter(Boolean))].sort((a,b)=>a.localeCompare(b));
+  const regions = [...new Set(rows.map(row => row.region).filter(Boolean))].sort((a,b)=>a.localeCompare(b));
+  document.getElementById('groupFilter').innerHTML = '<option value="">All groups</option>' + groups.map(group => `<option value="${esc(group)}">${esc(group)}</option>`).join('');
+  document.getElementById('regionFilter').innerHTML = '<option value="">All regions</option>' + regions.map(region => `<option value="${esc(region)}">${esc(region)}</option>`).join('');
+}
+function renderRows(){
+  const visible = filteredRows();
+  document.getElementById('status').textContent = `${visible.length} row${visible.length === 1 ? '' : 's'} shown.`;
+  document.getElementById('rows').innerHTML = headerHtml() + (visible.length ? visible.map(row => `<div class="row"><span class="entity"><a class="entity-link" href="/entity?name=${encodeURIComponent(row.entityName)}&group=${encodeURIComponent(row.group)}">${esc(row.entityName)}</a></span><span class="group">${esc(row.group)}</span><span class="region">${esc(row.region || 'Unlisted')}</span><span class="vertical">${esc(row.vertical)}</span></div>`).join('') : '<div class="empty">No rows match the current filters.</div>');
+}
+async function load(){
+  try{
+    const response = await fetch(API_URL, { cache: 'no-store', signal: AbortSignal.timeout(12000) });
+    const payload = await response.json().catch(() => ({}));
+    if(!response.ok || payload.error) throw new Error(payload.error || `HTTP ${response.status}`);
+    rows = (payload.verticalEntities || []).filter(row => row.vertical && row.entityName && row.group).map(row => ({ ...row, region: row.region || 'Unlisted' }));
+    renderFilters();
+    renderRows();
+  }catch(error){
+    document.getElementById('status').textContent = `Could not load CSI company search: ${error.message}`;
+    document.getElementById('rows').innerHTML = headerHtml() + '<div class="empty">The vertical-market API is unavailable.</div>';
+  }
+}
+document.getElementById('rows').addEventListener('click', event => {
+  const button = event.target.closest('.sort-head');
+  if(!button) return;
+  const key = button.dataset.sort || 'entityName';
+  sortState = sortState.key === key ? { key, direction: sortState.direction === 'asc' ? 'desc' : 'asc' } : { key, direction: 'asc' };
+  renderRows();
+});
+document.getElementById('search').addEventListener('input', renderRows);
+document.getElementById('groupFilter').addEventListener('change', renderRows);
+document.getElementById('regionFilter').addEventListener('change', renderRows);
+document.getElementById('resetBtn').addEventListener('click', () => { document.getElementById('search').value = ''; document.getElementById('groupFilter').value = ''; document.getElementById('regionFilter').value = ''; renderRows(); });
+load();
+</script>
+</body>
+</html>
+

@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CSI Acquisition Data Extraction Workflow</title>
+  <script defer src="./assets/static-routes.js"></script>
+  <style>
+    :root{--bg:#f4f7f3;--panel:#fffdf8;--ink:#10231f;--muted:#62726f;--line:#d9e1d8;--teal:#17646b;--blue:#1f6feb;--green:#16835d;--amber:#b7791f;--red:#b42318;--soft:#eef8f4}
+    *{box-sizing:border-box}body{margin:0;font-family:Bahnschrift,"Aptos Display",Segoe UI,Arial,sans-serif;background:radial-gradient(circle at 8% -10%,rgba(23,100,107,.18),transparent 28%),radial-gradient(circle at 92% 0,rgba(183,121,31,.14),transparent 30%),linear-gradient(180deg,#eef5ef,var(--bg));color:var(--ink)}
+    .wrap{max-width:1240px;margin:0 auto;padding:24px 18px 56px}.topnav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px;padding:10px 12px;border:1px solid var(--line);border-radius:18px;background:rgba(255,253,248,.84);box-shadow:0 12px 30px rgba(37,54,48,.07)}.brand{font-weight:900}.navlinks{display:flex;gap:8px;flex-wrap:wrap}.navlink{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:7px 14px;border:1px solid #dbe4df;border-radius:12px;background:#fff;color:#334155;text-decoration:none;font-size:13px;font-weight:800}.navlink.active{background:var(--teal);border-color:var(--teal);color:#fff}
+    .hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(300px,.75fr);gap:14px;margin-bottom:14px}.hero-main,.hero-side,.panel,.stage,.lane,.capture,.schema,.calc{border:1px solid var(--line);border-radius:18px;background:rgba(255,253,248,.94);box-shadow:0 16px 38px rgba(37,54,48,.08)}.hero-main{padding:28px;background:linear-gradient(135deg,#10231f,#17646b 58%,#d49747);color:#fff}.hero-main h1{margin:0 0 10px;font-size:clamp(34px,4vw,52px);line-height:1.03;letter-spacing:0}.hero-main p{margin:0;color:#e8f6f3;line-height:1.58;max-width:900px}.hero-side{padding:18px;background:linear-gradient(180deg,#fffaf2,#eef5ee)}.hero-side strong{display:block;font-size:20px}.hero-side p{margin:8px 0 0;color:#405852;line-height:1.5}.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.chips span{padding:7px 10px;border:1px solid var(--line);border-radius:999px;background:#fff;color:#173f45;font-size:12px;font-weight:900}
+    .metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}.metric{border:1px solid var(--line);border-radius:14px;background:#fffdf8;padding:12px}.metric span{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.06em;font-weight:900;color:var(--muted)}.metric b{display:block;margin-top:4px;font-size:18px;color:#10231f}.stages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}.stage{padding:16px}.stage .num{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#e8f1e8;color:var(--teal);font-weight:900}.stage h2,.panel h2{margin:12px 0 8px;font-size:21px}.stage p,.panel p{margin:0;color:#425b55;line-height:1.52}.stage ul{margin:12px 0 0;padding-left:18px;color:#304640;line-height:1.5}.stage li{margin:6px 0}
+    .panel{margin-top:14px;padding:18px}.panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}.panel-head h2{margin:0}.panel-head p{max-width:860px}.pipeline{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:14px}.lane{padding:13px;min-height:132px}.lane b{display:block;margin-bottom:6px}.lane span{display:block;color:var(--muted);font-size:12px;line-height:1.45}.lane small{display:inline-flex;margin-top:10px;border-radius:999px;background:#e8f1e8;color:var(--teal);font-weight:900;padding:4px 8px}.two-col{display:grid;grid-template-columns:minmax(0,1fr) minmax(340px,.8fr);gap:14px;margin-top:14px}.capture,.schema,.calc{padding:16px}.capture h3,.schema h3,.calc h3{margin:0 0 10px}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.field{display:grid;gap:5px}.field label{font-size:11px;text-transform:uppercase;letter-spacing:.06em;font-weight:900;color:var(--muted)}input,select,textarea{width:100%;border:1px solid #cbd8d2;border-radius:10px;background:#fff;padding:9px 10px;color:#10231f;font:inherit}textarea{min-height:84px;resize:vertical}.btn{border:1px solid #cbd8d2;border-radius:11px;padding:9px 12px;font-weight:900;background:#fff;color:#10231f;cursor:pointer}.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}.btn.good{background:var(--green);border-color:var(--green);color:#fff}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:14px;background:#fff;margin-top:12px}table{width:100%;border-collapse:collapse;min-width:760px}th,td{padding:9px 10px;border-bottom:1px solid #e4ebe7;text-align:left;font-size:13px;vertical-align:top}th{background:#f8f4ec;color:#37504a;text-transform:uppercase;letter-spacing:.05em;font-size:10px}.status{display:inline-flex;border-radius:999px;padding:3px 7px;font-size:11px;font-weight:900}.status.review{background:#fffbeb;color:#92400e}.status.ready{background:#ecfdf5;color:#166534}.status.backfill{background:#eff6ff;color:#1d4ed8}
+    pre{margin:0;white-space:pre-wrap;word-break:break-word;border:1px solid #d9e1d8;border-radius:14px;background:#10231f;color:#e8f6f3;padding:14px;font-size:12px;line-height:1.45}.keyword-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}.keyword{border:1px solid var(--line);border-radius:14px;background:#fff;padding:12px}.keyword b{display:block;margin-bottom:6px}.keyword code{display:block;color:#17646b;font-weight:900;line-height:1.45}.checklist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}.check{display:flex;gap:9px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;background:#fff;padding:10px;color:#304640;line-height:1.4}.check input{width:auto;margin-top:2px}.note{margin-top:12px;border-left:4px solid var(--amber);border-radius:12px;background:#fff6e8;color:#78350f;padding:11px 13px;line-height:1.5;font-size:13px}.calc-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}.result{margin-top:10px;border-radius:12px;background:#eef8f4;color:#14532d;padding:12px;font-weight:900;line-height:1.45}
+    @media(max-width:980px){.hero,.two-col{grid-template-columns:1fr}.stages,.pipeline,.keyword-grid{grid-template-columns:1fr 1fr}.metrics{grid-template-columns:1fr 1fr}}
+    @media(max-width:640px){.wrap{padding:16px 12px 38px}.stages,.pipeline,.keyword-grid,.form-grid,.checklist,.metrics,.calc-row{grid-template-columns:1fr}.hero-main,.hero-side,.panel,.stage,.capture,.schema,.calc{padding:14px}.navlinks{width:100%}.navlink{flex:1 1 auto}}
+  </style>
+  <style>
+    .navlinks{align-items:center}.navgroup{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;padding:5px;border:1px solid color-mix(in srgb,currentColor 18%,transparent);border-radius:16px;background:rgba(255,255,255,.08)}.navgroup-label{padding:0 4px;color:inherit;opacity:.72;font-size:10px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}@media(max-width:760px){.navgroup{width:100%;align-items:flex-start}.navgroup-label{width:100%;padding:2px 4px}}
+  </style>
+  <style>
+    .wrap{padding-top:14px!important;padding-bottom:32px!important}.topnav{gap:8px!important;margin-bottom:10px!important;padding:7px 9px!important;border-radius:12px!important}.navlinks{gap:5px!important}.navgroup{gap:4px!important;padding:3px 4px!important;border-radius:10px!important}.navgroup-label{font-size:9px!important;padding:0 3px!important}.navlink{min-height:28px!important;padding:4px 8px!important;border-radius:9px!important;font-size:11px!important;line-height:1.15!important}.hero{min-height:auto!important;padding:14px 16px!important;border-radius:14px!important;box-shadow:0 10px 24px rgba(37,54,48,.1)!important}h1,.hero h1{font-size:clamp(24px,2.4vw,34px)!important;line-height:1.08!important;margin-bottom:4px!important}.hero p{font-size:13px!important;line-height:1.4!important}.btn,button.btn,a.btn{min-height:30px!important;padding:6px 9px!important;border-radius:8px!important;font-size:12px!important;line-height:1.2!important}.btns,.actions,.hero-actions{gap:6px!important;margin-top:8px!important}.card,.panel,.step,.tile,.metric,.box{padding:12px!important;border-radius:12px!important}.grid,.cards,.steps{gap:10px!important}img{max-width:100%;max-height:96px;object-fit:contain}
+  </style>
+  <style>
+    .wrap{padding-top:10px!important}.topnav{padding:6px 8px!important;margin-bottom:8px!important}.brand,.topnav .brand{font-size:16px!important}.navlinks{gap:4px!important}.navgroup{gap:3px!important;padding:2px 3px!important;border-radius:8px!important}.navgroup-label{font-size:8px!important;letter-spacing:.04em!important}.navlink{min-height:24px!important;padding:3px 7px!important;font-size:10.5px!important;border-radius:7px!important}.hero{padding:12px 14px!important}.hero h1,h1{font-size:clamp(22px,2.5vw,32px)!important}.hero p{font-size:12px!important}.btn,button.btn,a.btn{min-height:26px!important;padding:4px 8px!important;font-size:11px!important}.card,.panel,.step,.tile,.metric,.box{padding:10px!important}img{max-height:64px!important}
+  </style>
+  <style>
+    .topnav{background:linear-gradient(135deg,rgba(255,255,255,.97),rgba(247,251,255,.92))!important;border:1px solid rgba(15,23,42,.08)!important;border-radius:14px!important;box-shadow:0 12px 28px rgba(15,23,42,.08)!important}.topnav .brand,.brand{display:inline-flex!important;align-items:center!important;gap:7px!important;color:#10231f!important;font-weight:950!important}.topnav .brand::before,.brand::before{content:"";width:10px;height:10px;border-radius:50%;background:linear-gradient(135deg,#16a34a,#1d4ed8,#d97706);box-shadow:0 0 0 4px rgba(29,78,216,.09)}.topnav .navlinks,.navlinks{align-items:center!important;gap:5px!important}.topnav .navgroup,.navgroup{--menu-accent:#1d4ed8;--menu-soft:#eff6ff;--menu-text:#1e3a8a;position:relative!important;gap:4px!important;padding:3px 4px 4px!important;border:1px solid color-mix(in srgb,var(--menu-accent) 24%,#ffffff)!important;border-radius:10px!important;background:linear-gradient(135deg,#ffffff,color-mix(in srgb,var(--menu-soft) 76%,#ffffff))!important;box-shadow:inset 3px 0 0 var(--menu-accent),0 5px 13px rgba(15,23,42,.045)!important}.topnav .navlinks .navgroup:nth-of-type(1),.navlinks .navgroup:nth-of-type(1){--menu-accent:#16835d;--menu-soft:#ecfdf5;--menu-text:#14532d}.topnav .navlinks .navgroup:nth-of-type(2),.navlinks .navgroup:nth-of-type(2){--menu-accent:#1f6feb;--menu-soft:#eff6ff;--menu-text:#1e3a8a}.topnav .navlinks .navgroup:nth-of-type(3),.navlinks .navgroup:nth-of-type(3){--menu-accent:#b7791f;--menu-soft:#fffbeb;--menu-text:#78350f}.topnav .navlinks .navgroup:nth-of-type(4),.navlinks .navgroup:nth-of-type(4){--menu-accent:#7c3aed;--menu-soft:#f5f3ff;--menu-text:#4c1d95}.topnav .navlinks .navgroup:nth-of-type(5),.navlinks .navgroup:nth-of-type(5){--menu-accent:#0891b2;--menu-soft:#ecfeff;--menu-text:#164e63}.topnav .navgroup-label,.navgroup-label{display:inline-flex!important;align-items:center!important;gap:4px!important;color:var(--menu-text)!important;opacity:1!important;font-weight:950!important}.topnav .navgroup-label::before,.navgroup-label::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--menu-accent)}.topnav .navlink,.navlink{border-color:rgba(15,23,42,.08)!important;background:rgba(255,255,255,.86)!important;color:#253247!important;font-weight:850!important;box-shadow:0 1px 0 rgba(255,255,255,.7)!important;transition:background .15s ease,border-color .15s ease,color .15s ease,box-shadow .15s ease,transform .15s ease!important}.topnav .navlink:hover,.navlink:hover{background:var(--menu-soft)!important;border-color:var(--menu-accent)!important;color:var(--menu-text)!important;box-shadow:0 6px 14px color-mix(in srgb,var(--menu-accent) 16%,transparent)!important;transform:translateY(-1px)}.topnav .navlink:focus-visible,.navlink:focus-visible{outline:3px solid color-mix(in srgb,var(--menu-accent) 38%,transparent)!important;outline-offset:2px!important}.topnav .navlink.active,.navlink.active{background:linear-gradient(135deg,var(--menu-accent),color-mix(in srgb,var(--menu-accent) 72%,#111827))!important;border-color:transparent!important;color:#fff!important;box-shadow:0 7px 16px color-mix(in srgb,var(--menu-accent) 28%,transparent)!important}@media(max-width:760px){.topnav .navgroup,.navgroup{width:100%!important}.topnav .navlink,.navlink{flex:1 1 auto!important;text-align:center!important}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="topnav">
+      <span class="brand">Entity Researcher</span>
+      <span class="navlinks" aria-label="Main navigation">
+        <a class="navlink" href="/portal" title="Research an entity and generate the intelligence dossier">User Portal</a>
+        <a class="navlink" href="/scan" title="Review CSI acquisition and vertical scan results">New Acquisitons</a>
+        <a class="navlink" href="/dashboard" title="Monitor portfolio coverage, usage, latency, and operational health">Portfolio Dashboard</a>
+        <details class="navgroup" aria-label="Admin portal menu"><summary class="navgroup-label" title="Open admin and support pages">Admin Portal</summary><a class="navlink" href="/admin" title="Manage registry data, deletions, feedback, lessons, and admin checks">Admin Home</a><a class="navlink" href="/markets" title="Browse CSI entities by vertical market and operating group">Search CSI Company</a><a class="navlink" href="/people" title="Explore people, leaders, and relationship signals for an entity">People Graph</a><a class="navlink active" href="/workflow" title="See how documents and public sources are captured, extracted, and reconciled">Extraction Workflow</a><a class="navlink" href="/flow" title="View the data flow, architecture, and system process map">Data Flow</a><a class="navlink" href="/feedback" title="Submit corrections or data-quality feedback for an entity">Feedback</a><a class="navlink" href="/lessons" title="Review analyst lessons, data-quality patterns, and research improvements">Lessons Learned</a><a class="navlink" href="/usage" title="Inspect AI token usage, costs, and request-volume trends">Token Usage</a><a class="navlink" href="/help" title="Open user guidance, workflow notes, and troubleshooting help">Help</a></details>
+      </span>
+    </nav>
+
+    <section class="hero">
+      <div class="hero-main">
+        <h1>CSI Acquisition Data Extraction Workflow</h1>
+        <p>A pragmatic React/Postgres/Azure workflow for turning PDFs, MD&amp;A disclosures, AIFs, and press releases into a validated acquisition dataset with source-backed fields and annual reconciliation.</p>
+      </div>
+      <aside class="hero-side">
+        <strong>Designed for evidence first</strong>
+        <p>Start with manual capture, graduate to assisted scraping and classification, then reconcile known deals against annual acquisition cash outflows to track undisclosed small deals.</p>
+        <div class="chips"><span>PDF text extraction</span><span>Regex candidates</span><span>Human validation</span><span>Postgres schema</span><span>Azure pipeline</span></div>
+      </aside>
+    </section>
+
+    <section class="metrics">
+      <div class="metric"><span>Minimum record</span><b>5 fields</b></div>
+      <div class="metric"><span>Workflow stages</span><b>3</b></div>
+      <div class="metric"><span>Validation level</span><b>Official source</b></div>
+      <div class="metric"><span>Backfill method</span><b>MD&amp;A cash tie-out</b></div>
+    </section>
+
+    <section class="stages">
+      <article class="stage"><div class="num">1</div><h2>Manual / Assisted Capture</h2><p>Download AIF, MD&amp;A, annual reports, and key press releases. Extract text from PDFs and flag candidate lines for analyst review.</p><ul><li>Search terms: acquire, acquisition, purchase, operating group.</li><li>Validate each candidate against official or investor sources.</li><li>Capture date, counterparty, group, vertical, and source.</li></ul></article>
+      <article class="stage"><div class="num">2</div><h2>Semi-Automation</h2><p>Use Python, Requests, and BeautifulSoup to crawl CSI and operating-group press-release pages, then classify acquisition releases.</p><ul><li>Store title, date, URL, source site, and article text.</li><li>Flag acquisition releases with keyword rules.</li><li>Infer operating group from repeated patterns.</li></ul></article>
+      <article class="stage"><div class="num">3</div><h2>Reconciliation &amp; Backfill</h2><p>Annually compare known deal consideration against total acquisition cash outflows from MD&amp;A.</p><ul><li>Known deals roll up by year and operating group.</li><li>Unexplained remainder becomes aggregate other acquisitions.</li><li>Keep undisclosed counterparties separate from validated companies.</li></ul></article>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head"><div><h2>End-to-End Pipeline</h2><p>Each step creates an audit trail before data reaches the acquisition registry or Postgres production tables.</p></div><button class="btn primary" type="button" onclick="downloadTemplate()">Download JSON Template</button></div>
+      <div class="pipeline">
+        <div class="lane"><b>1. Source intake</b><span>PDFs, AIF, MD&amp;A, press releases, CSI operating-group sites.</span><small>Blob Storage</small></div>
+        <div class="lane"><b>2. Text extraction</b><span>OCR or native PDF text extraction; normalize title, page, paragraph, and source URL.</span><small>Azure Function</small></div>
+        <div class="lane"><b>3. Candidate search</b><span>Regex and keyword search finds acquisition lines and nearby context windows.</span><small>Python worker</small></div>
+        <div class="lane"><b>4. Reviewer queue</b><span>Analyst confirms date, counterparty, operating group, vertical, and source confidence.</span><small>React UI</small></div>
+        <div class="lane"><b>5. Structured write</b><span>Validated rows are saved to JSON/Postgres with evidence and reviewer metadata.</span><small>Postgres</small></div>
+        <div class="lane"><b>6. Yearly tie-out</b><span>Known consideration is reconciled against MD&amp;A acquisition cash outflow.</span><small>Backfill table</small></div>
+      </div>
+    </section>
+
+    <section class="two-col">
+      <div class="capture">
+        <h3>Assisted Capture Form</h3>
+        <div class="form-grid">
+          <div class="field"><label>Date</label><input id="date" type="date"></div>
+          <div class="field"><label>Counterparty</label><input id="counterparty" placeholder="Acquired company"></div>
+          <div class="field"><label>Operating group</label><select id="group"><option>Unmapped / validate</option><option>Volaris</option><option>Harris</option><option>Jonas</option><option>Perseus</option><option>Vela</option><option>Modaxo</option><option>Lumine</option><option>Topicus</option><option>Juniper</option><option>Andromeda</option></select></div>
+          <div class="field"><label>Vertical</label><input id="vertical" placeholder="Vertical market software category"></div>
+          <div class="field"><label>Source URL</label><input id="source" placeholder="Official release, AIF, MD&A, filing"></div>
+          <div class="field"><label>Status</label><select id="rowStatus"><option value="review">Needs review</option><option value="ready">Validated</option><option value="backfill">Backfill aggregate</option></select></div>
+        </div>
+        <div class="field" style="margin-top:8px"><label>Candidate evidence line</label><textarea id="evidence" placeholder="Paste the line containing acquire / acquisition / purchase / operating group"></textarea></div>
+        <div class="actions"><button class="btn good" type="button" onclick="addRow()">Add Candidate Row</button><button class="btn" type="button" onclick="resetRows()">Reset Sample Rows</button></div>
+        <div class="table-wrap"><table><thead><tr><th>Date</th><th>Counterparty</th><th>Group</th><th>Vertical</th><th>Source</th><th>Status</th></tr></thead><tbody id="rows"></tbody></table></div>
+      </div>
+      <aside class="schema">
+        <h3>Minimal JSON / Postgres Shape</h3>
+        <pre>{
+  "date": "2026-01-15",
+  "counterparty": "ExampleCo",
+  "operating_group": "Volaris",
+  "vertical": "public sector software",
+  "source_url": "https://official-source.example/release",
+  "source_type": "press_release",
+  "evidence_line": "Volaris announced the acquisition of ExampleCo...",
+  "validation_status": "validated",
+  "reviewer": "analyst",
+  "created_at": "2026-06-28T00:00:00Z"
+}</pre>
+        <div class="note">Postgres table suggestion: <strong>acquisition_events</strong> for validated counterparties, <strong>acquisition_candidates</strong> for review queue, and <strong>annual_acquisition_reconciliation</strong> for MD&amp;A tie-out rows.</div>
+      </aside>
+    </section>
+
+    <section class="panel">
+      <h2>Regex And Keyword Pack</h2>
+      <p>Use these as candidate generators only. They find likely acquisition evidence, but they do not replace manual validation.</p>
+      <div class="keyword-grid">
+        <div class="keyword"><b>Acquisition terms</b><code>\bacquir(e|ed|es|ing|er|ition|itions)\b<br>\bpurchase(d|s)?\b<br>\bbought\b|\bbuy(s|ing)?\b</code></div>
+        <div class="keyword"><b>Deal context</b><code>\bconsideration\b<br>\bcash outflow\b<br>\bsubsidiar(y|ies)\b<br>\bportfolio company\b</code></div>
+        <div class="keyword"><b>Operating group clues</b><code>Volaris Operating Group<br>Harris Operating Group<br>Perseus|Jonas|Vela|Modaxo|Lumine|Topicus</code></div>
+      </div>
+    </section>
+
+    <section class="two-col">
+      <div class="calc">
+        <h3>Annual Reconciliation Calculator</h3>
+        <div class="calc-row">
+          <div class="field"><label>Total acquisition cash outflow</label><input id="cashOutflow" type="number" value="250000000"></div>
+          <div class="field"><label>Known deal consideration</label><input id="knownDeals" type="number" value="185000000"></div>
+        </div>
+        <div class="actions"><button class="btn primary" type="button" onclick="calculateRemainder()">Calculate Other Acquisitions</button></div>
+        <div id="calcResult" class="result">Other acquisitions remainder: $65,000,000</div>
+        <div class="note">Use the remainder as an aggregate row only. Do not invent counterparties for undisclosed small deals.</div>
+      </div>
+      <div class="calc">
+        <h3>Operator Checklist</h3>
+        <div class="checklist" id="checks">
+          <label class="check"><input type="checkbox"> PDF downloaded and source URL recorded</label>
+          <label class="check"><input type="checkbox"> Text extraction completed with page/context retained</label>
+          <label class="check"><input type="checkbox"> Candidate line found by regex or keyword search</label>
+          <label class="check"><input type="checkbox"> Official source or investor document validated</label>
+          <label class="check"><input type="checkbox"> Operating group and product vertical identified</label>
+          <label class="check"><input type="checkbox"> Row added to Postgres/JSON schema</label>
+          <label class="check"><input type="checkbox"> Annual cash-outflow reconciliation updated</label>
+          <label class="check"><input type="checkbox"> Undisclosed remainder kept as aggregate backfill</label>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Python Scraper And Classifier Pattern</h2>
+      <pre>import re
+import requests
+from bs4 import BeautifulSoup
+
+ACQUISITION_RE = re.compile(r"\\b(acquir|acquisition|purchase|bought|operating group)\\b", re.I)
+GROUP_RE = re.compile(r"\\b(Volaris|Harris|Jonas|Perseus|Vela|Modaxo|Lumine|Topicus|Juniper|Andromeda)\\b", re.I)
+
+def parse_release(url):
+    html = requests.get(url, timeout=30).text
+    soup = BeautifulSoup(html, "html.parser")
+    title = soup.find(["h1", "title"]).get_text(" ", strip=True)
+    text = soup.get_text(" ", strip=True)
+    is_acquisition = bool(ACQUISITION_RE.search(title + " " + text))
+    group_match = GROUP_RE.search(text)
+    return {
+        "url": url,
+        "title": title,
+        "article_text": text,
+        "is_acquisition_candidate": is_acquisition,
+        "operating_group_guess": group_match.group(1) if group_match else None,
+        "validation_status": "needs_review"
+    }</pre>
+      <p class="note">Azure deployment path: scheduled Azure Function crawls source pages, writes raw articles to Blob Storage, stores candidates in Postgres, and exposes a React review queue for validation.</p>
+    </section>
+  </div>
+
+<script>
+const sampleRows=[
+  {date:'2026-01-15',counterparty:'ExampleCo',group:'Volaris',vertical:'public sector software',source:'Official release',status:'review'},
+  {date:'2025-11-03',counterparty:'Other acquisitions aggregate',group:'Unmapped / validate',vertical:'undisclosed small deals',source:'MD&A cash outflow tie-out',status:'backfill'}
+];
+let rows=[...sampleRows];
+function esc(value){return String(value||'').replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));}
+function money(value){return Number(value||0).toLocaleString(undefined,{style:'currency',currency:'USD',maximumFractionDigits:0});}
+function renderRows(){document.getElementById('rows').innerHTML=rows.map(row=>`<tr><td>${esc(row.date)}</td><td><strong>${esc(row.counterparty)}</strong></td><td>${esc(row.group)}</td><td>${esc(row.vertical)}</td><td>${esc(row.source)}</td><td><span class="status ${esc(row.status)}">${row.status==='ready'?'Validated':row.status==='backfill'?'Backfill':'Needs review'}</span></td></tr>`).join('');}
+function addRow(){rows.unshift({date:document.getElementById('date').value||new Date().toISOString().slice(0,10),counterparty:document.getElementById('counterparty').value||'New acquisition candidate',group:document.getElementById('group').value,vertical:document.getElementById('vertical').value||'Vertical to validate',source:document.getElementById('source').value||'Source to validate',status:document.getElementById('rowStatus').value});renderRows();}
+function resetRows(){rows=[...sampleRows];renderRows();}
+function calculateRemainder(){const total=Number(document.getElementById('cashOutflow').value)||0;const known=Number(document.getElementById('knownDeals').value)||0;const remainder=Math.max(0,total-known);document.getElementById('calcResult').textContent=`Other acquisitions remainder: ${money(remainder)}`;}
+function downloadTemplate(){const blob=new Blob([JSON.stringify({exportedAt:new Date().toISOString(),workflow:'csi-acquisition-extraction',rows},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='csi-acquisition-extraction-template.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+renderRows();calculateRemainder();
+</script>
+</body>
+</html>
+

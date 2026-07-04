@@ -1,0 +1,67 @@
+# Local Phi model stack for the CSI research enhancer.
+#   - ollama        : model server (API on :11434)
+#   - ollama-init   : one-shot job that pulls the three Phi models
+#   - open-webui    : playground UI on http://localhost:3000  (matches the
+#                     localhost:3000/chat?model=... links)
+#
+# Usage:
+#   docker compose -f docker/docker-compose.yml up -d
+#   (first run downloads ~6 GB of models; watch progress with
+#    docker compose -f docker/docker-compose.yml logs -f ollama-init)
+#
+# The research proxy talks to the model server at http://localhost:11434
+# (set OLLAMA_URL when running proxy-app/server.js).
+
+services:
+  ollama:
+    image: ollama/ollama:latest
+    container_name: csi-ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama:/root/.ollama
+    restart: unless-stopped
+    # To use an NVIDIA GPU, install the NVIDIA Container Toolkit and uncomment:
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: all
+    #           capabilities: [gpu]
+
+  ollama-init:
+    image: ollama/ollama:latest
+    container_name: csi-ollama-init
+    depends_on:
+      - ollama
+    environment:
+      - OLLAMA_HOST=http://ollama:11434
+    entrypoint: ["/bin/sh", "-c"]
+    command: >
+      "echo 'Waiting for Ollama server...';
+       until ollama list >/dev/null 2>&1; do sleep 2; done;
+       echo 'Pulling Phi models...';
+       ollama pull phi3.5:3.8b;
+       ollama pull phi3:mini;
+       ollama pull phi4-mini:latest;
+       echo 'All Phi models ready.'"
+    restart: "no"
+
+  open-webui:
+    image: ghcr.io/open-webui/open-webui:main
+    container_name: csi-open-webui
+    depends_on:
+      - ollama
+    ports:
+      - "3000:8080"
+    environment:
+      - OLLAMA_BASE_URL=http://ollama:11434
+      - WEBUI_AUTH=false
+    volumes:
+      - open-webui:/app/backend/data
+    restart: unless-stopped
+
+volumes:
+  ollama:
+  open-webui:

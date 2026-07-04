@@ -1,0 +1,2529 @@
+{
+  "generatedAt": "2026-06-28T10:57:56.997Z",
+  "root": "https://www.csisoftware.com/",
+  "operatingGroups": [
+    {
+      "operatingGroup": "Harris Computer",
+      "url": "https://www.harriscomputer.com/solutions",
+      "count": 100
+    },
+    {
+      "operatingGroup": "Volaris Group",
+      "url": "https://www.volarisgroup.com/portfolio/",
+      "count": 14
+    },
+    {
+      "operatingGroup": "Jonas Software",
+      "url": "https://jonassoftware.com/our-companies",
+      "count": 4
+    },
+    {
+      "operatingGroup": "Topicus",
+      "url": "https://topicus.com/our-companies",
+      "count": 2
+    },
+    {
+      "operatingGroup": "Perseus Group",
+      "url": "https://csiperseus.com/portfolio/",
+      "count": 17
+    },
+    {
+      "operatingGroup": "Vela Software",
+      "url": "https://velasoftwaregroup.com/portfolio/",
+      "count": 7
+    },
+    {
+      "operatingGroup": "Lumine Group",
+      "url": "https://www.luminegroup.com/our-companies/",
+      "count": 34
+    },
+    {
+      "operatingGroup": "Modaxo",
+      "url": "https://modaxo.com/people-transportation-brands/index.html",
+      "count": 34
+    },
+    {
+      "operatingGroup": "Andromeda",
+      "url": "https://www.csiandromeda.com/our-portfolio",
+      "count": 32
+    }
+  ],
+  "count": 244,
+  "duplicateCount": 0,
+  "duplicates": [],
+  "entities": [
+    {
+      "name": "Autosoft",
+      "operatingGroup": "Andromeda",
+      "website": "https://www.autosoftdynamics.com/",
+      "domain": "autosoftdynamics.com",
+      "industry": "Lending",
+      "regions": [],
+      "sourcePage": "https://www.csiandromeda.com/our-portfolio"
+    },
+    {
+      "name": "Axacore",
+      "operatingGroup": "Andromeda",
+      "website": "https://www.axacore.com/",
+      "domain": "axacore.com",
+      "industry": "Mortgage Technology",
+      "regions": [],
+      "sourcePage": "https://www.csiandromeda.com/our-portfolio"
+    },
+    {
+      "name": "Baynet World",
+      "operatingGroup": "Andromeda",
+      "website": "https://www.constellationws.com/baynet/",
+      "domain": "constellationws.com",
+      "industry": "Residential Real Estate",
+      "regions": [],
+      "sourcePage": "https://www.csiandromeda.com/our-portfolio"
+    },
+    {
+      "name": "Birdview",
+      "operatingGroup": "Andromeda",
+      "website": "https://constellation1.com/",
+      "domain": "constellation1.com",
+      "industry": "Residential Real Estate",
+      "regions": [],
+      "sourcePage": "https://www.csiandromeda.com/our-portfolio"
+    },
+    {
+      "name": "cake",
+      "operatingGroup": "Andromeda",
+      "website": "https://getcake.com/",
+      "domain": "getcake.com",
+      "industry": "Digital Marketing",
+      "regions": [],
+      "sourcePage": "https://www.csiandromeda.com/our-portfolio"
+    },
+    {
+      "name": "Constellation Data Labs",
+      "operatingGroup": "Andromeda",
+      "website": "http://www.cdatalabs.com/",
+      "domain": "cdatalabs.com",
+      "industry": "Real Estate Data & Analytics",
+      "regions": [],
+      "sourcePage": "https://www.csiandromeda.com/our-portfolio"
+    },
+    {
+      "name": "Constellation Financial Software",
+      "operatingGroup": "Andromeda",
+      "website": "https://constellationfs.com/",
+      "domain": "constellationfs.com",
+      "industry": "Lending",
+      "regions": [],
+      "sourcePage": "https://www.csiandromeda.com/our-portfolio"
+    },
+    {
+      "name": "Constellation Mortgage",
+      "operatingGroup": "Andromeda",
+      "website": "https://constellationmortgagesolutions.com/",
+      "domain": "constellationmortgagesolutions.com",
+      "industry": "Mortgage Technology",
+      "regions": [],
+      "sourcePage": "https://www.csiandromeda.com/our-portfolio"
+    },
+    {
+      "name": "Constellation Web Solutions",
+      "operatingGroup": "Andromeda",
+      "website": "https://www.constellationreg.com/",
+      "domain": "constellationreg.com",
+      "industry": "Residential Real Estate",
+      "regions": [],
+      "sourcePage": "https://www.csiandromeda.com/our-portfolio"
+    },
+    {
+      "name": "Constellation1",
+      "operatingGroup": "Andromeda",
+      "website": "https://constellation1.com/",
+      "domain": "constellation1.com",
+      "industry": "Residential Real Estate",
+      "regions": [],
+      "sourcePage": "https://www.csiandromeda.com/our-portfolio"
+    },
+    {
+      "name": "Contour",
+      "operatingGroup": "Andromeda",
+      "website": "https://contour-software.com/",
+      "domain": "contour-software.com",
+      "industry": "Staffing Software",
+      "regions": [],
+      "sourcePage": "https://www.csiandromeda.com/our-portfolio"
+    },
+    {
+      "name": "Covaleyo",
+      "operatingGroup": "Andromeda",
+      "website": "https://www.covaleyo.com/",
+      "domain": "covaleyo.com",
+      "industry": "Lending",
+      "regions": [],
+      "sourcePage": "https://www.csiandromeda.com/our-portfolio"
+    },
+    {
+      "name": "Dark Matter",
+      "operatingGroup": "Andromeda",
+      "website": "https://dmatter.com/",
+      "domain": "dmatter.com",
+      "industry": "Mortgage Technology",
+      "regions": [],
+      "sourcePage": "https://www.csiandromeda.com/our-portfolio"
+    },
+    {
+      "name": "Diverse Solutions",
+      "operatingGroup": "Andromeda",
+      "website": "https://www.diversesolutions.com/",
+      "domain": "diversesolutions.com",
+      "industry": "Residential Real Estate",
+      "regions": [],
+      "sourcePage": "https://www.csiandromeda.com/our-portfolio"
+    },
+    {
+      "name": "emphasys",
+      "operatingGroup": "Andromeda",
+      "website": "https://constellation1.com/back-office/commissions/",
+      "domain": "constellation1.com",
+      "industry": "Residential Real Estate",
+      "regions": [],
+      "sourcePage": "https://www.csiandromeda.com/our-portfolio"
+    },
+    {
+      "name": "Enspire",
+      "operatingGroup": "Andromeda",
+      "website": "https://enspireforenterprise.com/",
+      "domain": "enspireforenterprise.com",
+      "industry": "Digital Marketing",
+      "regions": [],
+      "sourcePage": "https://www.csiandromeda.com/our-portfolio"
+    },
+    {
+      "name": "Market Leader",
+      "operatingGroup": "Andromeda",
+      "website": "https://www.marketleader.com/",
+      "domain": "marketleader.com",
+      "industry": "Residential Real Estate",
+      "regions": [],
+      "sourcePage": "https://www.csiandromeda.com/our-portfolio"
+    },
+    {
+      "name": "offrs",
+      "operatingGroup": "Andromeda",
+      "website": "https://offrs.com/index.cfm",
+      "domain": "offrs.com",
+      "industry": "Residential Real Estate",
+      "regions": [],
+      "sourcePage": "https://www.csiandromeda.com/our-portfolio"
+    },
+    {
+      "name": "Paradym",
+      "operatingGroup": "Andromeda",
+      "website": "https://www.paradym.com/",
+      "domain": "paradym.com",
+      "industry": "Residential Real Estate",
+      "regions": [],
+      "sourcePage": "https://www.csiandromeda.com/our-portfolio"
+    },
+    {
+      "name": "Perseus Finalizes Acquisition of Market Leader Business from Zillow Group",
+      "operatingGroup": "Andromeda",
+      "website": "https://smartzip.com/",
+      "domain": "smartzip.com",
+      "industry": "Residential Real Estate",
+      "regions": [],
+      "sourcePage": "https://www.csiandromeda.com/our-portfolio"
+    },
+    {
+      "name": "Red real estate digital",
+      "operatingGroup": "Andromeda",
+      "website": "https://constellation1.com/front-office/websites/",
+      "domain": "constellation1.com",
+      "industry": "Residential Real Estate",
+      "regions": [],
+      "sourcePage": "https://www.csiandromeda.com/our-portfolio"
+    },
+    {
+      "name": "Relocation Specialist",
+      "operatingGroup": "Andromeda",
+      "website": "https://constellation1.com/",
+      "domain": "constellation1.com",
+      "industry": "Residential Real Estate",
+      "regions": [],
+      "sourcePage": "https://www.csiandromeda.com/our-portfolio"
+    },
+    {
+      "name": "ReverseVision",
+      "operatingGroup": "Andromeda",
+      "website": "https://constellationmortgagesolutions.com/reversevision-los/",
+      "domain": "constellationmortgagesolutions.com",
+      "industry": "Mortgage Technology",
+      "regions": [],
+      "sourcePage": "https://www.csiandromeda.com/our-portfolio"
+    },
+    {
+      "name": "Select a pension",
+      "operatingGroup": "Andromeda",
+      "website": "https://www.selectapension.com/",
+      "domain": "selectapension.com",
+      "industry": "Financial Planning",
+      "regions": [],
+      "sourcePage": "https://www.csiandromeda.com/our-portfolio"
+    },
+    {
+      "name": "Sharper Agent",
+      "operatingGroup": "Andromeda",
+      "website": "https://www.marketleader.com/",
+      "domain": "marketleader.com",
+      "industry": "Residential Real Estate",
+      "regions": [],
+      "sourcePage": "https://www.csiandromeda.com/our-portfolio"
+    },
+    {
+      "name": "Showcase IDX",
+      "operatingGroup": "Andromeda",
+      "website": "https://showcaseidx.com/",
+      "domain": "showcaseidx.com",
+      "industry": "Residential Real Estate",
+      "regions": [],
+      "sourcePage": "https://www.csiandromeda.com/our-portfolio"
+    },
+    {
+      "name": "Top+Producer",
+      "operatingGroup": "Andromeda",
+      "website": "https://www.topproducer.com/",
+      "domain": "topproducer.com",
+      "industry": "Residential Real Estate",
+      "regions": [],
+      "sourcePage": "https://www.csiandromeda.com/our-portfolio"
+    },
+    {
+      "name": "torchx",
+      "operatingGroup": "Andromeda",
+      "website": "https://torchx.com/",
+      "domain": "torchx.com",
+      "industry": "Residential Real Estate",
+      "regions": [],
+      "sourcePage": "https://www.csiandromeda.com/our-portfolio"
+    },
+    {
+      "name": "TUNE",
+      "operatingGroup": "Andromeda",
+      "website": "https://www.tune.com/",
+      "domain": "tune.com",
+      "industry": "Digital Marketing",
+      "regions": [],
+      "sourcePage": "https://www.csiandromeda.com/our-portfolio"
+    },
+    {
+      "name": "Virtual Properties",
+      "operatingGroup": "Andromeda",
+      "website": "https://constellation1.com/",
+      "domain": "constellation1.com",
+      "industry": "Residential Real Estate",
+      "regions": [],
+      "sourcePage": "https://www.csiandromeda.com/our-portfolio"
+    },
+    {
+      "name": "z57",
+      "operatingGroup": "Andromeda",
+      "website": "https://z57.com/",
+      "domain": "z57.com",
+      "industry": "Residential Real Estate",
+      "regions": [],
+      "sourcePage": "https://www.csiandromeda.com/our-portfolio"
+    },
+    {
+      "name": "Zurple",
+      "operatingGroup": "Andromeda",
+      "website": "https://zurple.com/",
+      "domain": "zurple.com",
+      "industry": "Residential Real Estate",
+      "regions": [],
+      "sourcePage": "https://www.csiandromeda.com/our-portfolio"
+    },
+    {
+      "name": "2Team",
+      "operatingGroup": "Harris Computer",
+      "website": "https://www.twoteam.co.il/en/en-about",
+      "domain": "twoteam.co.il",
+      "industry": "Insurance",
+      "regions": [
+        "Europe"
+      ],
+      "sourcePage": "https://www.harriscomputer.com/solutions"
+    },
+    {
+      "name": "Abilis Solutions",
+      "operatingGroup": "Harris Computer",
+      "website": "https://www.abilis-solutions.com/en/",
+      "domain": "abilis-solutions.com",
+      "industry": "Public Sector",
+      "regions": [
+        "N. America",
+        "Australia"
+      ],
+      "sourcePage": "https://www.harriscomputer.com/solutions"
+    },
+    {
+      "name": "Acceo",
+      "operatingGroup": "Harris Computer",
+      "website": "https://acceo.com/en/",
+      "domain": "acceo.com",
+      "industry": "Public Sector",
+      "regions": [
+        "N. America"
+      ],
+      "sourcePage": "https://www.harriscomputer.com/solutions"
+    },
+    {
+      "name": "ACCEO Retail",
+      "operatingGroup": "Harris Computer",
+      "website": "https://www.acceo.com/en/our-solutions/retail/",
+      "domain": "acceo.com",
+      "industry": "Private Sector",
+      "regions": [
+        "N. America",
+        "Australia"
+      ],
+      "sourcePage": "https://www.harriscomputer.com/solutions"
+    },
+    {
+      "name": "ACCEO SMB Solutions",
+      "operatingGroup": "Harris Computer",
+      "website": "https://www.acceo.com/en/",
+      "domain": "acceo.com",
+      "industry": "Private Sector",
+      "regions": [
+        "N. America"
+      ],
+      "sourcePage": "https://www.harriscomputer.com/solutions"
+    },
+    {
+      "name": "ADL Data Systems",
+      "operatingGroup": "Harris Computer",
+      "website": "https://www.adldata.org/",
+      "domain": "adldata.org",
+      "industry": "Healthcare",
+      "regions": [
+        "N. America"
+      ],
+      "sourcePage": "https://www.harriscomputer.com/solutions"
+    },
+    {
+      "name": "Advanced Utility Systems",
+      "operatingGroup": "Harris Computer",
+      "website": "http://www.advancedutility.com/",
+      "domain": "advancedutility.com",
+      "industry": "Utilities",
+      "regions": [
+        "N. America"
+      ],
+      "sourcePage": "https://www.harriscomputer.com/solutions"
+    },
+    {
+      "name": "Agency Software",
+      "operatingGroup": "Harris Computer",
+      "website": "https://www.agencysoftware.com/",
+      "domain": "agencysoftware.com",
+      "industry": "Insurance",
+      "regions": [
+        "N. America"
+      ],
+      "sourcePage": "https://www.harriscomputer.com/solutions"
+    },
+    {
+      "name": "AGO",
+      "operatingGroup": "Harris Computer",
+      "website": "http://www.agois.com/",
+      "domain": "agois.com",
+      "industry": "Insurance",
+      "regions": [
+        "N. America"
+      ],
+      "sourcePage": "https://www.harriscomputer.com/solutions"
+    },
+    {
+      "name": "Altera",
+      "operatingGroup": "Harris Computer",
+      "website": "https://www.alterahealth.com/",
+      "domain": "alterahealth.com",
+      "industry": "Healthcare",
+      "regions": [
+        "N. America",
+        "Europe",
+        "Africa",
+        "Australia"
+      ],
+      "sourcePage": "https://www.harriscomputer.com/solutions"
+    },
+    {
+      "name": "Amazing Charts",
+      "operatingGroup": "Harris Computer",
+      "website": "https://amazingcharts.com/",
+      "domain": "amazingcharts.com",
+      "industry": "Healthcare",
+      "regions": [
+        "N. America"
+      ],
+      "sourcePage": "https://www.harriscomputer.com/solutions"
+    },
+    {
+      "name": "Apex42",
+      "operatingGroup": "Harris Computer",
+      "website": "https://www.apex42group.com/",
+      "domain": "apex42group.com",
+      "industry": "Private Sector",
+      "regions": [
+        "N. America"
+      ],
+      "sourcePage": "https://www.harriscomputer.com/solutions"
+    },
+    {
+      "name": "AQS",
+      "operatingGroup": "Harris Computer",
+      "website": "https://aqs-llc.net/",
+      "domain": "aqs-llc.net",
+      "industry": "Insurance",
+      "regions": [
+        "N. America"
+      ],
+      "sourcePage": "https://www.harriscomputer.com/solutions"
+    },
+    {
+      "name": "Aumentum Technologies",
+      "operatingGroup": "Harris Computer",
+      "website": "https://www.aumentumtech.com/",
+      "domain": "aumentumtech.com",
+      "industry": "Public Sector",
+      "regions": [
+        "N. America",
+        "Asia",
+        "Africa"
+      ],
+      "sourcePage": "https://www.harriscomputer.com/solutions"
+    },
+    {
+      "name": "BobCAD-CAM",
+      "operatingGroup": "Harris Computer",
+      "website": "https://bobcad.com/",
+      "domain": "bobcad.com",
+      "industry": "Private Sector",
+      "regions": [
+        "N. America",
+        "S. America",
+        "Europe",
+        "Asia"
+      ],
+      "sourcePage": "https://www.harriscomputer.com/solutions"
+    },
+    {
+      "name": "Caliber Public Safety",
+      "operatingGroup": "Harris Computer",
+      "website": "https://caliberpublicsafety.com/",
+      "domain": "caliberpublicsafety.com",
+      "industry": "Public Sector",
+      "regions": [
+        "N. America"
+      ],
+      "sourcePage": "https://www.harriscomputer.com/solutions"
+    },
+    {
+      "name": "Capitol Appraisal Group",
+      "operatingGroup": "Harris Computer",
+      "website": "https://cagi.com/",
+      "domain": "cagi.com",
+      "industry": "Public Sector",
+      "regions": [
+        "N. America"
+      ],
+      "sourcePage": "https://www.harriscomputer.com/solutions"
+    },
+    {
+      "name": "Cayenta",
+      "operatingGroup": "Harris Computer",
+      "website": "https://www.cayenta.com/",
+      "domain": "cayenta.com",
+      "industry": "Utilities",
+      "regions": [
+        "N. America"
+      ],
+      "sourcePage": "https://www.harriscomputer.com/solutions"
+    },
+    {
+      "name": "CITSL",
+      "operatingGroup": "Harris Computer",
+      "website": "https://www.citsl.net/",
+      "domain": "citsl.net",
+      "industry": "Public Sector",
+      "regions": [
+        "Europe"
+      ],
+      "sourcePage": "https://www.harriscomputer.com/solutions"
+    },
+    {
+      "name": "CityView",
+      "operatingGroup": "Harris Computer",
+      "website": "https://www.municipalsoftware.com/",
+      "domain": "municipalsoftware.com",
+      "industry": "Public Sector",
+      "regions": [
+        "N. America"
+      ],
+      "sourcePage": "https://www.harriscomputer.com/solutions"
+    },
+    {
+      "name": "COATS",
+      "operatingGroup": "Harris Computer",
+      "website": "https://www.coatssql.com/",
+      "domain": "coatssql.com",
+      "industry": "Utilities",
+      "regions": [
+        "N. America"
+      ],
+      "sourcePage": "https://www.harriscomputer.com/solutions"
+    },
+    {
+      "name": "Cognera",
+      "operatingGroup": "Harris Computer",
+      "website": "https://www.cognera.com/",
+      "domain": "cognera.com",
+      "industry": "Utilities",
+      "regions": [
+        "N. America",
+        "Europe"
+      ],
+      "sourcePage": "https://www.harriscomputer.com/solutions"
+    },
+    {
+      "name": "Cogsdale",
+      "operatingGroup": "Harris Computer",
+      "website": "https://www.cogsdale.com/",
+      "domain": "cogsdale.com",
+      "industry": "Utilities",
+      "regions": [
+        "N. America",
+        "S. America",
+        "Africa"
+      ],
+      "sourcePage": "https://www.harriscomputer.com/solutions"
+    },
+    {
+      "name": "Collain Healthcare",
+      "operatingGroup": "Harris Computer",
+      "website": "https://collain.com/",
+      "domain": "collain.com",
+      "industry": "Healthcare",
+      "regions": [
+        "N. America"
+      ],
+      "sourcePage": "https://www.harriscomputer.com/solutions"
+    },
+    {
+      "name": "Commerce Decisions",
+      "operatingGroup": "Harris Computer",
+      "website": "https://www.harriscomputer.com/solutions",
+      "domain": "harriscomputer.com",
+      "industry": "Public Sector",
+      "regions": [
+        "N. America",
+        "Europe",
+        "Australia"
+      ],
+      "sourcePage": "https://www.harriscomputer.com/solutions"
+    },
+    {
+      "name": "Connecture",
+      "operatingGroup": "Harris Computer",
+      "website": "https://www.connecture.com/",
+      "domain": "connecture.com",
+      "industry": "Insurance",
+      "regions": [
+        "N. America"
+      ],
+      "sourcePage": "https://www.harriscomputer.com/solutions"
+    },
+    {
+      "name": "Copernic",
+      "operatingGroup": "Harris Computer",
+      "website": "https://copernic.com/en/",
+      "domain": "copernic.com",
+      "industry": "Public Sector",
+      "regions": [
+        "N. America",
+        "Europe",
+        "Asia",
+        "Australia"
+      ],
+      "sourcePage": "https://www.harriscomputer.com/solutions"
+    },
+    {
+      "name": "Creditron",
+      "operatingGroup": "Harris Computer",
+      "website": "https://www.creditron.com/",
+      "domain": "creditron.com",
+      "industry": "Private Sector",
+      "regions": [
+        "N. America"
+      ],
+      "sourcePage": "https://www.harriscomputer.com/solutions"
+    },
+    {
+      "name": "Dakis",
+      "operatingGroup": "Harris Computer",
+      "website": "https://dakis.com/",
+      "domain": "dakis.com",
+      "industry": "Private Sector",
+      "regions": [
+        "N. America",
+        "Europe",
+        "Asia",
+        "Australia"
+      ],
+      "sourcePage": "https://www.harriscomputer.com/solutions"
+    },
+    {
+      "name": "DataVoice International",
+      "operatingGroup": "Harris Computer",
+      "website": "https://www.datavoiceint.com/",
+      "domain": "datavoiceint.com",
+      "industry": "Utilities",
+      "regions": [
+        "N. America"
+      ],
+      "sourcePage": "https://www.harriscomputer.com/solutions"
+    },
+    {
+      "name": "DynaTouch",
+      "operatingGroup": "Harris Computer",
+      "website": "https://www.dynatouch.com/",
+      "domain": "dynatouch.com",
+      "industry": "Public Sector",
+      "regions": [
+        "N. America"
+      ],
+      "sourcePage": "https://www.harriscomputer.com/solutions"
+    },
+    {
+      "name": "Eagle Advantage Solutions",
+      "operatingGroup": "Harris Computer",
+      "website": "https://www.eagleadvantage.com/",
+      "domain": "eagleadvantage.com",
+      "industry": "Public Sector",
+      "regions": [
+        "N. America"
+      ],
+      "sourcePage": "https://www.harriscomputer.com/solutions"
+    },
+    {
+      "name": "Excelergy",
+      "operatingGroup": "Harris Computer",
+      "website": "http://www.excelergy.com/",
+      "domain": "excelergy.com",
+      "industry": "Utilities",
+      "regions": [
+        "N. America"
+      ],
+      "sourcePage": "https://www.harriscomputer.com/solutions"
+    },
+    {
+      "name": "Executive Information Services",
+      "operatingGroup": "Harris Computer",
+      "website": "http://www.goeis.net/",
+      "domain": "goeis.net",
+      "industry": "Public Sector",
+      "regions": [
+        "N. America"
+      ],
+      "sourcePage": "https://www.harriscomputer.com/solutions"
+    },
+    {
+      "name": "Force Information Systems",
+      "operatingGroup": "Harris Computer",
+      "website": "https://www.force-uk.com/",
+      "domain": "force-uk.com",
+      "industry": "Public Sector",
+      "regions": [
+        "Europe"
+      ],
+      "sourcePage": "https://www.harriscomputer.com/solutions"
+    },
+    {
+      "name": "GEMMS",
+      "operatingGroup": "Harris Computer",
+      "website": "https://gemmsone.com/",
+      "domain": "gemmsone.com",
+      "industry": "Healthcare",
+      "regions": [
+        "N. America"
+      ],
+      "sourcePage": "https://www.harriscomputer.com/solutions"
+    },
+    {
+      "name": "Genial Genetics",
+      "operatingGroup": "Harris Computer",
+      "website": "https://www.genialcompliance.com/",
+      "domain": "genialcompliance.com",
+      "industry": "Healthcare",
+      "regions": [
+        "N. America",
+        "Europe",
+        "Asia",
+        "Africa",
+        "Australia"
+      ],
+      "sourcePage": "https://www.harriscomputer.com/solutions"
+    },
+    {
+      "name": "Global Public Safety",
+      "operatingGroup": "Harris Computer",
+      "website": "https://globalsoftwarecorp.com/",
+      "domain": "globalsoftwarecorp.com",
+      "industry": "Public Sector",
+      "regions": [
+        "N. America"
+      ],
+      "sourcePage": "https://www.harriscomputer.com/solutions"
+    },
+    {
+      "name": "GlobalMeet",
+      "operatingGroup": "Harris Computer",
+      "website": "https://www.globalmeet.com/",
+      "domain": "globalmeet.com",
+      "industry": "Utilities",
+      "regions": [
+        "N. America",
+        "Europe",
+        "Asia",
+        "Africa",
+        "Australia"
+      ],
+      "sourcePage": "https://www.harriscomputer.com/solutions"
+    },
+    {
+      "name": "Globys",
+      "operatingGroup": "Harris Computer",
+      "website": "https://www.globys.com/",
+      "domain": "globys.com",
+      "industry": "Utilities",
+      "regions": [
+        "N. America",
+        "Europe",
+        "Asia",
+        "Australia"
+      ],
+      "sourcePage": "https://www.harriscomputer.com/solutions"
+    },
+    {
+      "name": "Gtechna",
+      "operatingGroup": "Harris Computer",
+      "website": "https://www.gtechna.com/",
+      "domain": "gtechna.com",
+      "industry": "Public Sector",
+      "regions": [
+        "N. America",
+        "Asia"
+      ],
+      "sourcePage": "https://www.harriscomputer.com/solutions"
+    },
+    {
+      "name": "Harris Affinity",
+      "operatingGroup": "Harris Computer",
+      "website": "https://www.harrisaffinity.com/en/",
+      "domain": "harrisaffinity.com",
+      "industry": "Healthcare",
+      "regions": [
+        "N. America"
+      ],
+      "sourcePage": "https://www.harriscomputer.com/solutions"
+    },
+    {
+      "name": "Harris Benchmark",
+      "operatingGroup": "Harris Computer",
+      "website": "https://www.benchmarksystems.com/",
+      "domain": "benchmarksystems.com",
+      "industry": "Healthcare",
+      "regions": [
+        "N. America"
+      ],
+      "sourcePage": "https://www.harriscomputer.com/solutions"
+    },
+    {
+      "name": "Harris CareTracker",
+      "operatingGroup": "Harris Computer",
+      "website": "https://harriscaretracker.com/",
+      "domain": "harriscaretracker.com",
+      "industry": "Healthcare",
+      "regions": [
+        "N. America"
+      ],
+      "sourcePage": "https://www.harriscomputer.com/solutions"
+    },
+    {
+      "name": "Harris Corrections",
+      "operatingGroup": "Harris Computer",
+      "website": "https://harriscorrections.com/",
+      "domain": "harriscorrections.com",
+      "industry": "Public Sector",
+      "regions": [
+        "N. America"
+      ],
+      "sourcePage": "https://www.harriscomputer.com/solutions"
+    },
+    {
+      "name": "Harris Enterprise Resource Planning",
+      "operatingGroup": "Harris Computer",
+      "website": "https://www.harriserp.com/",
+      "domain": "harriserp.com",
+      "industry": "Public Sector",
+      "regions": [
+        "N. America"
+      ],
+      "sourcePage": "https://www.harriscomputer.com/solutions"
+    },
+    {
+      "name": "Harris Govern",
+      "operatingGroup": "Harris Computer",
+      "website": "https://www.harrisgovern.com/",
+      "domain": "harrisgovern.com",
+      "industry": "Public Sector",
+      "regions": [
+        "N. America"
+      ],
+      "sourcePage": "https://www.harriscomputer.com/solutions"
+    },
+    {
+      "name": "Harris Healthcare",
+      "operatingGroup": "Harris Computer",
+      "website": "https://www.harrishealthcare.com/",
+      "domain": "harrishealthcare.com",
+      "industry": "Healthcare",
+      "regions": [
+        "N. America",
+        "Europe",
+        "Asia"
+      ],
+      "sourcePage": "https://www.harriscomputer.com/solutions"
+    },
+    {
+      "name": "Harris Local Government",
+      "operatingGroup": "Harris Computer",
+      "website": "https://www.harrislocalgov.com/",
+      "domain": "harrislocalgov.com",
+      "industry": "Public Sector",
+      "regions": [
+        "N. America"
+      ],
+      "sourcePage": "https://www.harriscomputer.com/solutions"
+    },
+    {
+      "name": "Harris OnPoint",
+      "operatingGroup": "Harris Computer",
+      "website": "https://harrisonpointsolutions.com/",
+      "domain": "harrisonpointsolutions.com",
+      "industry": "Healthcare",
+      "regions": [
+        "N. America"
+      ],
+      "sourcePage": "https://www.harriscomputer.com/solutions"
+    },
+    {
+      "name": "Harris Recording Solutions",
+      "operatingGroup": "Harris Computer",
+      "website": "http://www.harrisrecordingsolutions.com/",
+      "domain": "harrisrecordingsolutions.com",
+      "industry": "Public Sector",
+      "regions": [
+        "N. America"
+      ],
+      "sourcePage": "https://www.harriscomputer.com/solutions"
+    },
+    {
+      "name": "Harris School Solutions",
+      "operatingGroup": "Harris Computer",
+      "website": "https://harrisschoolsolutions.com/",
+      "domain": "harrisschoolsolutions.com",
+      "industry": "Public Sector",
+      "regions": [
+        "N. America"
+      ],
+      "sourcePage": "https://www.harriscomputer.com/solutions"
+    },
+    {
+      "name": "Harris Utility Consumer Analytics",
+      "operatingGroup": "Harris Computer",
+      "website": "https://www.silverblaze.com/",
+      "domain": "silverblaze.com",
+      "industry": "Utilities",
+      "regions": [
+        "N. America"
+      ],
+      "sourcePage": "https://www.harriscomputer.com/solutions"
+    },
+    {
+      "name": "HighRoads",
+      "operatingGroup": "Harris Computer",
+      "website": "https://highroads.com/",
+      "domain": "highroads.com",
+      "industry": "Healthcare",
+      "regions": [
+        "N. America"
+      ],
+      "sourcePage": "https://www.harriscomputer.com/solutions"
+    },
+    {
+      "name": "HOPEM",
+      "operatingGroup": "Harris Computer",
+      "website": "https://hopem.com/en/",
+      "domain": "hopem.com",
+      "industry": "Private Sector",
+      "regions": [
+        "N. America"
+      ],
+      "sourcePage": "https://www.harriscomputer.com/solutions"
+    },
+    {
+      "name": "I2",
+      "operatingGroup": "Harris Computer",
+      "website": "https://i2group.com/",
+      "domain": "i2group.com",
+      "industry": "Public Sector",
+      "regions": [
+        "N. America",
+        "Europe",
+        "Asia",
+        "Africa",
+        "Australia"
+      ],
+      "sourcePage": "https://www.harriscomputer.com/solutions"
+    },
+    {
+      "name": "Iatric Systems",
+      "operatingGroup": "Harris Computer",
+      "website": "https://new.iatric.com/",
+      "domain": "new.iatric.com",
+      "industry": "Healthcare",
+      "regions": [
+        "N. America",
+        "Europe",
+        "Africa"
+      ],
+      "sourcePage": "https://www.harriscomputer.com/solutions"
+    },
+    {
+      "name": "ICarol",
+      "operatingGroup": "Harris Computer",
+      "website": "https://www.icarol.com/",
+      "domain": "icarol.com",
+      "industry": "Public Sector",
+      "regions": [
+        "N. America",
+        "Europe",
+        "Asia",
+        "Australia"
+      ],
+      "sourcePage": "https://www.harriscomputer.com/solutions"
+    },
+    {
+      "name": "IMDsoft",
+      "operatingGroup": "Harris Computer",
+      "website": "https://www.imd-soft.com/",
+      "domain": "imd-soft.com",
+      "industry": "Healthcare",
+      "regions": [
+        "N. America",
+        "Europe",
+        "Asia",
+        "Australia"
+      ],
+      "sourcePage": "https://www.harriscomputer.com/solutions"
+    },
+    {
+      "name": "Informat",
+      "operatingGroup": "Harris Computer",
+      "website": "https://informat.net/",
+      "domain": "informat.net",
+      "industry": "Private Sector",
+      "regions": [
+        "N. America"
+      ],
+      "sourcePage": "https://www.harriscomputer.com/solutions"
+    },
+    {
+      "name": "InHANCE",
+      "operatingGroup": "Harris Computer",
+      "website": "https://inhanceutilities.com/",
+      "domain": "inhanceutilities.com",
+      "industry": "Utilities",
+      "regions": [
+        "N. America",
+        "Asia"
+      ],
+      "sourcePage": "https://www.harriscomputer.com/solutions"
+    },
+    {
+      "name": "Intedata",
+      "operatingGroup": "Harris Computer",
+      "website": "https://www.intedata.com/",
+      "domain": "intedata.com",
+      "industry": "Utilities",
+      "regions": [
+        "N. America"
+      ],
+      "sourcePage": "https://www.harriscomputer.com/solutions"
+    },
+    {
+      "name": "Integrative",
+      "operatingGroup": "Harris Computer",
+      "website": "https://www.harrisintegrative.com/",
+      "domain": "harrisintegrative.com",
+      "industry": "Healthcare",
+      "regions": [
+        "N. America"
+      ],
+      "sourcePage": "https://www.harriscomputer.com/solutions"
+    },
+    {
+      "name": "Interfile",
+      "operatingGroup": "Harris Computer",
+      "website": "https://interfile.co.za/",
+      "domain": "interfile.co.za",
+      "industry": "Public Sector",
+      "regions": [
+        "Africa"
+      ],
+      "sourcePage": "https://www.harriscomputer.com/solutions"
+    },
+    {
+      "name": "Ivrnet",
+      "operatingGroup": "Harris Computer",
+      "website": "https://ivrnet.com/",
+      "domain": "ivrnet.com",
+      "industry": "Utilities",
+      "regions": [
+        "N. America"
+      ],
+      "sourcePage": "https://www.harriscomputer.com/solutions"
+    },
+    {
+      "name": "Just Associates",
+      "operatingGroup": "Harris Computer",
+      "website": "https://www.justassociates.com/",
+      "domain": "justassociates.com",
+      "industry": "Healthcare",
+      "regions": [
+        "N. America"
+      ],
+      "sourcePage": "https://www.harriscomputer.com/solutions"
+    },
+    {
+      "name": "K2 Medical Systems",
+      "operatingGroup": "Harris Computer",
+      "website": "https://www.k2ms.com/",
+      "domain": "k2ms.com",
+      "industry": "Healthcare",
+      "regions": [
+        "N. America",
+        "Europe",
+        "Australia"
+      ],
+      "sourcePage": "https://www.harriscomputer.com/solutions"
+    },
+    {
+      "name": "MACC",
+      "operatingGroup": "Harris Computer",
+      "website": "https://maccnet.com/",
+      "domain": "maccnet.com",
+      "industry": "Utilities",
+      "regions": [
+        "N. America"
+      ],
+      "sourcePage": "https://www.harriscomputer.com/solutions"
+    },
+    {
+      "name": "MEDHOST",
+      "operatingGroup": "Harris Computer",
+      "website": "https://www.medhost.com/",
+      "domain": "medhost.com",
+      "industry": "Healthcare",
+      "regions": [
+        "N. America"
+      ],
+      "sourcePage": "https://www.harriscomputer.com/solutions"
+    },
+    {
+      "name": "MediSolution",
+      "operatingGroup": "Harris Computer",
+      "website": "http://www.medisolution.com/",
+      "domain": "medisolution.com",
+      "industry": "Healthcare",
+      "regions": [
+        "N. America",
+        "Europe"
+      ],
+      "sourcePage": "https://www.harriscomputer.com/solutions"
+    },
+    {
+      "name": "MEDTEAM",
+      "operatingGroup": "Harris Computer",
+      "website": "https://www.medteamsolutions.com/",
+      "domain": "medteamsolutions.com",
+      "industry": "Healthcare",
+      "regions": [
+        "N. America"
+      ],
+      "sourcePage": "https://www.harriscomputer.com/solutions"
+    },
+    {
+      "name": "Modyo",
+      "operatingGroup": "Harris Computer",
+      "website": "https://www.modyo.com/",
+      "domain": "modyo.com",
+      "industry": "Public Sector",
+      "regions": [
+        "N. America",
+        "S. America"
+      ],
+      "sourcePage": "https://www.harriscomputer.com/solutions"
+    },
+    {
+      "name": "MorCare",
+      "operatingGroup": "Harris Computer",
+      "website": "https://www.morcarellc.com/",
+      "domain": "morcarellc.com",
+      "industry": "Healthcare",
+      "regions": [
+        "N. America"
+      ],
+      "sourcePage": "https://www.harriscomputer.com/solutions"
+    },
+    {
+      "name": "Mquadr.at",
+      "operatingGroup": "Harris Computer",
+      "website": "https://www.mquadr.at/en/",
+      "domain": "mquadr.at",
+      "industry": "Utilities",
+      "regions": [
+        "N. America",
+        "S. America",
+        "Europe",
+        "Asia"
+      ],
+      "sourcePage": "https://www.harriscomputer.com/solutions"
+    },
+    {
+      "name": "NorthStar Utilities Solutions",
+      "operatingGroup": "Harris Computer",
+      "website": "https://www.northstarutilities.com/",
+      "domain": "northstarutilities.com",
+      "industry": "Utilities",
+      "regions": [
+        "N. America"
+      ],
+      "sourcePage": "https://www.harriscomputer.com/solutions"
+    },
+    {
+      "name": "Novum",
+      "operatingGroup": "Harris Computer",
+      "website": "https://harrisnovum.com/",
+      "domain": "harrisnovum.com",
+      "industry": "Healthcare",
+      "regions": [
+        "N. America"
+      ],
+      "sourcePage": "https://www.harriscomputer.com/solutions"
+    },
+    {
+      "name": "OBIX Perinatal Data System",
+      "operatingGroup": "Harris Computer",
+      "website": "https://www.obix.com/",
+      "domain": "obix.com",
+      "industry": "Healthcare",
+      "regions": [
+        "N. America",
+        "Asia",
+        "Africa"
+      ],
+      "sourcePage": "https://www.harriscomputer.com/solutions"
+    },
+    {
+      "name": "Onefile",
+      "operatingGroup": "Harris Computer",
+      "website": "https://onefile.co.uk/",
+      "domain": "onefile.co.uk",
+      "industry": "Public Sector",
+      "regions": [
+        "Europe",
+        "Asia",
+        "Africa"
+      ],
+      "sourcePage": "https://www.harriscomputer.com/solutions"
+    },
+    {
+      "name": "Partner Software",
+      "operatingGroup": "Harris Computer",
+      "website": "https://partnersoftware.com/",
+      "domain": "partnersoftware.com",
+      "industry": "Utilities",
+      "regions": [
+        "N. America"
+      ],
+      "sourcePage": "https://www.harriscomputer.com/solutions"
+    },
+    {
+      "name": "PG Solutions",
+      "operatingGroup": "Harris Computer",
+      "website": "https://www.pgsolutions.com/",
+      "domain": "pgsolutions.com",
+      "industry": "Public Sector",
+      "regions": [
+        "N. America"
+      ],
+      "sourcePage": "https://www.harriscomputer.com/solutions"
+    },
+    {
+      "name": "Picis",
+      "operatingGroup": "Harris Computer",
+      "website": "https://www.picis.com/en/",
+      "domain": "picis.com",
+      "industry": "Healthcare",
+      "regions": [
+        "N. America",
+        "Europe"
+      ],
+      "sourcePage": "https://www.harriscomputer.com/solutions"
+    },
+    {
+      "name": "PrismRBS",
+      "operatingGroup": "Harris Computer",
+      "website": "https://www.prismrbs.com/",
+      "domain": "prismrbs.com",
+      "industry": "Public Sector",
+      "regions": [
+        "N. America"
+      ],
+      "sourcePage": "https://www.harriscomputer.com/solutions"
+    },
+    {
+      "name": "PrognoCIS by bizmatics",
+      "operatingGroup": "Harris Computer",
+      "website": "https://prognocis.com/",
+      "domain": "prognocis.com",
+      "industry": "Healthcare",
+      "regions": [
+        "N. America",
+        "Asia"
+      ],
+      "sourcePage": "https://www.harriscomputer.com/solutions"
+    },
+    {
+      "name": "PulseCheck",
+      "operatingGroup": "Harris Computer",
+      "website": "https://pulsechecked.com/",
+      "domain": "pulsechecked.com",
+      "industry": "Healthcare",
+      "regions": [
+        "N. America"
+      ],
+      "sourcePage": "https://www.harriscomputer.com/solutions"
+    },
+    {
+      "name": "QuadraMed",
+      "operatingGroup": "Harris Computer",
+      "website": "https://www.quadramed.com/",
+      "domain": "quadramed.com",
+      "industry": "Healthcare",
+      "regions": [
+        "N. America"
+      ],
+      "sourcePage": "https://www.harriscomputer.com/solutions"
+    },
+    {
+      "name": "Questline Digital",
+      "operatingGroup": "Harris Computer",
+      "website": "https://www.questline.com/",
+      "domain": "questline.com",
+      "industry": "Utilities",
+      "regions": [
+        "N. America"
+      ],
+      "sourcePage": "https://www.harriscomputer.com/solutions"
+    },
+    {
+      "name": "Quicksilva",
+      "operatingGroup": "Harris Computer",
+      "website": "http://quicksilva.com/",
+      "domain": "quicksilva.com",
+      "industry": "Healthcare",
+      "regions": [
+        "N. America",
+        "Europe",
+        "Australia"
+      ],
+      "sourcePage": "https://www.harriscomputer.com/solutions"
+    },
+    {
+      "name": "QuoteBurst",
+      "operatingGroup": "Harris Computer",
+      "website": "https://www.quoteburst.com/",
+      "domain": "quoteburst.com",
+      "industry": "Insurance",
+      "regions": [
+        "N. America"
+      ],
+      "sourcePage": "https://www.harriscomputer.com/solutions"
+    },
+    {
+      "name": "Resolv Healthcare",
+      "operatingGroup": "Harris Computer",
+      "website": "https://www.resolvhealthcare.com/",
+      "domain": "resolvhealthcare.com",
+      "industry": "Healthcare",
+      "regions": [
+        "N. America",
+        "Europe",
+        "Australia"
+      ],
+      "sourcePage": "https://www.harriscomputer.com/solutions"
+    },
+    {
+      "name": "Rialtas",
+      "operatingGroup": "Harris Computer",
+      "website": "https://www.rialtas.co.uk/",
+      "domain": "rialtas.co.uk",
+      "industry": "Public Sector",
+      "regions": [
+        "Europe"
+      ],
+      "sourcePage": "https://www.harriscomputer.com/solutions"
+    },
+    {
+      "name": "ServiceLink",
+      "operatingGroup": "Harris Computer",
+      "website": "https://www.servicelinksoftware.com/",
+      "domain": "servicelinksoftware.com",
+      "industry": "Utilities",
+      "regions": [
+        "N. America",
+        "S. America"
+      ],
+      "sourcePage": "https://www.harriscomputer.com/solutions"
+    },
+    {
+      "name": "SilverBlaze",
+      "operatingGroup": "Harris Computer",
+      "website": "https://www.silverblaze.com/",
+      "domain": "silverblaze.com",
+      "industry": "Utilities",
+      "regions": [
+        "N. America"
+      ],
+      "sourcePage": "https://www.harriscomputer.com/solutions"
+    },
+    {
+      "name": "SirsiDynix",
+      "operatingGroup": "Harris Computer",
+      "website": "https://www.sirsidynix.com/",
+      "domain": "sirsidynix.com",
+      "industry": "Utilities",
+      "regions": [
+        "N. America",
+        "S. America",
+        "Europe",
+        "Asia",
+        "Africa",
+        "Australia"
+      ],
+      "sourcePage": "https://www.harriscomputer.com/solutions"
+    },
+    {
+      "name": "SIV",
+      "operatingGroup": "Harris Computer",
+      "website": "https://www.siv.de/de/",
+      "domain": "siv.de",
+      "industry": "Utilities",
+      "regions": [
+        "Europe"
+      ],
+      "sourcePage": "https://www.harriscomputer.com/solutions"
+    },
+    {
+      "name": "SmartCOP",
+      "operatingGroup": "Harris Computer",
+      "website": "https://www.smartcop.com/",
+      "domain": "smartcop.com",
+      "industry": "Public Sector",
+      "regions": [
+        "N. America"
+      ],
+      "sourcePage": "https://www.harriscomputer.com/solutions"
+    },
+    {
+      "name": "SmartWorks",
+      "operatingGroup": "Harris Computer",
+      "website": "https://harrissmartworks.com/",
+      "domain": "harrissmartworks.com",
+      "industry": "Utilities",
+      "regions": [
+        "N. America"
+      ],
+      "sourcePage": "https://www.harriscomputer.com/solutions"
+    },
+    {
+      "name": "SpecSoft",
+      "operatingGroup": "Harris Computer",
+      "website": "https://www.specsoftnet.com/",
+      "domain": "specsoftnet.com",
+      "industry": "Utilities",
+      "regions": [
+        "N. America",
+        "S. America",
+        "Europe",
+        "Asia",
+        "Australia"
+      ],
+      "sourcePage": "https://www.harriscomputer.com/solutions"
+    },
+    {
+      "name": "STC Heatlh",
+      "operatingGroup": "Harris Computer",
+      "website": "https://stchealth.com/",
+      "domain": "stchealth.com",
+      "industry": "Healthcare",
+      "regions": [
+        "N. America"
+      ],
+      "sourcePage": "https://www.harriscomputer.com/solutions"
+    },
+    {
+      "name": "Syscon Justice Systems",
+      "operatingGroup": "Harris Computer",
+      "website": "https://syscon.net/",
+      "domain": "syscon.net",
+      "industry": "Public Sector",
+      "regions": [
+        "N. America",
+        "Europe",
+        "Australia"
+      ],
+      "sourcePage": "https://www.harriscomputer.com/solutions"
+    },
+    {
+      "name": "System Innovators",
+      "operatingGroup": "Harris Computer",
+      "website": "https://www.systeminnovators.com/",
+      "domain": "systeminnovators.com",
+      "industry": "Public Sector",
+      "regions": [
+        "N. America"
+      ],
+      "sourcePage": "https://www.harriscomputer.com/solutions"
+    },
+    {
+      "name": "CORA Group",
+      "operatingGroup": "Jonas Software",
+      "website": "https://www.thecoragroup.com/",
+      "domain": "thecoragroup.com",
+      "industry": "",
+      "regions": [],
+      "sourcePage": "https://jonassoftware.com/our-companies"
+    },
+    {
+      "name": "Pyxis Software Group",
+      "operatingGroup": "Jonas Software",
+      "website": "https://www.pyxissoftware.com/",
+      "domain": "pyxissoftware.com",
+      "industry": "",
+      "regions": [],
+      "sourcePage": "https://jonassoftware.com/our-companies"
+    },
+    {
+      "name": "Vertus Group",
+      "operatingGroup": "Jonas Software",
+      "website": "https://www.thevertusgroup.com/",
+      "domain": "thevertusgroup.com",
+      "industry": "",
+      "regions": [],
+      "sourcePage": "https://jonassoftware.com/our-companies"
+    },
+    {
+      "name": "Vesta Software Group",
+      "operatingGroup": "Jonas Software",
+      "website": "https://www.vestasoftwaregroup.com/",
+      "domain": "vestasoftwaregroup.com",
+      "industry": "",
+      "regions": [],
+      "sourcePage": "https://jonassoftware.com/our-companies"
+    },
+    {
+      "name": "Advantage 360",
+      "operatingGroup": "Lumine Group",
+      "website": "https://www.luminegroup.com/our-companies/advantage-360/",
+      "domain": "luminegroup.com",
+      "industry": "Communications",
+      "regions": [],
+      "sourcePage": "https://www.luminegroup.com/our-companies/"
+    },
+    {
+      "name": "Aleyant",
+      "operatingGroup": "Lumine Group",
+      "website": "https://www.luminegroup.com/our-companies/aleyant/",
+      "domain": "luminegroup.com",
+      "industry": "Media",
+      "regions": [],
+      "sourcePage": "https://www.luminegroup.com/our-companies/"
+    },
+    {
+      "name": "Avance Metering",
+      "operatingGroup": "Lumine Group",
+      "website": "https://www.luminegroup.com/our-companies/avance-metering/",
+      "domain": "luminegroup.com",
+      "industry": "Communications",
+      "regions": [],
+      "sourcePage": "https://www.luminegroup.com/our-companies/"
+    },
+    {
+      "name": "Axyom.Core",
+      "operatingGroup": "Lumine Group",
+      "website": "https://www.luminegroup.com/our-companies/axyom-core/",
+      "domain": "luminegroup.com",
+      "industry": "Communications",
+      "regions": [],
+      "sourcePage": "https://www.luminegroup.com/our-companies/"
+    },
+    {
+      "name": "Collab",
+      "operatingGroup": "Lumine Group",
+      "website": "https://www.luminegroup.com/our-companies/collab/",
+      "domain": "luminegroup.com",
+      "industry": "Communications",
+      "regions": [],
+      "sourcePage": "https://www.luminegroup.com/our-companies/"
+    },
+    {
+      "name": "Datafusion Systems",
+      "operatingGroup": "Lumine Group",
+      "website": "https://www.luminegroup.com/our-companies/datafusion-systems/",
+      "domain": "luminegroup.com",
+      "industry": "Communications",
+      "regions": [],
+      "sourcePage": "https://www.luminegroup.com/our-companies/"
+    },
+    {
+      "name": "Flash",
+      "operatingGroup": "Lumine Group",
+      "website": "https://www.luminegroup.com/our-companies/flash-networks/",
+      "domain": "luminegroup.com",
+      "industry": "Communications",
+      "regions": [],
+      "sourcePage": "https://www.luminegroup.com/our-companies/"
+    },
+    {
+      "name": "Incognito Software Systems",
+      "operatingGroup": "Lumine Group",
+      "website": "https://www.luminegroup.com/our-companies/incognito-software-systems/",
+      "domain": "luminegroup.com",
+      "industry": "Communications",
+      "regions": [],
+      "sourcePage": "https://www.luminegroup.com/our-companies/"
+    },
+    {
+      "name": "Kansys Inc.",
+      "operatingGroup": "Lumine Group",
+      "website": "https://www.luminegroup.com/our-companies/kansys/",
+      "domain": "luminegroup.com",
+      "industry": "",
+      "regions": [],
+      "sourcePage": "https://www.luminegroup.com/our-companies/"
+    },
+    {
+      "name": "Lifecycle Software",
+      "operatingGroup": "Lumine Group",
+      "website": "https://www.luminegroup.com/our-companies/lifecycle-software/",
+      "domain": "luminegroup.com",
+      "industry": "Communications",
+      "regions": [],
+      "sourcePage": "https://www.luminegroup.com/our-companies/"
+    },
+    {
+      "name": "MACH",
+      "operatingGroup": "Lumine Group",
+      "website": "https://www.luminegroup.com/our-companies/mach/",
+      "domain": "luminegroup.com",
+      "industry": "Communications",
+      "regions": [],
+      "sourcePage": "https://www.luminegroup.com/our-companies/"
+    },
+    {
+      "name": "MDS Global",
+      "operatingGroup": "Lumine Group",
+      "website": "https://www.luminegroup.com/our-companies/mds-global/",
+      "domain": "luminegroup.com",
+      "industry": "Communications",
+      "regions": [],
+      "sourcePage": "https://www.luminegroup.com/our-companies/"
+    },
+    {
+      "name": "Motive",
+      "operatingGroup": "Lumine Group",
+      "website": "https://www.luminegroup.com/our-companies/motive/",
+      "domain": "luminegroup.com",
+      "industry": "Communications",
+      "regions": [],
+      "sourcePage": "https://www.luminegroup.com/our-companies/"
+    },
+    {
+      "name": "Netadmin Systems",
+      "operatingGroup": "Lumine Group",
+      "website": "https://www.luminegroup.com/our-companies/netadmin-systems/",
+      "domain": "luminegroup.com",
+      "industry": "Communications",
+      "regions": [],
+      "sourcePage": "https://www.luminegroup.com/our-companies/"
+    },
+    {
+      "name": "NetEngage",
+      "operatingGroup": "Lumine Group",
+      "website": "https://www.luminegroup.com/our-companies/netengage/",
+      "domain": "luminegroup.com",
+      "industry": "Communications",
+      "regions": [],
+      "sourcePage": "https://www.luminegroup.com/our-companies/"
+    },
+    {
+      "name": "Neural Technologies",
+      "operatingGroup": "Lumine Group",
+      "website": "https://www.luminegroup.com/our-companies/neural-technologies/",
+      "domain": "luminegroup.com",
+      "industry": "",
+      "regions": [],
+      "sourcePage": "https://www.luminegroup.com/our-companies/"
+    },
+    {
+      "name": "Openwave",
+      "operatingGroup": "Lumine Group",
+      "website": "https://www.luminegroup.com/our-companies/openwave/",
+      "domain": "luminegroup.com",
+      "industry": "Communications",
+      "regions": [],
+      "sourcePage": "https://www.luminegroup.com/our-companies/"
+    },
+    {
+      "name": "RazorFlow",
+      "operatingGroup": "Lumine Group",
+      "website": "https://www.luminegroup.com/our-companies/razorflow/",
+      "domain": "luminegroup.com",
+      "industry": "Communications",
+      "regions": [],
+      "sourcePage": "https://www.luminegroup.com/our-companies/"
+    },
+    {
+      "name": "SpatialNetworX",
+      "operatingGroup": "Lumine Group",
+      "website": "https://www.luminegroup.com/our-companies/spatialnetworx/",
+      "domain": "luminegroup.com",
+      "industry": "Communications",
+      "regions": [],
+      "sourcePage": "https://www.luminegroup.com/our-companies/"
+    },
+    {
+      "name": "Symbrio",
+      "operatingGroup": "Lumine Group",
+      "website": "https://www.luminegroup.com/our-companies/symbrio/",
+      "domain": "luminegroup.com",
+      "industry": "",
+      "regions": [],
+      "sourcePage": "https://www.luminegroup.com/our-companies/"
+    },
+    {
+      "name": "Synchronoss Technologies, Inc.",
+      "operatingGroup": "Lumine Group",
+      "website": "https://www.luminegroup.com/our-companies/synchronoss/",
+      "domain": "luminegroup.com",
+      "industry": "",
+      "regions": [],
+      "sourcePage": "https://www.luminegroup.com/our-companies/"
+    },
+    {
+      "name": "Tarantula",
+      "operatingGroup": "Lumine Group",
+      "website": "https://www.luminegroup.com/our-companies/tarantula/",
+      "domain": "luminegroup.com",
+      "industry": "Communications",
+      "regions": [],
+      "sourcePage": "https://www.luminegroup.com/our-companies/"
+    },
+    {
+      "name": "Telarix",
+      "operatingGroup": "Lumine Group",
+      "website": "https://www.luminegroup.com/our-companies/telarix/",
+      "domain": "luminegroup.com",
+      "industry": "Communications",
+      "regions": [],
+      "sourcePage": "https://www.luminegroup.com/our-companies/"
+    },
+    {
+      "name": "Telepin",
+      "operatingGroup": "Lumine Group",
+      "website": "https://www.luminegroup.com/our-companies/telepin/",
+      "domain": "luminegroup.com",
+      "industry": "Communications",
+      "regions": [],
+      "sourcePage": "https://www.luminegroup.com/our-companies/"
+    },
+    {
+      "name": "Titan.ium",
+      "operatingGroup": "Lumine Group",
+      "website": "https://www.luminegroup.com/our-companies/titanium/",
+      "domain": "luminegroup.com",
+      "industry": "Communications",
+      "regions": [],
+      "sourcePage": "https://www.luminegroup.com/our-companies/"
+    },
+    {
+      "name": "TOMIA",
+      "operatingGroup": "Lumine Group",
+      "website": "https://www.luminegroup.com/our-companies/tomia/",
+      "domain": "luminegroup.com",
+      "industry": "Communications",
+      "regions": [],
+      "sourcePage": "https://www.luminegroup.com/our-companies/"
+    },
+    {
+      "name": "TransMedia Dynamics",
+      "operatingGroup": "Lumine Group",
+      "website": "https://www.luminegroup.com/our-companies/transmedia-dynamics-tmd/",
+      "domain": "luminegroup.com",
+      "industry": "Media",
+      "regions": [],
+      "sourcePage": "https://www.luminegroup.com/our-companies/"
+    },
+    {
+      "name": "Ubersmith",
+      "operatingGroup": "Lumine Group",
+      "website": "https://www.luminegroup.com/our-companies/ubersmith/",
+      "domain": "luminegroup.com",
+      "industry": "Communications",
+      "regions": [],
+      "sourcePage": "https://www.luminegroup.com/our-companies/"
+    },
+    {
+      "name": "VAS-X",
+      "operatingGroup": "Lumine Group",
+      "website": "https://www.luminegroup.com/our-companies/vas-x/",
+      "domain": "luminegroup.com",
+      "industry": "Communications",
+      "regions": [],
+      "sourcePage": "https://www.luminegroup.com/our-companies/"
+    },
+    {
+      "name": "Velocix",
+      "operatingGroup": "Lumine Group",
+      "website": "https://www.luminegroup.com/our-companies/velocix/",
+      "domain": "luminegroup.com",
+      "industry": "Media",
+      "regions": [],
+      "sourcePage": "https://www.luminegroup.com/our-companies/"
+    },
+    {
+      "name": "Vidispine",
+      "operatingGroup": "Lumine Group",
+      "website": "https://www.luminegroup.com/our-companies/vidispine/",
+      "domain": "luminegroup.com",
+      "industry": "Media",
+      "regions": [],
+      "sourcePage": "https://www.luminegroup.com/our-companies/"
+    },
+    {
+      "name": "WDS-SICAP",
+      "operatingGroup": "Lumine Group",
+      "website": "https://www.luminegroup.com/our-companies/wds-sicap/",
+      "domain": "luminegroup.com",
+      "industry": "Communications",
+      "regions": [],
+      "sourcePage": "https://www.luminegroup.com/our-companies/"
+    },
+    {
+      "name": "WideOrbit",
+      "operatingGroup": "Lumine Group",
+      "website": "https://www.luminegroup.com/our-companies/wideorbit/",
+      "domain": "luminegroup.com",
+      "industry": "Media",
+      "regions": [],
+      "sourcePage": "https://www.luminegroup.com/our-companies/"
+    },
+    {
+      "name": "Wiztivi",
+      "operatingGroup": "Lumine Group",
+      "website": "https://www.luminegroup.com/our-companies/wiztivi/",
+      "domain": "luminegroup.com",
+      "industry": "Media",
+      "regions": [],
+      "sourcePage": "https://www.luminegroup.com/our-companies/"
+    },
+    {
+      "name": "AEP Ticketing Solutions",
+      "operatingGroup": "Modaxo",
+      "website": "https://modaxo.com/our-brands/aep-ticketing-solutions/index.html",
+      "domain": "modaxo.com",
+      "industry": "Transportation",
+      "regions": [],
+      "sourcePage": "https://modaxo.com/people-transportation-brands/index.html"
+    },
+    {
+      "name": "Aerivo",
+      "operatingGroup": "Modaxo",
+      "website": "https://modaxo.com/our-brands/aerivo/index.html",
+      "domain": "modaxo.com",
+      "industry": "Transportation",
+      "regions": [],
+      "sourcePage": "https://modaxo.com/people-transportation-brands/index.html"
+    },
+    {
+      "name": "Binary System",
+      "operatingGroup": "Modaxo",
+      "website": "https://modaxo.com/our-brands/binary-system/index.html",
+      "domain": "modaxo.com",
+      "industry": "Transportation",
+      "regions": [],
+      "sourcePage": "https://modaxo.com/people-transportation-brands/index.html"
+    },
+    {
+      "name": "Busology",
+      "operatingGroup": "Modaxo",
+      "website": "https://modaxo.com/our-brands/busology/index.html",
+      "domain": "modaxo.com",
+      "industry": "Transportation",
+      "regions": [],
+      "sourcePage": "https://modaxo.com/people-transportation-brands/index.html"
+    },
+    {
+      "name": "Cammax",
+      "operatingGroup": "Modaxo",
+      "website": "https://modaxo.com/our-brands/cammax/index.html",
+      "domain": "modaxo.com",
+      "industry": "Transportation",
+      "regions": [],
+      "sourcePage": "https://modaxo.com/people-transportation-brands/index.html"
+    },
+    {
+      "name": "Cittati",
+      "operatingGroup": "Modaxo",
+      "website": "https://modaxo.com/our-brands/cittati/index.html",
+      "domain": "modaxo.com",
+      "industry": "Transportation",
+      "regions": [],
+      "sourcePage": "https://modaxo.com/people-transportation-brands/index.html"
+    },
+    {
+      "name": "Corvanta",
+      "operatingGroup": "Modaxo",
+      "website": "https://modaxo.com/our-brands/corvanta/index.html",
+      "domain": "modaxo.com",
+      "industry": "Transportation",
+      "regions": [],
+      "sourcePage": "https://modaxo.com/people-transportation-brands/index.html"
+    },
+    {
+      "name": "ebblo",
+      "operatingGroup": "Modaxo",
+      "website": "https://modaxo.com/our-brands/ebblo/index.html",
+      "domain": "modaxo.com",
+      "industry": "Transportation",
+      "regions": [],
+      "sourcePage": "https://modaxo.com/people-transportation-brands/index.html"
+    },
+    {
+      "name": "Elovate",
+      "operatingGroup": "Modaxo",
+      "website": "https://modaxo.com/our-brands/elovate/index.html",
+      "domain": "modaxo.com",
+      "industry": "Transportation",
+      "regions": [],
+      "sourcePage": "https://modaxo.com/people-transportation-brands/index.html"
+    },
+    {
+      "name": "Empresa 1",
+      "operatingGroup": "Modaxo",
+      "website": "https://modaxo.com/our-brands/empresa-1/index.html",
+      "domain": "modaxo.com",
+      "industry": "Transportation",
+      "regions": [],
+      "sourcePage": "https://modaxo.com/people-transportation-brands/index.html"
+    },
+    {
+      "name": "Expretio",
+      "operatingGroup": "Modaxo",
+      "website": "https://modaxo.com/our-brands/expretio/index.html",
+      "domain": "modaxo.com",
+      "industry": "Transportation",
+      "regions": [],
+      "sourcePage": "https://modaxo.com/people-transportation-brands/index.html"
+    },
+    {
+      "name": "FARA",
+      "operatingGroup": "Modaxo",
+      "website": "https://modaxo.com/our-brands/fara/index.html",
+      "domain": "modaxo.com",
+      "industry": "Transportation",
+      "regions": [],
+      "sourcePage": "https://modaxo.com/people-transportation-brands/index.html"
+    },
+    {
+      "name": "Grampian Solutions",
+      "operatingGroup": "Modaxo",
+      "website": "https://modaxo.com/our-brands/grampian-solutions/index.html",
+      "domain": "modaxo.com",
+      "industry": "Transportation",
+      "regions": [],
+      "sourcePage": "https://modaxo.com/people-transportation-brands/index.html"
+    },
+    {
+      "name": "Imperial",
+      "operatingGroup": "Modaxo",
+      "website": "https://modaxo.com/our-brands/imperial/index.html",
+      "domain": "modaxo.com",
+      "industry": "Transportation",
+      "regions": [],
+      "sourcePage": "https://modaxo.com/people-transportation-brands/index.html"
+    },
+    {
+      "name": "Intelliscape",
+      "operatingGroup": "Modaxo",
+      "website": "https://modaxo.com/our-brands/intelliscape/index.html",
+      "domain": "modaxo.com",
+      "industry": "Transportation",
+      "regions": [],
+      "sourcePage": "https://modaxo.com/people-transportation-brands/index.html"
+    },
+    {
+      "name": "Momentm",
+      "operatingGroup": "Modaxo",
+      "website": "https://modaxo.com/our-brands/momentm/index.html",
+      "domain": "modaxo.com",
+      "industry": "Transportation",
+      "regions": [],
+      "sourcePage": "https://modaxo.com/people-transportation-brands/index.html"
+    },
+    {
+      "name": "Naviquate",
+      "operatingGroup": "Modaxo",
+      "website": "https://modaxo.com/our-brands/naviquate/index.html",
+      "domain": "modaxo.com",
+      "industry": "Transportation",
+      "regions": [],
+      "sourcePage": "https://modaxo.com/people-transportation-brands/index.html"
+    },
+    {
+      "name": "Nexfeld",
+      "operatingGroup": "Modaxo",
+      "website": "https://modaxo.com/our-brands/nexfeld/index.html",
+      "domain": "modaxo.com",
+      "industry": "Transportation",
+      "regions": [],
+      "sourcePage": "https://modaxo.com/people-transportation-brands/index.html"
+    },
+    {
+      "name": "Pcentra",
+      "operatingGroup": "Modaxo",
+      "website": "https://modaxo.com/our-brands/pcentra/index.html",
+      "domain": "modaxo.com",
+      "industry": "Transportation",
+      "regions": [],
+      "sourcePage": "https://modaxo.com/people-transportation-brands/index.html"
+    },
+    {
+      "name": "SharpStack",
+      "operatingGroup": "Modaxo",
+      "website": "https://modaxo.com/our-brands/sharpstack/index.html",
+      "domain": "modaxo.com",
+      "industry": "Transportation",
+      "regions": [],
+      "sourcePage": "https://modaxo.com/people-transportation-brands/index.html"
+    },
+    {
+      "name": "Signature Rail",
+      "operatingGroup": "Modaxo",
+      "website": "https://modaxo.com/our-brands/signature-rail/index.html",
+      "domain": "modaxo.com",
+      "industry": "Transportation",
+      "regions": [],
+      "sourcePage": "https://modaxo.com/people-transportation-brands/index.html"
+    },
+    {
+      "name": "SISCOG",
+      "operatingGroup": "Modaxo",
+      "website": "https://modaxo.com/our-brands/siscog/index.html",
+      "domain": "modaxo.com",
+      "industry": "Transportation",
+      "regions": [],
+      "sourcePage": "https://modaxo.com/people-transportation-brands/index.html"
+    },
+    {
+      "name": "SS Telemática",
+      "operatingGroup": "Modaxo",
+      "website": "https://modaxo.com/our-brands/ss-telematica/index.html",
+      "domain": "modaxo.com",
+      "industry": "Transportation",
+      "regions": [],
+      "sourcePage": "https://modaxo.com/people-transportation-brands/index.html"
+    },
+    {
+      "name": "Systemtechnik",
+      "operatingGroup": "Modaxo",
+      "website": "https://modaxo.com/our-brands/systemtechnik/index.html",
+      "domain": "modaxo.com",
+      "industry": "Transportation",
+      "regions": [],
+      "sourcePage": "https://modaxo.com/people-transportation-brands/index.html"
+    },
+    {
+      "name": "TADERA",
+      "operatingGroup": "Modaxo",
+      "website": "https://modaxo.com/our-brands/tadera/index.html",
+      "domain": "modaxo.com",
+      "industry": "Transportation",
+      "regions": [],
+      "sourcePage": "https://modaxo.com/people-transportation-brands/index.html"
+    },
+    {
+      "name": "Taranto Systems",
+      "operatingGroup": "Modaxo",
+      "website": "https://modaxo.com/our-brands/taranto-systems/index.html",
+      "domain": "modaxo.com",
+      "industry": "Transportation",
+      "regions": [],
+      "sourcePage": "https://modaxo.com/people-transportation-brands/index.html"
+    },
+    {
+      "name": "TransLoc",
+      "operatingGroup": "Modaxo",
+      "website": "https://modaxo.com/our-brands/transloc/index.html",
+      "domain": "modaxo.com",
+      "industry": "Transportation",
+      "regions": [],
+      "sourcePage": "https://modaxo.com/people-transportation-brands/index.html"
+    },
+    {
+      "name": "TransTrack",
+      "operatingGroup": "Modaxo",
+      "website": "https://modaxo.com/our-brands/transtrack/index.html",
+      "domain": "modaxo.com",
+      "industry": "Transportation",
+      "regions": [],
+      "sourcePage": "https://modaxo.com/people-transportation-brands/index.html"
+    },
+    {
+      "name": "Trapeze Group",
+      "operatingGroup": "Modaxo",
+      "website": "https://modaxo.com/our-brands/trapeze-group/index.html",
+      "domain": "modaxo.com",
+      "industry": "Transportation",
+      "regions": [],
+      "sourcePage": "https://modaxo.com/people-transportation-brands/index.html"
+    },
+    {
+      "name": "Trellint",
+      "operatingGroup": "Modaxo",
+      "website": "https://modaxo.com/our-brands/trellint/index.html",
+      "domain": "modaxo.com",
+      "industry": "Transportation",
+      "regions": [],
+      "sourcePage": "https://modaxo.com/people-transportation-brands/index.html"
+    },
+    {
+      "name": "TripSpark",
+      "operatingGroup": "Modaxo",
+      "website": "https://modaxo.com/our-brands/tripspark/index.html",
+      "domain": "modaxo.com",
+      "industry": "Transportation",
+      "regions": [],
+      "sourcePage": "https://modaxo.com/people-transportation-brands/index.html"
+    },
+    {
+      "name": "Vontas",
+      "operatingGroup": "Modaxo",
+      "website": "https://modaxo.com/our-brands/vontas/index.html",
+      "domain": "modaxo.com",
+      "industry": "Transportation",
+      "regions": [],
+      "sourcePage": "https://modaxo.com/people-transportation-brands/index.html"
+    },
+    {
+      "name": "Voyagerr",
+      "operatingGroup": "Modaxo",
+      "website": "https://modaxo.com/our-brands/voyagerr/index.html",
+      "domain": "modaxo.com",
+      "industry": "Transportation",
+      "regions": [],
+      "sourcePage": "https://modaxo.com/people-transportation-brands/index.html"
+    },
+    {
+      "name": "Zelra",
+      "operatingGroup": "Modaxo",
+      "website": "https://modaxo.com/our-brands/zelra/index.html",
+      "domain": "modaxo.com",
+      "industry": "Transportation",
+      "regions": [],
+      "sourcePage": "https://modaxo.com/people-transportation-brands/index.html"
+    },
+    {
+      "name": "Auto-IT",
+      "operatingGroup": "Perseus Group",
+      "website": "https://csiperseus.com/portfolio/",
+      "domain": "csiperseus.com",
+      "industry": "",
+      "regions": [],
+      "sourcePage": "https://csiperseus.com/portfolio/"
+    },
+    {
+      "name": "c-Systems",
+      "operatingGroup": "Perseus Group",
+      "website": "https://www.constellationhb.com/buildtopia/",
+      "domain": "constellationhb.com",
+      "industry": "",
+      "regions": [],
+      "sourcePage": "https://csiperseus.com/portfolio/"
+    },
+    {
+      "name": "Campana",
+      "operatingGroup": "Perseus Group",
+      "website": "https://campana.com/",
+      "domain": "campana.com",
+      "industry": "Healthcare",
+      "regions": [],
+      "sourcePage": "https://csiperseus.com/portfolio/"
+    },
+    {
+      "name": "Clinical Computing",
+      "operatingGroup": "Perseus Group",
+      "website": "https://chartersoftware.com/",
+      "domain": "chartersoftware.com",
+      "industry": "",
+      "regions": [],
+      "sourcePage": "https://csiperseus.com/portfolio/"
+    },
+    {
+      "name": "Constellation Automotive Software",
+      "operatingGroup": "Perseus Group",
+      "website": "https://www.constellationhb.com/products/homeowner-central/",
+      "domain": "constellationhb.com",
+      "industry": "",
+      "regions": [],
+      "sourcePage": "https://csiperseus.com/portfolio/"
+    },
+    {
+      "name": "DIS",
+      "operatingGroup": "Perseus Group",
+      "website": "https://www.constellationhb.com/",
+      "domain": "constellationhb.com",
+      "industry": "",
+      "regions": [],
+      "sourcePage": "https://csiperseus.com/portfolio/"
+    },
+    {
+      "name": "GoldCare",
+      "operatingGroup": "Perseus Group",
+      "website": "https://www.ediwise.com/",
+      "domain": "ediwise.com",
+      "industry": "",
+      "regions": [],
+      "sourcePage": "https://csiperseus.com/portfolio/"
+    },
+    {
+      "name": "IDEAL",
+      "operatingGroup": "Perseus Group",
+      "website": "https://www.ibcos.co.uk/",
+      "domain": "ibcos.co.uk",
+      "industry": "",
+      "regions": [],
+      "sourcePage": "https://csiperseus.com/portfolio/"
+    },
+    {
+      "name": "Infian",
+      "operatingGroup": "Perseus Group",
+      "website": "https://www.ids-astra.com/",
+      "domain": "ids-astra.com",
+      "industry": "",
+      "regions": [],
+      "sourcePage": "https://csiperseus.com/portfolio/"
+    },
+    {
+      "name": "Magstar",
+      "operatingGroup": "Perseus Group",
+      "website": "https://www.constellationhb.com/landdev/",
+      "domain": "constellationhb.com",
+      "industry": "Real Estate",
+      "regions": [],
+      "sourcePage": "https://csiperseus.com/portfolio/"
+    },
+    {
+      "name": "Matrix",
+      "operatingGroup": "Perseus Group",
+      "website": "https://www.majiq.com/",
+      "domain": "majiq.com",
+      "industry": "",
+      "regions": [],
+      "sourcePage": "https://csiperseus.com/portfolio/"
+    },
+    {
+      "name": "MIQS",
+      "operatingGroup": "Perseus Group",
+      "website": "https://www.constellationkidney.com/about/",
+      "domain": "constellationkidney.com",
+      "industry": "Healthcare",
+      "regions": [],
+      "sourcePage": "https://csiperseus.com/portfolio/"
+    },
+    {
+      "name": "NEWSTAR",
+      "operatingGroup": "Perseus Group",
+      "website": "https://www.mopssys.com/",
+      "domain": "mopssys.com",
+      "industry": "",
+      "regions": [],
+      "sourcePage": "https://csiperseus.com/portfolio/"
+    },
+    {
+      "name": "POMS",
+      "operatingGroup": "Perseus Group",
+      "website": "https://optiviqinc.com/",
+      "domain": "optiviqinc.com",
+      "industry": "",
+      "regions": [],
+      "sourcePage": "https://csiperseus.com/portfolio/"
+    },
+    {
+      "name": "R.O. Writer",
+      "operatingGroup": "Perseus Group",
+      "website": "https://www.constellationkidney.com/about/",
+      "domain": "constellationkidney.com",
+      "industry": "Healthcare",
+      "regions": [],
+      "sourcePage": "https://csiperseus.com/portfolio/"
+    },
+    {
+      "name": "Sales1440",
+      "operatingGroup": "Perseus Group",
+      "website": "https://www.constellationkidney.com/about/",
+      "domain": "constellationkidney.com",
+      "industry": "Healthcare",
+      "regions": [],
+      "sourcePage": "https://csiperseus.com/portfolio/"
+    },
+    {
+      "name": "Woodland, O’Brien & Scott",
+      "operatingGroup": "Perseus Group",
+      "website": "https://www.winklevoss.com/",
+      "domain": "winklevoss.com",
+      "industry": "",
+      "regions": [],
+      "sourcePage": "https://csiperseus.com/portfolio/"
+    },
+    {
+      "name": "Topicus",
+      "operatingGroup": "Topicus",
+      "website": "https://topicus.nl/",
+      "domain": "topicus.nl",
+      "industry": "",
+      "regions": [],
+      "sourcePage": "https://topicus.com/our-companies"
+    },
+    {
+      "name": "Total Specific Solutions",
+      "operatingGroup": "Topicus",
+      "website": "https://totalspecificsolutions.com/",
+      "domain": "totalspecificsolutions.com",
+      "industry": "",
+      "regions": [],
+      "sourcePage": "https://topicus.com/our-companies"
+    },
+    {
+      "name": "Compliance",
+      "operatingGroup": "Vela Software",
+      "website": "https://velasoftwaregroup.com/compliance/",
+      "domain": "velasoftwaregroup.com",
+      "industry": "",
+      "regions": [],
+      "sourcePage": "https://velasoftwaregroup.com/portfolio/"
+    },
+    {
+      "name": "Connect",
+      "operatingGroup": "Vela Software",
+      "website": "https://velasoftwaregroup.com/connect/",
+      "domain": "velasoftwaregroup.com",
+      "industry": "",
+      "regions": [],
+      "sourcePage": "https://velasoftwaregroup.com/portfolio/"
+    },
+    {
+      "name": "Jobs",
+      "operatingGroup": "Vela Software",
+      "website": "https://velasoftwaregroup.com/jobs/",
+      "domain": "velasoftwaregroup.com",
+      "industry": "",
+      "regions": [],
+      "sourcePage": "https://velasoftwaregroup.com/portfolio/"
+    },
+    {
+      "name": "Scroll Up",
+      "operatingGroup": "Vela Software",
+      "website": "https://velasoftwaregroup.com/portfolio/",
+      "domain": "velasoftwaregroup.com",
+      "industry": "",
+      "regions": [],
+      "sourcePage": "https://velasoftwaregroup.com/portfolio/"
+    },
+    {
+      "name": "Skip to content",
+      "operatingGroup": "Vela Software",
+      "website": "https://velasoftwaregroup.com/portfolio/",
+      "domain": "velasoftwaregroup.com",
+      "industry": "Media",
+      "regions": [],
+      "sourcePage": "https://velasoftwaregroup.com/portfolio/"
+    },
+    {
+      "name": "Testimonials",
+      "operatingGroup": "Vela Software",
+      "website": "https://velasoftwaregroup.com/testimonials/",
+      "domain": "velasoftwaregroup.com",
+      "industry": "",
+      "regions": [],
+      "sourcePage": "https://velasoftwaregroup.com/portfolio/"
+    },
+    {
+      "name": "Vela Software Group",
+      "operatingGroup": "Vela Software",
+      "website": "https://velasoftwaregroup.com/portfolio/",
+      "domain": "velasoftwaregroup.com",
+      "industry": "Media",
+      "regions": [],
+      "sourcePage": "https://velasoftwaregroup.com/portfolio/"
+    },
+    {
+      "name": "Alpine Testing Solutions",
+      "operatingGroup": "Volaris Group",
+      "website": "https://www.automate.co.za/",
+      "domain": "automate.co.za",
+      "industry": "",
+      "regions": [],
+      "sourcePage": "https://www.volarisgroup.com/portfolio/"
+    },
+    {
+      "name": "AskCody",
+      "operatingGroup": "Volaris Group",
+      "website": "https://www.volarisgroup.com/press-room/alpine-testing-solutions-inc-acquired-by-volaris-group/",
+      "domain": "volarisgroup.com",
+      "industry": "",
+      "regions": [],
+      "sourcePage": "https://www.volarisgroup.com/portfolio/"
+    },
+    {
+      "name": "BIG Consulting",
+      "operatingGroup": "Volaris Group",
+      "website": "https://www.symplicity.com/",
+      "domain": "symplicity.com",
+      "industry": "",
+      "regions": [],
+      "sourcePage": "https://www.volarisgroup.com/portfolio/"
+    },
+    {
+      "name": "Bit Soft",
+      "operatingGroup": "Volaris Group",
+      "website": "https://www.volarisgroup.com/volaris-group-case-studies/selling-for-growth-not-an-exit-why-nydus-chose-volaris-for-its-next-chapter/",
+      "domain": "volarisgroup.com",
+      "industry": "",
+      "regions": [],
+      "sourcePage": "https://www.volarisgroup.com/portfolio/"
+    },
+    {
+      "name": "Cultura_logo",
+      "operatingGroup": "Volaris Group",
+      "website": "https://www.luminegroup.com/",
+      "domain": "luminegroup.com",
+      "industry": "Communications",
+      "regions": [],
+      "sourcePage": "https://www.volarisgroup.com/portfolio/"
+    },
+    {
+      "name": "Let’s Connect",
+      "operatingGroup": "Volaris Group",
+      "website": "",
+      "domain": "",
+      "industry": "",
+      "regions": [],
+      "sourcePage": "https://www.volarisgroup.com/portfolio/"
+    },
+    {
+      "name": "Maze Feedback AS",
+      "operatingGroup": "Volaris Group",
+      "website": "https://www.volarisgroup.com/press-room/volaris-group-acquires-askcody-expanding-portfolio-in-workplace-and-meeting-management-solutions/",
+      "domain": "volarisgroup.com",
+      "industry": "",
+      "regions": [],
+      "sourcePage": "https://www.volarisgroup.com/portfolio/"
+    },
+    {
+      "name": "Modaxo_Logo",
+      "operatingGroup": "Volaris Group",
+      "website": "https://www.volarisgroup.com/press-room/bit-soft-joins-volaris-group-strengthening-foodservice-and-hospitality-portfolio/",
+      "domain": "volarisgroup.com",
+      "industry": "",
+      "regions": [],
+      "sourcePage": "https://www.volarisgroup.com/portfolio/"
+    },
+    {
+      "name": "Nydus Systems Informatica",
+      "operatingGroup": "Volaris Group",
+      "website": "https://www.volarisgroup.com/press-room/volaris-group-acquires-surveypal-oy/",
+      "domain": "volarisgroup.com",
+      "industry": "",
+      "regions": [],
+      "sourcePage": "https://www.volarisgroup.com/portfolio/"
+    },
+    {
+      "name": "Omegro_Logo",
+      "operatingGroup": "Volaris Group",
+      "website": "https://www.vencora.com/",
+      "domain": "vencora.com",
+      "industry": "Insurance",
+      "regions": [],
+      "sourcePage": "https://www.volarisgroup.com/portfolio/"
+    },
+    {
+      "name": "SUBSCRIBE TO OUR NEWSLETTER",
+      "operatingGroup": "Volaris Group",
+      "website": "",
+      "domain": "",
+      "industry": "",
+      "regions": [],
+      "sourcePage": "https://www.volarisgroup.com/portfolio/"
+    },
+    {
+      "name": "Surveypal Oy",
+      "operatingGroup": "Volaris Group",
+      "website": "https://www.volarisgroup.com/press-room/maze-feedback-as-acquired-by-volaris-group/",
+      "domain": "volarisgroup.com",
+      "industry": "",
+      "regions": [],
+      "sourcePage": "https://www.volarisgroup.com/portfolio/"
+    },
+    {
+      "name": "Volaris Group",
+      "operatingGroup": "Volaris Group",
+      "website": "https://www.volarisgroup.com/portfolio/",
+      "domain": "volarisgroup.com",
+      "industry": "",
+      "regions": [],
+      "sourcePage": "https://www.volarisgroup.com/portfolio/"
+    },
+    {
+      "name": "wpml-ls-flag",
+      "operatingGroup": "Volaris Group",
+      "website": "https://www.volarisgroup.com/da/portfolio/",
+      "domain": "volarisgroup.com",
+      "industry": "",
+      "regions": [],
+      "sourcePage": "https://www.volarisgroup.com/portfolio/"
+    }
+  ]
+}

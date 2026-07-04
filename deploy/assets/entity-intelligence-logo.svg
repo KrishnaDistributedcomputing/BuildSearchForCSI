@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">Entity Researcher logo</title>
+  <desc id="desc">A blue and violet E mark with a connected data network.</desc>
+  <defs>
+    <linearGradient id="markGradient" x1="48" y1="36" x2="320" y2="474" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0666f5" />
+      <stop offset=".48" stop-color="#283bd8" />
+      <stop offset="1" stop-color="#7a18c8" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="44" fill="#fff" />
+  <g fill="url(#markGradient)">
+    <path d="M43 101c0-37 30-67 67-67h210c13 0 20 15 13 26l-43 60c-9 13-24 20-39 20H145c-18 0-32 14-32 32v63H86c-18 0-33 7-43 19V101Z" />
+    <path d="M43 258c12-15 31-24 53-24h169c13 0 20 15 13 26l-42 59c-9 13-24 20-39 20h-84v46c0 18 14 32 32 32h149c13 0 20 15 13 26l-43 60c-9 13-24 20-39 20H110c-37 0-67-30-67-67V258Z" />
+  </g>
+  <g fill="none" stroke="#2445dd" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M335 72 373 91 397 130 374 169 330 154 313 113Z" />
+    <path d="M330 154 306 207 341 247 391 231 426 259 416 313" />
+    <path d="M374 169 426 180 454 224 426 259" />
+    <path d="M397 130 434 94 471 123 454 224" />
+    <path d="M341 247 307 293 333 338 387 330 416 313" />
+    <path d="M333 338 291 383 323 432 375 422 387 330" />
+    <path d="M291 383 253 354 266 311" />
+    <path d="M375 422 417 461" />
+    <path d="M323 432 281 460" />
+    <path d="M281 460 244 435" />
+    <path d="M266 311 306 207" />
+  </g>
+  <g fill="#273bd7">
+    <circle cx="335" cy="72" r="16" />
+    <circle cx="373" cy="91" r="16" />
+    <circle cx="397" cy="130" r="16" />
+    <circle cx="434" cy="94" r="16" />
+    <circle cx="471" cy="123" r="16" />
+    <circle cx="454" cy="224" r="16" />
+    <circle cx="426" cy="180" r="16" />
+    <circle cx="426" cy="259" r="16" />
+    <circle cx="416" cy="313" r="16" />
+    <circle cx="387" cy="330" r="16" />
+    <circle cx="417" cy="461" r="16" />
+    <circle cx="375" cy="422" r="16" />
+    <circle cx="323" cy="432" r="16" />
+    <circle cx="281" cy="460" r="16" />
+    <circle cx="244" cy="435" r="16" />
+    <circle cx="291" cy="383" r="16" />
+    <circle cx="333" cy="338" r="16" />
+    <circle cx="266" cy="311" r="16" />
+    <circle cx="307" cy="293" r="16" />
+    <circle cx="341" cy="247" r="16" />
+    <circle cx="306" cy="207" r="16" />
+    <circle cx="330" cy="154" r="16" />
+    <circle cx="313" cy="113" r="16" />
+  </g>
+</svg>

@@ -1,0 +1,8 @@
+{
+  "resourceGroup": "rg-csi-extractor-ca",
+  "location": "canadacentral",
+  "app": "csi-proxy-ca-18145",
+  "plan": "asp-csi-ca-18145",
+  "webStorage": "csiwebca18145",
+  "search": "srch-csi-ca-18145"
+}

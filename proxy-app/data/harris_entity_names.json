@@ -1,0 +1,979 @@
+{
+  "generatedAt": "2026-06-28T03:38:19.327Z",
+  "source": [
+    "https://www.harriscomputer.com/",
+    "https://www.harriscomputer.com/solutions"
+  ],
+  "note": "The Harris homepage links to /solutions for the business-unit directory; names below are deduped from that linked directory.",
+  "count": 99,
+  "duplicateNameCount": 0,
+  "duplicates": [],
+  "entities": [
+    {
+      "name": "2Team",
+      "website": "https://www.twoteam.co.il/en/en-about",
+      "domain": "twoteam.co.il",
+      "industry": "Insurance",
+      "regions": [
+        "Europe"
+      ]
+    },
+    {
+      "name": "Abilis Solutions",
+      "website": "https://www.abilis-solutions.com/en/",
+      "domain": "abilis-solutions.com",
+      "industry": "Public Sector",
+      "regions": [
+        "N. America",
+        "Australia"
+      ]
+    },
+    {
+      "name": "Acceo",
+      "website": "https://acceo.com/en/",
+      "domain": "acceo.com",
+      "industry": "Public Sector",
+      "regions": [
+        "N. America"
+      ]
+    },
+    {
+      "name": "ACCEO Retail",
+      "website": "https://www.acceo.com/en/our-solutions/retail/",
+      "domain": "acceo.com",
+      "industry": "Private Sector",
+      "regions": [
+        "N. America",
+        "Australia"
+      ]
+    },
+    {
+      "name": "ACCEO SMB Solutions",
+      "website": "https://www.acceo.com/en/",
+      "domain": "acceo.com",
+      "industry": "Private Sector",
+      "regions": [
+        "N. America"
+      ]
+    },
+    {
+      "name": "ADL Data Systems",
+      "website": "https://www.adldata.org/",
+      "domain": "adldata.org",
+      "industry": "Healthcare",
+      "regions": [
+        "N. America"
+      ]
+    },
+    {
+      "name": "Advanced Utility Systems",
+      "website": "http://www.advancedutility.com/",
+      "domain": "advancedutility.com",
+      "industry": "Utilities",
+      "regions": [
+        "N. America"
+      ]
+    },
+    {
+      "name": "Agency Software",
+      "website": "https://www.agencysoftware.com/",
+      "domain": "agencysoftware.com",
+      "industry": "Insurance",
+      "regions": [
+        "N. America"
+      ]
+    },
+    {
+      "name": "AGO",
+      "website": "http://www.agois.com/",
+      "domain": "agois.com",
+      "industry": "Insurance",
+      "regions": [
+        "N. America"
+      ]
+    },
+    {
+      "name": "Altera",
+      "website": "https://www.alterahealth.com/",
+      "domain": "alterahealth.com",
+      "industry": "Healthcare",
+      "regions": [
+        "N. America",
+        "Europe",
+        "Africa",
+        "Australia"
+      ]
+    },
+    {
+      "name": "Amazing Charts",
+      "website": "https://amazingcharts.com/",
+      "domain": "amazingcharts.com",
+      "industry": "Healthcare",
+      "regions": [
+        "N. America"
+      ]
+    },
+    {
+      "name": "Apex42",
+      "website": "https://www.apex42group.com/",
+      "domain": "apex42group.com",
+      "industry": "Private Sector",
+      "regions": [
+        "N. America"
+      ]
+    },
+    {
+      "name": "AQS",
+      "website": "https://aqs-llc.net/",
+      "domain": "aqs-llc.net",
+      "industry": "Insurance",
+      "regions": [
+        "N. America"
+      ]
+    },
+    {
+      "name": "Aumentum Technologies",
+      "website": "https://www.aumentumtech.com/",
+      "domain": "aumentumtech.com",
+      "industry": "Public Sector",
+      "regions": [
+        "N. America",
+        "Asia",
+        "Africa"
+      ]
+    },
+    {
+      "name": "BobCAD-CAM",
+      "website": "https://bobcad.com/",
+      "domain": "bobcad.com",
+      "industry": "Private Sector",
+      "regions": [
+        "N. America",
+        "S. America",
+        "Europe",
+        "Asia"
+      ]
+    },
+    {
+      "name": "Caliber Public Safety",
+      "website": "https://caliberpublicsafety.com/",
+      "domain": "caliberpublicsafety.com",
+      "industry": "Public Sector",
+      "regions": [
+        "N. America"
+      ]
+    },
+    {
+      "name": "Capitol Appraisal Group",
+      "website": "https://cagi.com/",
+      "domain": "cagi.com",
+      "industry": "Public Sector",
+      "regions": [
+        "N. America"
+      ]
+    },
+    {
+      "name": "Cayenta",
+      "website": "https://www.cayenta.com/",
+      "domain": "cayenta.com",
+      "industry": "Utilities",
+      "regions": [
+        "N. America"
+      ]
+    },
+    {
+      "name": "CITSL",
+      "website": "https://www.citsl.net/",
+      "domain": "citsl.net",
+      "industry": "Public Sector",
+      "regions": [
+        "Europe"
+      ]
+    },
+    {
+      "name": "CityView",
+      "website": "https://www.municipalsoftware.com/",
+      "domain": "municipalsoftware.com",
+      "industry": "Public Sector",
+      "regions": [
+        "N. America"
+      ]
+    },
+    {
+      "name": "COATS",
+      "website": "https://www.coatssql.com/",
+      "domain": "coatssql.com",
+      "industry": "Utilities",
+      "regions": [
+        "N. America"
+      ]
+    },
+    {
+      "name": "Cognera",
+      "website": "https://www.cognera.com/",
+      "domain": "cognera.com",
+      "industry": "Utilities",
+      "regions": [
+        "N. America",
+        "Europe"
+      ]
+    },
+    {
+      "name": "Cogsdale",
+      "website": "https://www.cogsdale.com/",
+      "domain": "cogsdale.com",
+      "industry": "Utilities",
+      "regions": [
+        "N. America",
+        "S. America",
+        "Africa"
+      ]
+    },
+    {
+      "name": "Collain Healthcare",
+      "website": "https://collain.com/",
+      "domain": "collain.com",
+      "industry": "Healthcare",
+      "regions": [
+        "N. America"
+      ]
+    },
+    {
+      "name": "Connecture",
+      "website": "https://www.connecture.com/",
+      "domain": "connecture.com",
+      "industry": "Insurance",
+      "regions": [
+        "N. America"
+      ]
+    },
+    {
+      "name": "Copernic",
+      "website": "https://copernic.com/en/",
+      "domain": "copernic.com",
+      "industry": "Public Sector",
+      "regions": [
+        "N. America",
+        "Europe",
+        "Asia",
+        "Australia"
+      ]
+    },
+    {
+      "name": "Creditron",
+      "website": "https://www.creditron.com/",
+      "domain": "creditron.com",
+      "industry": "Private Sector",
+      "regions": [
+        "N. America"
+      ]
+    },
+    {
+      "name": "Dakis",
+      "website": "https://dakis.com/",
+      "domain": "dakis.com",
+      "industry": "Private Sector",
+      "regions": [
+        "N. America",
+        "Europe",
+        "Asia",
+        "Australia"
+      ]
+    },
+    {
+      "name": "DataVoice International",
+      "website": "https://www.datavoiceint.com/",
+      "domain": "datavoiceint.com",
+      "industry": "Utilities",
+      "regions": [
+        "N. America"
+      ]
+    },
+    {
+      "name": "DynaTouch",
+      "website": "https://www.dynatouch.com/",
+      "domain": "dynatouch.com",
+      "industry": "Public Sector",
+      "regions": [
+        "N. America"
+      ]
+    },
+    {
+      "name": "Eagle Advantage Solutions",
+      "website": "https://www.eagleadvantage.com/",
+      "domain": "eagleadvantage.com",
+      "industry": "Public Sector",
+      "regions": [
+        "N. America"
+      ]
+    },
+    {
+      "name": "Excelergy",
+      "website": "http://www.excelergy.com/",
+      "domain": "excelergy.com",
+      "industry": "Utilities",
+      "regions": [
+        "N. America"
+      ]
+    },
+    {
+      "name": "Executive Information Services",
+      "website": "http://www.goeis.net/",
+      "domain": "goeis.net",
+      "industry": "Public Sector",
+      "regions": [
+        "N. America"
+      ]
+    },
+    {
+      "name": "Force Information Systems",
+      "website": "https://www.force-uk.com/",
+      "domain": "force-uk.com",
+      "industry": "Public Sector",
+      "regions": [
+        "Europe"
+      ]
+    },
+    {
+      "name": "GEMMS",
+      "website": "https://gemmsone.com/",
+      "domain": "gemmsone.com",
+      "industry": "Healthcare",
+      "regions": [
+        "N. America"
+      ]
+    },
+    {
+      "name": "Genial Genetics",
+      "website": "https://www.genialcompliance.com/",
+      "domain": "genialcompliance.com",
+      "industry": "Healthcare",
+      "regions": [
+        "N. America",
+        "Europe",
+        "Asia",
+        "Africa",
+        "Australia"
+      ]
+    },
+    {
+      "name": "Global Public Safety",
+      "website": "https://globalsoftwarecorp.com/",
+      "domain": "globalsoftwarecorp.com",
+      "industry": "Public Sector",
+      "regions": [
+        "N. America"
+      ]
+    },
+    {
+      "name": "GlobalMeet",
+      "website": "https://www.globalmeet.com/",
+      "domain": "globalmeet.com",
+      "industry": "Utilities",
+      "regions": [
+        "N. America",
+        "Europe",
+        "Asia",
+        "Africa",
+        "Australia"
+      ]
+    },
+    {
+      "name": "Globys",
+      "website": "https://www.globys.com/",
+      "domain": "globys.com",
+      "industry": "Utilities",
+      "regions": [
+        "N. America",
+        "Europe",
+        "Asia",
+        "Australia"
+      ]
+    },
+    {
+      "name": "Gtechna",
+      "website": "https://www.gtechna.com/",
+      "domain": "gtechna.com",
+      "industry": "Public Sector",
+      "regions": [
+        "N. America",
+        "Asia"
+      ]
+    },
+    {
+      "name": "Harris Affinity",
+      "website": "https://www.harrisaffinity.com/en/",
+      "domain": "harrisaffinity.com",
+      "industry": "Healthcare",
+      "regions": [
+        "N. America"
+      ]
+    },
+    {
+      "name": "Harris Benchmark",
+      "website": "https://www.benchmarksystems.com/",
+      "domain": "benchmarksystems.com",
+      "industry": "Healthcare",
+      "regions": [
+        "N. America"
+      ]
+    },
+    {
+      "name": "Harris CareTracker",
+      "website": "https://harriscaretracker.com/",
+      "domain": "harriscaretracker.com",
+      "industry": "Healthcare",
+      "regions": [
+        "N. America"
+      ]
+    },
+    {
+      "name": "Harris Corrections",
+      "website": "https://harriscorrections.com/",
+      "domain": "harriscorrections.com",
+      "industry": "Public Sector",
+      "regions": [
+        "N. America"
+      ]
+    },
+    {
+      "name": "Harris Enterprise Resource Planning",
+      "website": "https://www.harriserp.com/",
+      "domain": "harriserp.com",
+      "industry": "Public Sector",
+      "regions": [
+        "N. America"
+      ]
+    },
+    {
+      "name": "Harris Govern",
+      "website": "https://www.harrisgovern.com/",
+      "domain": "harrisgovern.com",
+      "industry": "Public Sector",
+      "regions": [
+        "N. America"
+      ]
+    },
+    {
+      "name": "Harris Healthcare",
+      "website": "https://www.harrishealthcare.com/",
+      "domain": "harrishealthcare.com",
+      "industry": "Healthcare",
+      "regions": [
+        "N. America",
+        "Europe",
+        "Asia"
+      ]
+    },
+    {
+      "name": "Harris Local Government",
+      "website": "https://www.harrislocalgov.com/",
+      "domain": "harrislocalgov.com",
+      "industry": "Public Sector",
+      "regions": [
+        "N. America"
+      ]
+    },
+    {
+      "name": "Harris OnPoint",
+      "website": "https://harrisonpointsolutions.com/",
+      "domain": "harrisonpointsolutions.com",
+      "industry": "Healthcare",
+      "regions": [
+        "N. America"
+      ]
+    },
+    {
+      "name": "Harris Recording Solutions",
+      "website": "http://www.harrisrecordingsolutions.com/",
+      "domain": "harrisrecordingsolutions.com",
+      "industry": "Public Sector",
+      "regions": [
+        "N. America"
+      ]
+    },
+    {
+      "name": "Harris School Solutions",
+      "website": "https://harrisschoolsolutions.com/",
+      "domain": "harrisschoolsolutions.com",
+      "industry": "Public Sector",
+      "regions": [
+        "N. America"
+      ]
+    },
+    {
+      "name": "Harris Utility Consumer Analytics",
+      "website": "https://www.silverblaze.com/",
+      "domain": "silverblaze.com",
+      "industry": "Utilities",
+      "regions": [
+        "N. America"
+      ]
+    },
+    {
+      "name": "HighRoads",
+      "website": "https://highroads.com/",
+      "domain": "highroads.com",
+      "industry": "Healthcare",
+      "regions": [
+        "N. America"
+      ]
+    },
+    {
+      "name": "HOPEM",
+      "website": "https://hopem.com/en/",
+      "domain": "hopem.com",
+      "industry": "Private Sector",
+      "regions": [
+        "N. America"
+      ]
+    },
+    {
+      "name": "I2",
+      "website": "https://i2group.com/",
+      "domain": "i2group.com",
+      "industry": "Public Sector",
+      "regions": [
+        "N. America",
+        "Europe",
+        "Asia",
+        "Africa",
+        "Australia"
+      ]
+    },
+    {
+      "name": "Iatric Systems",
+      "website": "https://new.iatric.com/",
+      "domain": "new.iatric.com",
+      "industry": "Healthcare",
+      "regions": [
+        "N. America",
+        "Europe",
+        "Africa"
+      ]
+    },
+    {
+      "name": "ICarol",
+      "website": "https://www.icarol.com/",
+      "domain": "icarol.com",
+      "industry": "Public Sector",
+      "regions": [
+        "N. America",
+        "Europe",
+        "Asia",
+        "Australia"
+      ]
+    },
+    {
+      "name": "iMDsoft",
+      "website": "https://www.imd-soft.com/",
+      "domain": "imd-soft.com",
+      "industry": "Healthcare",
+      "regions": [
+        "N. America",
+        "Europe",
+        "Asia",
+        "Australia"
+      ]
+    },
+    {
+      "name": "Informat",
+      "website": "https://informat.net/",
+      "domain": "informat.net",
+      "industry": "Private Sector",
+      "regions": [
+        "N. America"
+      ]
+    },
+    {
+      "name": "InHANCE",
+      "website": "https://inhanceutilities.com/",
+      "domain": "inhanceutilities.com",
+      "industry": "Utilities",
+      "regions": [
+        "N. America",
+        "Asia"
+      ]
+    },
+    {
+      "name": "Intedata",
+      "website": "https://www.intedata.com/",
+      "domain": "intedata.com",
+      "industry": "Utilities",
+      "regions": [
+        "N. America"
+      ]
+    },
+    {
+      "name": "Integrative",
+      "website": "https://www.harrisintegrative.com/",
+      "domain": "harrisintegrative.com",
+      "industry": "Healthcare",
+      "regions": [
+        "N. America"
+      ]
+    },
+    {
+      "name": "Interfile",
+      "website": "https://interfile.co.za/",
+      "domain": "interfile.co.za",
+      "industry": "Public Sector",
+      "regions": [
+        "Africa"
+      ]
+    },
+    {
+      "name": "Ivrnet",
+      "website": "https://ivrnet.com/",
+      "domain": "ivrnet.com",
+      "industry": "Utilities",
+      "regions": [
+        "N. America"
+      ]
+    },
+    {
+      "name": "Just Associates",
+      "website": "https://www.justassociates.com/",
+      "domain": "justassociates.com",
+      "industry": "Healthcare",
+      "regions": [
+        "N. America"
+      ]
+    },
+    {
+      "name": "K2 Medical Systems",
+      "website": "https://www.k2ms.com/",
+      "domain": "k2ms.com",
+      "industry": "Healthcare",
+      "regions": [
+        "N. America",
+        "Europe",
+        "Australia"
+      ]
+    },
+    {
+      "name": "MACC",
+      "website": "https://maccnet.com/",
+      "domain": "maccnet.com",
+      "industry": "Utilities",
+      "regions": [
+        "N. America"
+      ]
+    },
+    {
+      "name": "MEDHOST",
+      "website": "https://www.medhost.com/",
+      "domain": "medhost.com",
+      "industry": "Healthcare",
+      "regions": [
+        "N. America"
+      ]
+    },
+    {
+      "name": "MediSolution",
+      "website": "http://www.medisolution.com/",
+      "domain": "medisolution.com",
+      "industry": "Healthcare",
+      "regions": [
+        "N. America",
+        "Europe"
+      ]
+    },
+    {
+      "name": "MEDTEAM",
+      "website": "https://www.medteamsolutions.com/",
+      "domain": "medteamsolutions.com",
+      "industry": "Healthcare",
+      "regions": [
+        "N. America"
+      ]
+    },
+    {
+      "name": "Modyo",
+      "website": "https://www.modyo.com/",
+      "domain": "modyo.com",
+      "industry": "Public Sector",
+      "regions": [
+        "N. America",
+        "S. America"
+      ]
+    },
+    {
+      "name": "MorCare",
+      "website": "https://www.morcarellc.com/",
+      "domain": "morcarellc.com",
+      "industry": "Healthcare",
+      "regions": [
+        "N. America"
+      ]
+    },
+    {
+      "name": "Mquadr.at",
+      "website": "https://www.mquadr.at/en/",
+      "domain": "mquadr.at",
+      "industry": "Utilities",
+      "regions": [
+        "N. America",
+        "S. America",
+        "Europe",
+        "Asia"
+      ]
+    },
+    {
+      "name": "NorthStar Utilities Solutions",
+      "website": "https://www.northstarutilities.com/",
+      "domain": "northstarutilities.com",
+      "industry": "Utilities",
+      "regions": [
+        "N. America"
+      ]
+    },
+    {
+      "name": "Novum",
+      "website": "https://harrisnovum.com/",
+      "domain": "harrisnovum.com",
+      "industry": "Healthcare",
+      "regions": [
+        "N. America"
+      ]
+    },
+    {
+      "name": "OBIX Perinatal Data System",
+      "website": "https://www.obix.com/",
+      "domain": "obix.com",
+      "industry": "Healthcare",
+      "regions": [
+        "N. America",
+        "Asia",
+        "Africa"
+      ]
+    },
+    {
+      "name": "Onefile",
+      "website": "https://onefile.co.uk/",
+      "domain": "onefile.co.uk",
+      "industry": "Public Sector",
+      "regions": [
+        "Europe",
+        "Asia",
+        "Africa"
+      ]
+    },
+    {
+      "name": "Partner Software",
+      "website": "https://partnersoftware.com/",
+      "domain": "partnersoftware.com",
+      "industry": "Utilities",
+      "regions": [
+        "N. America"
+      ]
+    },
+    {
+      "name": "PG Solutions",
+      "website": "https://www.pgsolutions.com/",
+      "domain": "pgsolutions.com",
+      "industry": "Public Sector",
+      "regions": [
+        "N. America"
+      ]
+    },
+    {
+      "name": "Picis",
+      "website": "https://www.picis.com/en/",
+      "domain": "picis.com",
+      "industry": "Healthcare",
+      "regions": [
+        "N. America",
+        "Europe"
+      ]
+    },
+    {
+      "name": "PrismRBS",
+      "website": "https://www.prismrbs.com/",
+      "domain": "prismrbs.com",
+      "industry": "Public Sector",
+      "regions": [
+        "N. America"
+      ]
+    },
+    {
+      "name": "PrognoCIS by bizmatics",
+      "website": "https://prognocis.com/",
+      "domain": "prognocis.com",
+      "industry": "Healthcare",
+      "regions": [
+        "N. America",
+        "Asia"
+      ]
+    },
+    {
+      "name": "PulseCheck",
+      "website": "https://pulsechecked.com/",
+      "domain": "pulsechecked.com",
+      "industry": "Healthcare",
+      "regions": [
+        "N. America"
+      ]
+    },
+    {
+      "name": "QuadraMed",
+      "website": "https://www.quadramed.com/",
+      "domain": "quadramed.com",
+      "industry": "Healthcare",
+      "regions": [
+        "N. America"
+      ]
+    },
+    {
+      "name": "Questline Digital",
+      "website": "https://www.questline.com/",
+      "domain": "questline.com",
+      "industry": "Utilities",
+      "regions": [
+        "N. America"
+      ]
+    },
+    {
+      "name": "Quicksilva",
+      "website": "http://quicksilva.com/",
+      "domain": "quicksilva.com",
+      "industry": "Healthcare",
+      "regions": [
+        "N. America",
+        "Europe",
+        "Australia"
+      ]
+    },
+    {
+      "name": "QuoteBurst",
+      "website": "https://www.quoteburst.com/",
+      "domain": "quoteburst.com",
+      "industry": "Insurance",
+      "regions": [
+        "N. America"
+      ]
+    },
+    {
+      "name": "Resolv Healthcare",
+      "website": "https://www.resolvhealthcare.com/",
+      "domain": "resolvhealthcare.com",
+      "industry": "Healthcare",
+      "regions": [
+        "N. America",
+        "Europe",
+        "Australia"
+      ]
+    },
+    {
+      "name": "Rialtas",
+      "website": "https://www.rialtas.co.uk/",
+      "domain": "rialtas.co.uk",
+      "industry": "Public Sector",
+      "regions": [
+        "Europe"
+      ]
+    },
+    {
+      "name": "ServiceLink",
+      "website": "https://www.servicelinksoftware.com/",
+      "domain": "servicelinksoftware.com",
+      "industry": "Utilities",
+      "regions": [
+        "N. America",
+        "S. America"
+      ]
+    },
+    {
+      "name": "SilverBlaze",
+      "website": "https://www.silverblaze.com/",
+      "domain": "silverblaze.com",
+      "industry": "Utilities",
+      "regions": [
+        "N. America"
+      ]
+    },
+    {
+      "name": "SirsiDynix",
+      "website": "https://www.sirsidynix.com/",
+      "domain": "sirsidynix.com",
+      "industry": "Utilities",
+      "regions": [
+        "N. America",
+        "S. America",
+        "Europe",
+        "Asia",
+        "Africa",
+        "Australia"
+      ]
+    },
+    {
+      "name": "SIV",
+      "website": "https://www.siv.de/de/",
+      "domain": "siv.de",
+      "industry": "Utilities",
+      "regions": [
+        "Europe"
+      ]
+    },
+    {
+      "name": "SmartCOP",
+      "website": "https://www.smartcop.com/",
+      "domain": "smartcop.com",
+      "industry": "Public Sector",
+      "regions": [
+        "N. America"
+      ]
+    },
+    {
+      "name": "SmartWorks",
+      "website": "https://harrissmartworks.com/",
+      "domain": "harrissmartworks.com",
+      "industry": "Utilities",
+      "regions": [
+        "N. America"
+      ]
+    },
+    {
+      "name": "SpecSoft",
+      "website": "https://www.specsoftnet.com/",
+      "domain": "specsoftnet.com",
+      "industry": "Utilities",
+      "regions": [
+        "N. America",
+        "S. America",
+        "Europe",
+        "Asia",
+        "Australia"
+      ]
+    },
+    {
+      "name": "STC Heatlh",
+      "website": "https://stchealth.com/",
+      "domain": "stchealth.com",
+      "industry": "Healthcare",
+      "regions": [
+        "N. America"
+      ]
+    },
+    {
+      "name": "Syscon Justice Systems",
+      "website": "https://syscon.net/",
+      "domain": "syscon.net",
+      "industry": "Public Sector",
+      "regions": [
+        "N. America",
+        "Europe",
+        "Australia"
+      ]
+    },
+    {
+      "name": "System Innovators",
+      "website": "https://www.systeminnovators.com/",
+      "domain": "systeminnovators.com",
+      "industry": "Public Sector",
+      "regions": [
+        "N. America"
+      ]
+    }
+  ]
+}

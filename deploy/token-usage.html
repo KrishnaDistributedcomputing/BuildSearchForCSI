@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Entity Researcher · Token Usage</title>
+  <script defer src="./assets/static-routes.js"></script>
+  <style>
+    *{box-sizing:border-box}
+    body{font-family:'Segoe UI',system-ui,Arial,sans-serif;margin:0;background:#f1f5f9;color:#172033}
+    .wrap{max-width:1180px;margin:0 auto;padding:28px 18px 60px}
+    .topnav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+    .topnav .brand{font-weight:900;letter-spacing:-.01em;color:#0f172a;font-size:15px}
+    .topnav .navlinks{display:flex;gap:8px;flex-wrap:wrap}
+    .topnav .navlink{padding:7px 14px;border-radius:999px;font-size:13px;font-weight:700;text-decoration:none;color:#334155;border:1px solid #e2e8f0;background:#fff}
+    .topnav .navlink:hover{border-color:#93c5fd;color:#1d4ed8}
+    .topnav .navlink.active{background:#1d4ed8;color:#fff;border-color:#1d4ed8}
+    .hero{background:linear-gradient(135deg,#0f172a,#1d4ed8 70%,#0891b2);color:#fff;border-radius:24px;padding:30px;box-shadow:0 24px 54px rgba(15,23,42,.22)}
+    .hero h1{margin:0 0 8px;font-size:30px;letter-spacing:-.02em}
+    .hero p{margin:0;max-width:760px;line-height:1.6;color:#dbeafe}
+    .toolbar{display:flex;align-items:center;gap:12px;margin:18px 0 6px;flex-wrap:wrap}
+    .btn{padding:9px 16px;border-radius:10px;border:1px solid #1d4ed8;background:#1d4ed8;color:#fff;font-weight:700;font-size:13px;cursor:pointer}
+    .btn.ghost{background:#fff;color:#1d4ed8}
+    .muted{font-size:12px;color:#64748b}
+    .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:14px}
+    .card{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:18px;box-shadow:0 10px 26px rgba(15,23,42,.06)}
+    .card .k{font-size:11px;font-weight:900;letter-spacing:.05em;text-transform:uppercase;color:#64748b}
+    .card .v{font-size:28px;font-weight:800;color:#0f172a;margin-top:6px;font-variant-numeric:tabular-nums}
+    .card .s{font-size:12px;color:#64748b;margin-top:4px}
+    .card.accent{background:linear-gradient(135deg,#eff6ff,#f0fdfa);border-color:#dbeafe}
+    .panel{background:#fff;border:1px solid #e2e8f0;border-radius:18px;padding:20px;margin-top:18px;box-shadow:0 10px 26px rgba(15,23,42,.06)}
+    .panel h2{margin:0 0 4px;font-size:17px}
+    .panel .sub{margin:0 0 14px;font-size:12px;color:#64748b}
+    table{width:100%;border-collapse:collapse;font-size:13px}
+    th,td{text-align:left;padding:10px 12px;border-bottom:1px solid #eef2f7}
+    th{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:#64748b}
+    td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+    .tag{display:inline-block;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:800}
+    .tag.foundry{background:#dbeafe;color:#1e40af}
+    .tag.phi{background:#ede9fe;color:#5b21b6}
+    .bar{height:8px;border-radius:999px;background:#eef2f7;overflow:hidden;margin-top:8px}
+    .bar > span{display:block;height:100%;border-radius:999px}
+    .err{color:#dc2626;font-weight:700}
+    @media(max-width:900px){.cards{grid-template-columns:1fr 1fr}}
+    @media(max-width:560px){.cards{grid-template-columns:1fr}}
+  </style>
+  <style>
+    .navlinks{align-items:center}.navgroup{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;padding:5px;border:1px solid color-mix(in srgb,currentColor 18%,transparent);border-radius:16px;background:rgba(255,255,255,.08)}.navgroup-label{padding:0 4px;color:inherit;opacity:.72;font-size:10px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}@media(max-width:760px){.navgroup{width:100%;align-items:flex-start}.navgroup-label{width:100%;padding:2px 4px}}
+  </style>
+  <style>
+    .wrap{padding-top:14px!important;padding-bottom:32px!important}.topnav{gap:8px!important;margin-bottom:10px!important;padding:7px 9px!important;border-radius:12px!important}.navlinks{gap:5px!important}.navgroup{gap:4px!important;padding:3px 4px!important;border-radius:10px!important}.navgroup-label{font-size:9px!important;padding:0 3px!important}.navlink{min-height:28px!important;padding:4px 8px!important;border-radius:9px!important;font-size:11px!important;line-height:1.15!important}.hero{min-height:auto!important;padding:14px 16px!important;border-radius:14px!important;box-shadow:0 10px 24px rgba(37,54,48,.1)!important}h1,.hero h1{font-size:clamp(24px,2.4vw,34px)!important;line-height:1.08!important;margin-bottom:4px!important}.hero p{font-size:13px!important;line-height:1.4!important}.btn,button.btn,a.btn{min-height:30px!important;padding:6px 9px!important;border-radius:8px!important;font-size:12px!important;line-height:1.2!important}.btns,.actions,.hero-actions{gap:6px!important;margin-top:8px!important}.card,.panel,.metric,.chart,.row,.empty{padding:12px!important;border-radius:12px!important}.grid,.cards,.metrics{gap:10px!important}label{margin:8px 0 4px!important}input,select,textarea{padding:7px 9px!important}img{max-width:100%;max-height:96px;object-fit:contain}
+  </style>
+  <style>
+    .wrap{padding-top:10px!important}.topnav{padding:6px 8px!important;margin-bottom:8px!important}.brand,.topnav .brand{font-size:16px!important}.navlinks{gap:4px!important}.navgroup{gap:3px!important;padding:2px 3px!important;border-radius:8px!important}.navgroup-label{font-size:8px!important;letter-spacing:.04em!important}.navlink{min-height:24px!important;padding:3px 7px!important;font-size:10.5px!important;border-radius:7px!important}.hero{padding:12px 14px!important}.hero h1,h1{font-size:clamp(22px,2.5vw,32px)!important}.hero p{font-size:12px!important}.btn,button.btn,a.btn{min-height:26px!important;padding:4px 8px!important;font-size:11px!important}.card,.panel,.metric,.chart,.row,.empty{padding:10px!important}img{max-height:64px!important}
+  </style>
+  <style>
+    .topnav{background:linear-gradient(135deg,rgba(255,255,255,.97),rgba(247,251,255,.92))!important;border:1px solid rgba(15,23,42,.08)!important;border-radius:14px!important;box-shadow:0 12px 28px rgba(15,23,42,.08)!important}.topnav .brand,.brand{display:inline-flex!important;align-items:center!important;gap:7px!important;color:#10231f!important;font-weight:950!important}.topnav .brand::before,.brand::before{content:"";width:10px;height:10px;border-radius:50%;background:linear-gradient(135deg,#16a34a,#1d4ed8,#d97706);box-shadow:0 0 0 4px rgba(29,78,216,.09)}.topnav .navlinks,.navlinks{align-items:center!important;gap:5px!important}.topnav .navgroup,.navgroup{--menu-accent:#1d4ed8;--menu-soft:#eff6ff;--menu-text:#1e3a8a;position:relative!important;gap:4px!important;padding:3px 4px 4px!important;border:1px solid color-mix(in srgb,var(--menu-accent) 24%,#ffffff)!important;border-radius:10px!important;background:linear-gradient(135deg,#ffffff,color-mix(in srgb,var(--menu-soft) 76%,#ffffff))!important;box-shadow:inset 3px 0 0 var(--menu-accent),0 5px 13px rgba(15,23,42,.045)!important}.topnav .navlinks .navgroup:nth-of-type(1),.navlinks .navgroup:nth-of-type(1){--menu-accent:#16835d;--menu-soft:#ecfdf5;--menu-text:#14532d}.topnav .navlinks .navgroup:nth-of-type(2),.navlinks .navgroup:nth-of-type(2){--menu-accent:#1f6feb;--menu-soft:#eff6ff;--menu-text:#1e3a8a}.topnav .navlinks .navgroup:nth-of-type(3),.navlinks .navgroup:nth-of-type(3){--menu-accent:#b7791f;--menu-soft:#fffbeb;--menu-text:#78350f}.topnav .navlinks .navgroup:nth-of-type(4),.navlinks .navgroup:nth-of-type(4){--menu-accent:#7c3aed;--menu-soft:#f5f3ff;--menu-text:#4c1d95}.topnav .navlinks .navgroup:nth-of-type(5),.navlinks .navgroup:nth-of-type(5){--menu-accent:#0891b2;--menu-soft:#ecfeff;--menu-text:#164e63}.topnav .navgroup-label,.navgroup-label{display:inline-flex!important;align-items:center!important;gap:4px!important;color:var(--menu-text)!important;opacity:1!important;font-weight:950!important}.topnav .navgroup-label::before,.navgroup-label::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--menu-accent)}.topnav .navlink,.navlink{border-color:rgba(15,23,42,.08)!important;background:rgba(255,255,255,.86)!important;color:#253247!important;font-weight:850!important;box-shadow:0 1px 0 rgba(255,255,255,.7)!important;transition:background .15s ease,border-color .15s ease,color .15s ease,box-shadow .15s ease,transform .15s ease!important}.topnav .navlink:hover,.navlink:hover{background:var(--menu-soft)!important;border-color:var(--menu-accent)!important;color:var(--menu-text)!important;box-shadow:0 6px 14px color-mix(in srgb,var(--menu-accent) 16%,transparent)!important;transform:translateY(-1px)}.topnav .navlink:focus-visible,.navlink:focus-visible{outline:3px solid color-mix(in srgb,var(--menu-accent) 38%,transparent)!important;outline-offset:2px!important}.topnav .navlink.active,.navlink.active{background:linear-gradient(135deg,var(--menu-accent),color-mix(in srgb,var(--menu-accent) 72%,#111827))!important;border-color:transparent!important;color:#fff!important;box-shadow:0 7px 16px color-mix(in srgb,var(--menu-accent) 28%,transparent)!important}@media(max-width:760px){.topnav .navgroup,.navgroup{width:100%!important}.topnav .navlink,.navlink{flex:1 1 auto!important;text-align:center!important}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="topnav">
+      <span class="brand">Entity Researcher</span>
+      <span class="navlinks" aria-label="Main navigation">
+        <a class="navlink" href="/portal" title="Research an entity and generate the intelligence dossier">User Portal</a>
+        <a class="navlink" href="/scan" title="Review CSI acquisition and vertical scan results">New Acquisitons</a>
+        <a class="navlink" href="/dashboard" title="Monitor portfolio coverage, usage, latency, and operational health">Portfolio Dashboard</a>
+        <details class="navgroup" aria-label="Admin portal menu"><summary class="navgroup-label" title="Open admin and support pages">Admin Portal</summary><a class="navlink" href="/admin" title="Manage registry data, deletions, feedback, lessons, and admin checks">Admin Home</a><a class="navlink" href="/markets" title="Browse CSI entities by vertical market and operating group">Search CSI Company</a><a class="navlink" href="/people" title="Explore people, leaders, and relationship signals for an entity">People Graph</a><a class="navlink" href="/workflow" title="See how documents and public sources are captured, extracted, and reconciled">Extraction Workflow</a><a class="navlink" href="/flow" title="View the data flow, architecture, and system process map">Data Flow</a><a class="navlink" href="/feedback" title="Submit corrections or data-quality feedback for an entity">Feedback</a><a class="navlink" href="/lessons" title="Review analyst lessons, data-quality patterns, and research improvements">Lessons Learned</a><a class="navlink active" href="/usage" title="Inspect AI token usage, costs, and request-volume trends">Token Usage</a><a class="navlink" href="/help" title="Open user guidance, workflow notes, and troubleshooting help">Help</a></details>
+      </span>
+    </nav>
+
+    <section class="hero">
+      <h1>Token Usage &amp; Model Cost</h1>
+      <p>Live token consumption for the intelligence pipeline. The Azure AI Foundry agent (gpt-4.1) does the grounded web research; a panel of self-hosted Phi models (phi3:mini, phi3.5, phi4-mini) adds the executive analyst layer. Counts are cumulative since the proxy last restarted.</p>
+    </section>
+
+    <div class="toolbar">
+      <button class="btn" onclick="load()">Refresh now</button>
+      <label class="muted"><input type="checkbox" id="auto" checked /> Auto-refresh every 15s</label>
+      <span class="muted" id="meta"></span>
+    </div>
+
+    <div class="cards" id="cards"></div>
+
+    <div class="panel">
+      <h2>Azure AI Foundry — grounded research</h2>
+      <p class="sub">gpt-4.1 with Grounding-with-Bing-Search. Cost is indicative, based on published per-token rates.</p>
+      <table id="foundryTable"></table>
+    </div>
+
+    <div class="panel">
+      <h2>Phi analyst panel — self-hosted on Azure</h2>
+      <p class="sub">Running on Azure Container Instances via Ollama. Self-hosted compute, so there is no per-token charge (≈ $0); cost is the always-on container.</p>
+      <table id="phiTable"></table>
+    </div>
+  </div>
+
+<script>
+const AZURE_PROXY_ORIGIN = "https://csi-proxy-ca-18145.azurewebsites.net";
+const USAGE_URL = (/web\.core\.windows\.net$/i.test(location.hostname)
+  ? AZURE_PROXY_ORIGIN
+  : location.origin) + "/api/usage";
+
+function n(x){ return (Number(x)||0).toLocaleString(); }
+function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+function renderCards(d){
+  const t = d.totals || {};
+  const cards = [
+    { k:'Total tokens', v:n(t.allTokens), s:'Foundry + Phi combined', accent:true },
+    { k:'Profiles generated', v:n(d.requests), s:'extract requests served' },
+    { k:'Foundry tokens', v:n(t.foundryTokens), s:'gpt-4.1 prompt + completion' },
+    { k:'Est. Foundry cost', v:'$'+(Number(t.estimatedCostUsd)||0).toFixed(4), s:'indicative · Phi ≈ $0' }
+  ];
+  document.getElementById('cards').innerHTML = cards.map(c =>
+    `<div class="card ${c.accent?'accent':''}"><div class="k">${c.k}</div><div class="v">${c.v}</div><div class="s">${c.s}</div></div>`
+  ).join('');
+}
+
+function renderFoundry(d){
+  const f = d.foundry || {};
+  document.getElementById('foundryTable').innerHTML = `
+    <tr><th>Model</th><th class="num">Runs</th><th class="num">Prompt</th><th class="num">Completion</th><th class="num">Total</th><th class="num">Est. cost</th></tr>
+    <tr>
+      <td><span class="tag foundry">${esc(f.model||'gpt-4.1')}</span></td>
+      <td class="num">${n(f.runs)}</td>
+      <td class="num">${n(f.promptTokens)}</td>
+      <td class="num">${n(f.completionTokens)}</td>
+      <td class="num"><strong>${n(f.totalTokens)}</strong></td>
+      <td class="num">$${(Number(f.estimatedCostUsd)||0).toFixed(4)}</td>
+    </tr>`;
+}
+
+function renderPhi(d){
+  const rows = (d.phi||[]);
+  const max = Math.max(1, ...rows.map(r => r.totalTokens||0));
+  const palette = ['#7c3aed','#2563eb','#0891b2','#db2777','#16a34a'];
+  const head = `<tr><th>Model</th><th class="num">Calls</th><th class="num">Prompt eval</th><th class="num">Generated</th><th class="num">Total</th><th>Share</th></tr>`;
+  if(!rows.length){
+    document.getElementById('phiTable').innerHTML = head + `<tr><td colspan="6" class="muted">No Phi panel calls recorded yet. Generate an entity profile to populate this.</td></tr>`;
+    return;
+  }
+  document.getElementById('phiTable').innerHTML = head + rows.map((r,i) => `
+    <tr>
+      <td><span class="tag phi">${esc(r.model)}</span></td>
+      <td class="num">${n(r.calls)}</td>
+      <td class="num">${n(r.promptTokens)}</td>
+      <td class="num">${n(r.evalTokens)}</td>
+      <td class="num"><strong>${n(r.totalTokens)}</strong></td>
+      <td><div class="bar"><span style="width:${Math.round((r.totalTokens/max)*100)}%;background:${palette[i%palette.length]}"></span></div></td>
+    </tr>`).join('');
+}
+
+async function load(){
+  const meta = document.getElementById('meta');
+  meta.textContent = 'Loading…';
+  try{
+    const res = await fetch(USAGE_URL, { cache:'no-store' });
+    if(!res.ok) throw new Error(res.status + ' ' + res.statusText);
+    const d = await res.json();
+    renderCards(d); renderFoundry(d); renderPhi(d);
+    const since = d.startedAt ? new Date(d.startedAt).toLocaleString() : '—';
+    meta.innerHTML = `Cumulative since proxy start: <strong>${esc(since)}</strong> · updated ${new Date().toLocaleTimeString()}`;
+  }catch(err){
+    meta.innerHTML = `<span class="err">Could not load usage: ${esc(err.message)}</span>`;
+  }
+}
+
+let auto = setInterval(() => { if(document.getElementById('auto').checked) load(); }, 15000);
+load();
+</script>
+</body>
+</html>
+

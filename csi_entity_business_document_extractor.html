@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CSI Entity Business Document Extractor</title>
+  <style>
+    :root{
+      --bg:#f3f6f2;--card:#fffdf8;--ink:#172033;--muted:#62726f;--line:#d9e1d8;--blue:#1f6feb;--navy:#10231f;--green:#16835d;--amber:#c47a1f;--red:#c24135;--teal:#147d83;--sage:#e8f1e8;--clay:#f3e8dc;
+    }
+    *{box-sizing:border-box} body{margin:0;font-family:Bahnschrift,"Aptos Display",Segoe UI,sans-serif;background:radial-gradient(circle at 18% -10%,#dcebe6 0,#f3f6f2 34%,transparent 35%),linear-gradient(135deg,#f7f1e8,#edf5f2 52%,#f8fbff);color:var(--ink)}
+    .wrap{max-width:1240px;margin:0 auto;padding:26px 18px 60px}.bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px;align-items:stretch}.tile{background:rgba(255,253,248,.9);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 18px 44px rgba(37,54,48,.09);backdrop-filter:blur(12px)}.hero{grid-column:span 8;background:linear-gradient(135deg,#10231f,#17646b 56%,#d49747);color:#fff;min-height:210px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;position:relative}.hero:after{content:"";position:absolute;right:-80px;bottom:-110px;width:260px;height:260px;border:1px solid rgba(255,255,255,.24);border-radius:48%;transform:rotate(18deg)}
+    h1{margin:0 0 12px;font-size:40px;line-height:1.02}.hero p{margin:0;color:#e8f6f3;line-height:1.6;max-width:760px}.statstrip{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:26px;max-width:680px}.statstrip div{border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:10px;background:rgba(255,255,255,.1)}.statstrip span{display:block;font-size:11px;text-transform:uppercase;color:#cfe6df;font-weight:800}.statstrip strong{display:block;margin-top:3px;font-size:18px}.side-note{grid-column:span 4;background:linear-gradient(180deg,#fffaf2,#eef5ee);display:flex;flex-direction:column;justify-content:space-between;min-height:210px}.side-note strong{font-size:18px;color:var(--navy)}.side-note p{margin:12px 0 0;color:#50625d;line-height:1.55}
+    .control-panel{grid-column:span 4;display:grid;gap:14px;background:transparent;border:0;padding:0;box-shadow:none}.input-tile{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 14px 32px rgba(37,54,48,.07)}.span-2{grid-row:span 2}.actions-tile{background:#10231f;color:#fff}.actions-tile .small,.actions-tile .status{color:#c8d7d2}.actions-tile .btn{border-color:rgba(255,255,255,.2)}
+    label{display:block;font-size:11px;font-weight:800;color:#37504a;text-transform:uppercase;margin:0 0 7px} input,textarea,select{width:100%;border:1px solid #cbd8d2;border-radius:12px;padding:11px 12px;font:inherit;color:var(--ink);background:#fffdf9} textarea{min-height:150px;resize:vertical}.hint{font-size:12px;color:var(--muted);line-height:1.45;margin-top:7px}.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.btn{border:1px solid #cbd8d2;border-radius:12px;padding:10px 13px;font-weight:800;cursor:pointer;background:#fff;color:var(--navy)}.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}.btn.good{background:var(--green);border-color:var(--green);color:#fff}
+    .doc{grid-column:span 8;background:rgba(255,253,248,.88);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 18px 44px rgba(37,54,48,.09)}.docbar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line);background:#f8f4ec}.docbar strong{color:var(--navy)}.docbody{padding:18px;line-height:1.6}.docbody h2{font-size:28px;margin:0;color:var(--navy)}.docbody h3{font-size:15px;margin:0 0 9px;color:#173f45}.docbody p{margin:7px 0;color:#33433f}.docbody ul{margin:8px 0 0 20px;padding:0}.docbody li{margin:6px 0;color:#33433f}.doc-hero{grid-column:1/-1;background:linear-gradient(135deg,#fffaf2,#e9f3ee);border:1px solid var(--line);border-radius:18px;padding:20px}.doc-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px}.bento-card{grid-column:span 6;background:#fff;border:1px solid #dde6dd;border-radius:16px;padding:16px;min-height:150px}.bento-card.wide{grid-column:span 12}.bento-card.tall{grid-row:span 2}.bento-card.accent{background:linear-gradient(145deg,#10231f,#1f6b70);color:#fff}.bento-card.accent h3,.bento-card.accent p,.bento-card.accent li{color:#fff}.meta{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}.meta div{border:1px solid #dfe8df;background:#fbf8f0;border-radius:14px;padding:11px}.meta span{display:block;color:#62726f;font-size:11px;font-weight:800;text-transform:uppercase}.meta strong{display:block;margin-top:3px;color:#10231f}.pill{display:inline-block;border-radius:999px;padding:5px 9px;background:#e8f1e8;color:#17646b;font-size:11px;font-weight:800;margin:0 4px 4px 0}.risk{border-left:4px solid var(--amber);padding:10px 12px;background:#fff6e8;border-radius:10px;margin-top:10px}.empty{color:#8a9a95;font-style:italic}.small{font-size:12px;color:#62726f}.status{font-size:12px;font-weight:800;color:#62726f}.print-only{display:none}
+    @media(max-width:980px){.hero,.side-note,.control-panel,.doc{grid-column:1/-1}.control-panel{grid-template-columns:repeat(2,minmax(0,1fr))}.span-2{grid-row:auto}.bento-card{grid-column:span 12}.meta{grid-template-columns:1fr}.statstrip{grid-template-columns:1fr}} @media(max-width:640px){.wrap{padding:12px 10px 34px}.bento{gap:10px}.tile,.input-tile,.docbody{padding:14px}.control-panel{grid-template-columns:1fr}h1{font-size:32px}.docbar{align-items:flex-start;flex-direction:column}.btns{width:100%}.btn{flex:1 1 auto}.hero,.side-note{min-height:auto}} @media print{body{background:#fff}.hero,.side-note,.control-panel,.docbar{display:none}.wrap{padding:0}.doc{border:0;box-shadow:none}.docbody{padding:0}.doc-grid{display:block}.doc-hero,.bento-card{border:0;padding:0;margin:0 0 16px}.print-only{display:block}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="bento">
+      <section class="tile hero">
+        <div>
+          <h1>CSI Entity Technical Business Document Extractor</h1>
+          <p>Enter a CSI entity name and generate a business-ready technical assessment document for account planning, discovery, migration qualification, and executive review.</p>
+        </div>
+        <div class="statstrip" aria-label="Document workflow summary">
+          <div><span>Input</span><strong>Entity</strong></div>
+          <div><span>Output</span><strong>Assessment</strong></div>
+          <div><span>Mode</span><strong>AI or template</strong></div>
+        </div>
+      </section>
+
+      <section class="tile side-note">
+        <div>
+          <strong>Evidence-first workspace</strong>
+          <p>Capture the entity, platform signal, notes, model, and export controls as separate tiles so the page scans like a workbench.</p>
+        </div>
+        <p class="small">Generated output below also renders as bento cards for faster review.</p>
+      </section>
+
+      <aside class="control-panel">
+        <div class="input-tile">
+        <label for="entityName">CSI entity name</label>
+        <input id="entityName" placeholder="Example: Squirrel Systems" />
+        <div class="hint">Required. The document will be generated around this entity.</div>
+        </div>
+
+        <div class="input-tile">
+        <label for="platformHint">Known / suspected platform</label>
+        <select id="platformHint">
+          <option>Unknown / discovery required</option>
+          <option>Microsoft Azure / CSP</option>
+          <option>AWS</option>
+          <option>On-premises / VMware</option>
+          <option>Hybrid / multi-cloud</option>
+          <option>SaaS provider undisclosed</option>
+        </select>
+        </div>
+
+        <div class="input-tile span-2">
+        <label for="evidenceNotes">Evidence notes</label>
+        <textarea id="evidenceNotes" placeholder="Paste public findings, meeting notes, URLs, architecture hints, support notes, or known customer context."></textarea>
+        <div class="hint">Optional. Add known facts so the document is grounded and not over-confident.</div>
+        </div>
+
+        <div class="input-tile">
+        <label for="docTone">Document style</label>
+        <select id="docTone">
+          <option>Executive business assessment</option>
+          <option>Technical discovery brief</option>
+          <option>Migration qualification note</option>
+          <option>Partner handoff document</option>
+        </select>
+        </div>
+
+        <div class="input-tile" id="keyRow">
+          <label for="openaiKey">OpenAI API key</label>
+          <input id="openaiKey" type="password" placeholder="sk-..." autocomplete="off" />
+          <div class="hint">Required for AI extraction. Stored only in this browser (localStorage) — never sent anywhere except OpenAI.</div>
+        </div>
+
+        <div class="input-tile">
+        <label for="openaiModel">Model</label>
+        <select id="openaiModel">
+          <option value="gpt-4o">gpt-4o</option>
+          <option value="gpt-4o-mini">gpt-4o-mini</option>
+          <option value="gpt-4.1">gpt-4.1</option>
+          <option value="gpt-4.1-mini">gpt-4.1-mini</option>
+        </select>
+        </div>
+
+        <div class="input-tile actions-tile">
+        <div class="btns">
+          <button class="btn good" id="aiBtn" onclick="generateWithAI()">Extract with AI</button>
+          <button class="btn primary" onclick="generateDocument()">Template Only</button>
+          <button class="btn" onclick="clearForm()">Reset</button>
+        </div>
+        <p class="status" id="aiStatus"></p>
+        <p class="small">Deployment model: static HTML. "Extract with AI" calls the OpenAI API directly from your browser using your key to research and structure the document. "Template Only" generates the offline template.</p>
+        </div>
+      </aside>
+
+      <main class="doc">
+        <div class="docbar">
+          <strong>Business Document Output</strong>
+          <div class="btns" style="margin:0">
+            <button class="btn" onclick="copyDocument()">Copy</button>
+            <button class="btn" onclick="downloadDoc()">Download .html</button>
+            <button class="btn good" onclick="window.print()">Print / Save PDF</button>
+          </div>
+        </div>
+        <article id="businessDoc" class="docbody">
+          <p class="empty">Enter an entity name and click Generate Document.</p>
+        </article>
+      </main>
+    </div>
+  </div>
+
+<script src="config.js"></script>
+<script>
+const today = new Date().toLocaleDateString(undefined,{year:'numeric',month:'short',day:'numeric'});
+
+function esc(s){return String(s||'').replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));}
+
+// ---- OpenAI key persistence (browser-local only) ----
+const KEY_STORE = 'csi_openai_key';
+function configKey(){ return (window.OPENAI_CONFIG && window.OPENAI_CONFIG.apiKey) ? String(window.OPENAI_CONFIG.apiKey).trim() : ''; }
+window.addEventListener('DOMContentLoaded', () => {
+  // If a key is supplied via config.js, hide the manual key field and use config.
+  if (configKey()) {
+    const row = document.getElementById('keyRow');
+    if (row) row.style.display = 'none';
+  } else {
+    const saved = localStorage.getItem(KEY_STORE);
+    if (saved) document.getElementById('openaiKey').value = saved;
+  }
+  document.getElementById('openaiKey').addEventListener('change', e => {
+    const v = e.target.value.trim();
+    if (v) localStorage.setItem(KEY_STORE, v); else localStorage.removeItem(KEY_STORE);
+  });
+  // Default model from config when provided.
+  if (window.OPENAI_CONFIG && window.OPENAI_CONFIG.model) {
+    const sel = document.getElementById('openaiModel');
+    if (sel) sel.value = window.OPENAI_CONFIG.model;
+  }
+});
+
+function setStatus(msg, color){
+  const el = document.getElementById('aiStatus');
+  el.textContent = msg || '';
+  el.style.color = color || '#64748b';
+}
+
+async function generateWithAI(){
+  const entity = document.getElementById('entityName').value.trim();
+  if(!entity){ alert('Please enter a CSI entity name.'); return; }
+  const key = document.getElementById('openaiKey').value.trim() || configKey();
+  if(!key){ alert('Please enter your OpenAI API key.'); return; }
+
+  const platform = document.getElementById('platformHint').value;
+  const notes = document.getElementById('evidenceNotes').value.trim();
+  const tone = document.getElementById('docTone').value;
+  const model = document.getElementById('openaiModel').value;
+  const btn = document.getElementById('aiBtn');
+  btn.disabled = true;
+  setStatus('Contacting OpenAI and extracting data…');
+
+  const system = 'You are a technical due-diligence analyst for CSI/Volaris. Extract a grounded technical business assessment of a software entity. Only assert facts you can reasonably support; mark anything uncertain as a discovery gap. Never invent a hosting platform. Respond ONLY with valid JSON matching the provided schema.';
+  const schema = {
+    confidence: 'short confidence statement, e.g. "Low — discovery required"',
+    platformAssessment: 'string',
+    executiveSummary: 'string',
+    evidencePoints: ['string'],
+    technicalInfo: ['string'],
+    businessImplications: ['string'],
+    nextSteps: ['string'],
+    aiOpportunity: 'string',
+    decision: 'string'
+  };
+  const user = `Entity: ${entity}\nSuspected platform: ${platform}\nDocument style: ${tone}\nEvidence notes provided by user:\n${notes || '(none)'}\n\nReturn JSON with exactly these keys: ${Object.keys(schema).join(', ')}. Array fields should contain concise bullet strings.`;
+
+  try{
+    const res = await fetch('https://api.openai.com/v1/chat/completions', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key },
+      body: JSON.stringify({
+        model,
+        temperature: 0.2,
+        response_format: { type: 'json_object' },
+        messages: [
+          { role: 'system', content: system },
+          { role: 'user', content: user }
+        ]
+      })
+    });
+    if(!res.ok){
+      const errText = await res.text();
+      let msg = res.status + ' ' + res.statusText;
+      try { msg = (JSON.parse(errText).error || {}).message || msg; } catch(_){}
+      throw new Error(msg);
+    }
+    const data = await res.json();
+    const content = ((data.choices || [])[0] || {}).message?.content || '{}';
+    const parsed = JSON.parse(content);
+    renderAIDocument(entity, platform, tone, parsed);
+    setStatus('Extraction complete.', '#16a34a');
+  }catch(err){
+    setStatus('Error: ' + err.message, '#dc2626');
+  }finally{
+    btn.disabled = false;
+  }
+}
+
+function bullets(arr){
+  if(!Array.isArray(arr) || !arr.length) return '<p class="empty">Not provided — validate through discovery.</p>';
+  return '<ul>' + arr.map(x => `<li>${esc(x)}</li>`).join('') + '</ul>';
+}
+
+function renderAIDocument(entity, platform, tone, d){
+  document.getElementById('businessDoc').innerHTML = `
+    <div class="print-only"><strong>CSI Entity Technical Business Document</strong></div>
+    <div class="doc-grid">
+      <section class="doc-hero">
+        <h2>${esc(entity)} — Technical Business Assessment</h2>
+        <p><span class="pill">${esc(tone)}</span> <span class="pill">AI-extracted</span> <span class="pill">Generated ${today}</span></p>
+        <div class="meta">
+          <div><span>Entity</span><strong>${esc(entity)}</strong></div>
+          <div><span>Platform position</span><strong>${esc(d.platformAssessment || platform)}</strong></div>
+          <div><span>Confidence</span><strong>${esc(d.confidence || 'Low — discovery required')}</strong></div>
+        </div>
+      </section>
+
+      <section class="bento-card wide accent"><h3>1. Executive Summary</h3><p>${esc(d.executiveSummary || '')}</p></section>
+      <section class="bento-card"><h3>2. Current Platform Assessment</h3><p>${esc(d.platformAssessment || '')}</p><div class="risk"><strong>Important boundary:</strong> public product claims such as “cloud,” “hosted,” “SaaS,” or “integrates with Azure” do not automatically prove the primary runtime platform.</div></section>
+      <section class="bento-card tall"><h3>3. Evidence Captured</h3>${bullets(d.evidencePoints)}</section>
+      <section class="bento-card tall"><h3>4. Technical Information Extracted</h3>${bullets(d.technicalInfo)}</section>
+      <section class="bento-card"><h3>5. Business Implications</h3>${bullets(d.businessImplications)}</section>
+      <section class="bento-card"><h3>6. Recommended Next Steps</h3>${bullets(d.nextSteps)}</section>
+      <section class="bento-card"><h3>7. OpenAI / Azure OpenAI Opportunity</h3><p>${esc(d.aiOpportunity || '')}</p></section>
+      <section class="bento-card"><h3>8. Decision Required</h3><p>${esc(d.decision || '')}</p></section>
+    </div>
+  `;
+}
+function inferRecommendation(platform){
+  if(platform.includes('Azure')) return ['Microsoft Azure / CSP evidence should be validated through subscription, tenant, landing-zone, identity, region, and operational ownership review.','Validate whether the entity is already aligned to Azure Landing Zone / CAF standards, and confirm whether the workload is customer-owned, entity-owned, or partner-managed.'];
+  if(platform.includes('AWS')) return ['AWS evidence should be routed as an AWS-hosted workload until direct Azure runtime evidence is confirmed.','Microsoft value may still exist through Entra ID, GitHub, security, data platform, integration, and AI-assisted engineering opportunities.'];
+  if(platform.includes('On-premises')) return ['On-premises or VMware evidence should be treated as a migration-modernization discovery opportunity.','Assess application dependencies, database versions, licensing, backup, DR, network connectivity, and modernization blockers before proposing target Azure services.'];
+  if(platform.includes('Hybrid')) return ['Hybrid or multi-cloud evidence requires workload-by-workload mapping before assigning account ownership or migration priority.','Separate runtime hosting from identity integration, reporting, backup, and partner-managed services.'];
+  if(platform.includes('SaaS')) return ['SaaS delivery is confirmed or suspected, but the hyperscaler is not yet disclosed.','Validate hosting provider, data residency, tenant isolation, support model, and commercial ownership before making platform claims.'];
+  return ['Current platform is not confirmed. Treat this as discovery-required and avoid assuming Azure, AWS, or on-premises until evidence is collected.','Start with public evidence, customer meeting notes, procurement records, DNS/infrastructure signals, support contacts, and architecture interviews.'];
+}
+
+function generateDocument(){
+  const entity = document.getElementById('entityName').value.trim();
+  if(!entity){ alert('Please enter a CSI entity name.'); return; }
+  const platform = document.getElementById('platformHint').value;
+  const notes = document.getElementById('evidenceNotes').value.trim();
+  const tone = document.getElementById('docTone').value;
+  const rec = inferRecommendation(platform);
+  const evidenceHtml = notes ? '<ul>' + notes.split(/\n+/).filter(Boolean).map(x=>`<li>${esc(x)}</li>`).join('') + '</ul>' : '<p class="empty">No evidence notes entered. Validate through public research, internal account records, customer discovery, and architecture review.</p>';
+  document.getElementById('businessDoc').innerHTML = `
+    <div class="print-only"><strong>CSI Entity Technical Business Document</strong></div>
+    <div class="doc-grid">
+      <section class="doc-hero">
+        <h2>${esc(entity)} — Technical Business Assessment</h2>
+        <p><span class="pill">${esc(tone)}</span> <span class="pill">Generated ${today}</span></p>
+        <p>This document summarizes the current technical understanding of <strong>${esc(entity)}</strong>, the known or suspected platform position, discovery gaps, technical risks, and recommended next actions.</p>
+        <div class="meta">
+          <div><span>Entity</span><strong>${esc(entity)}</strong></div>
+          <div><span>Platform position</span><strong>${esc(platform)}</strong></div>
+          <div><span>Confidence</span><strong>${platform.startsWith('Unknown') ? 'Low — discovery required' : 'Medium — validate with evidence'}</strong></div>
+        </div>
+      </section>
+
+      <section class="bento-card wide accent"><h3>1. Executive Summary</h3><p><strong>${esc(entity)}</strong> requires a focused technical discovery to confirm its current hosting model, application architecture, data estate, integration dependencies, identity posture, and modernization readiness. The current working platform classification is <strong>${esc(platform)}</strong>.</p><p>${esc(rec[0])}</p></section>
+      <section class="bento-card"><h3>2. Current Platform Assessment</h3><p>The platform classification should be treated as a working assessment until validated by direct evidence such as architecture diagrams, cloud subscriptions/accounts, CMDB exports, billing records, DNS/infrastructure signals, customer documentation, or engineering interviews.</p><div class="risk"><strong>Important boundary:</strong> public product claims such as “cloud,” “hosted,” “SaaS,” or “integrates with Azure” do not automatically prove the primary runtime platform.</div></section>
+      <section class="bento-card tall"><h3>3. Evidence Captured</h3>${evidenceHtml}</section>
+      <section class="bento-card tall"><h3>4. Technical Information to Extract</h3><ul><li><strong>Application architecture:</strong> product modules, runtime model, deployment pattern, tenant model, and customer isolation.</li><li><strong>Infrastructure platform:</strong> Azure/CSP, AWS, on-premises/VMware, hybrid, private cloud, or provider-undisclosed SaaS.</li><li><strong>Data estate:</strong> databases, storage, reporting, analytics, backup, retention, residency, and sensitive-data boundaries.</li><li><strong>Integration estate:</strong> APIs, batch/file transfer, messaging, identity integrations, third-party systems, and customer-specific dependencies.</li><li><strong>Security posture:</strong> identity provider, RBAC, secrets, network controls, vulnerability management, audit logging, and compliance obligations.</li><li><strong>DevOps and engineering:</strong> source control, CI/CD, release cadence, test automation, environment strategy, and AI coding-tool readiness.</li><li><strong>Operations:</strong> monitoring, incident management, backup/DR, support ownership, SLAs, known risks, and technical debt.</li></ul></section>
+      <section class="bento-card"><h3>5. Business Implications</h3><ul><li><strong>Migration opportunity:</strong> determine whether workloads are candidates for Azure migration, hybrid modernization, re-platforming, SaaS governance, or no-change optimization.</li><li><strong>Commercial ownership:</strong> confirm whether the workload is owned by the entity, CSI/Volaris, a customer, or a partner-managed subscription/account.</li><li><strong>Risk exposure:</strong> identify unsupported software, infrastructure capacity constraints, security/compliance gaps, backup/DR limitations, and operational dependencies.</li><li><strong>AI opportunity:</strong> evaluate whether OpenAI/Azure OpenAI can assist with discovery, document analysis, code understanding, support automation, or product feature acceleration.</li></ul></section>
+      <section class="bento-card"><h3>6. Recommended Next Steps</h3><ul><li>Run an evidence-based discovery session with product engineering, operations, security, and business owners.</li><li>Collect architecture diagrams, cloud account/subscription details, inventory exports, dependency lists, and support/incident history.</li><li>${esc(rec[1])}</li><li>Produce a validated target-state recommendation: retain, modernize, migrate, re-platform, or investigate further.</li><li>Assign a named owner and follow-up date for platform validation and migration/modernization qualification.</li></ul></section>
+      <section class="bento-card"><h3>7. OpenAI / Azure OpenAI Use Pattern</h3><p>Use the model to transform public research, internal notes, architecture exports, and meeting transcripts into this business document format. The model should cite its evidence, mark unknowns clearly, and avoid platform assumptions where evidence is incomplete.</p></section>
+      <section class="bento-card"><h3>8. Decision Required</h3><p>Confirm whether <strong>${esc(entity)}</strong> should proceed to a formal technical discovery, Azure/CSP migration assessment, AWS coordination, on-premises modernization review, or SaaS governance review.</p></section>
+    </div>
+  `;
+}
+
+function clearForm(){document.getElementById('entityName').value='';document.getElementById('evidenceNotes').value='';document.getElementById('platformHint').selectedIndex=0;setStatus('');document.getElementById('businessDoc').innerHTML='<p class="empty">Enter an entity name and click Generate Document.</p>';}
+function copyDocument(){const text=document.getElementById('businessDoc').innerText.trim();navigator.clipboard.writeText(text).then(()=>alert('Business document copied.'));}
+function downloadDoc(){
+  const entity=(document.getElementById('entityName').value.trim()||'entity').replace(/[^a-z0-9]+/gi,'_').toLowerCase();
+  const html='<!DOCTYPE html><html><head><meta charset="UTF-8"><title>'+entity+' business assessment</title><style>body{font-family:Segoe UI,Arial,sans-serif;max-width:900px;margin:40px auto;line-height:1.65;color:#172033}h2{font-size:28px}h3{color:#1e3a8a;border-bottom:1px solid #ddd;padding-bottom:6px}.meta{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.meta div{border:1px solid #ddd;border-radius:10px;padding:10px}.pill{display:inline-block;background:#eff6ff;color:#1d4ed8;border-radius:999px;padding:4px 8px;font-size:12px;font-weight:700}.risk{border-left:4px solid #d97706;background:#fffbeb;padding:10px;border-radius:8px}</style></head><body>'+document.getElementById('businessDoc').innerHTML+'</body></html>';
+  const blob=new Blob([html],{type:'text/html'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=entity+'_technical_business_assessment.html'; a.click(); URL.revokeObjectURL(a.href);
+}
+</script>
+</body>
+</html>
