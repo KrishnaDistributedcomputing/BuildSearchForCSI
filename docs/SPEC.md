@@ -225,6 +225,20 @@ The browser dashboard must not require Azure credentials. Actual billed values s
 .\tag-azure-services-ca.ps1
 ```
 
+### Static Website Protection Lock
+
+After static website routes are healthy, the storage account should carry the `static-website-network-guard` ReadOnly management lock. This prevents accidental control-plane changes to public network access and firewall defaults, which previously caused Azure Storage static website `WebContentNotFound` responses for clean routes such as `/portal`.
+
+```powershell
+.\protect-static-site-ca.ps1
+```
+
+For intentional storage account setting changes, remove the lock first, make the change, run `repair-static-ca.ps1`, and then re-apply the lock.
+
+```powershell
+.\protect-static-site-ca.ps1 -Remove
+```
+
 ### Local Proxy
 
 ```powershell
@@ -239,6 +253,7 @@ npm start
 - `config.js` and local secrets are not committed.
 - Azure resources in `rg-csi-extractor-ca` have the standard tags.
 - Static website root and clean routes return HTTP 200 without Azure `WebContentNotFound`.
+- Static website storage account has the `static-website-network-guard` ReadOnly management lock after deployment verification.
 - `/bulk` renders the bulk upload/research workflow and can export CRM-ready rows.
 - `/portal` exposes CRM export and relationship graph sections on rendered dossiers.
 - `/markets` renders a market map from vertical-market data.

@@ -25,6 +25,7 @@ All resources are in `rg-csi-extractor-ca` in `canadacentral`.
 | `docker/` | Local container helpers for proxy/Ollama experiments. |
 | `deploy-static-ca.ps1` | Publishes `deploy/` to Azure Storage static website and verifies public routes. |
 | `repair-static-ca.ps1` | Repairs static website drift, missing blobs, and Azure `WebContentNotFound` conditions. |
+| `protect-static-site-ca.ps1` | Applies or removes the storage account ReadOnly guard lock that prevents accidental static website network drift. |
 | `tag-azure-services-ca.ps1` | Merges verification/cost-management tags onto every Azure resource in the deployment resource group. |
 | `docs/` | Architecture, service tagging, cost analysis, and implementation specification. |
 
@@ -81,6 +82,18 @@ Repair a `WebContentNotFound` static website failure:
 
 ```powershell
 .\repair-static-ca.ps1
+```
+
+Protect the static website storage account from accidental network-setting changes after it is healthy:
+
+```powershell
+.\protect-static-site-ca.ps1
+```
+
+To intentionally change storage account control-plane settings later, remove the guard first and re-apply it after verification:
+
+```powershell
+.\protect-static-site-ca.ps1 -Remove
 ```
 
 Tag all Azure services for verification and cost management:
