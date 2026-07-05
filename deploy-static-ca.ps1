@@ -97,6 +97,7 @@ function Invoke-AzWithRetry {
 $routeAliases = @{
   'admin' = 'admin.html'
   'agentic' = 'agentic-workload-api.html'
+  'bulk' = 'bulk-research.html'
   'costs' = 'cost-analysis.html'
   'dashboard' = 'grafana-dashboard.html'
   'entity' = 'entity.html'
@@ -192,6 +193,8 @@ function Test-StaticWebsiteHealth {
   $paths = @(
     '/',
     '/index.html',
+    '/bulk',
+    '/bulk/',
     '/portal',
     '/portal/',
     '/agentic',
@@ -206,6 +209,7 @@ function Test-StaticWebsiteHealth {
     '/help/',
     '/acquisitions.html',
     '/agentic-workload-api.html',
+    '/bulk-research.html',
     '/cost-analysis.html',
     '/vertical_market.html'
   )

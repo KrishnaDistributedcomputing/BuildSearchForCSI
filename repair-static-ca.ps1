@@ -136,6 +136,8 @@ Enable-StaticWebsiteHosting -StorageAccountName $StorageAccount
 
 $requiredBlobs = @(
   'index.html',
+  'bulk',
+  'bulk/index.html',
   'portal',
   'portal/index.html',
   'costs',
@@ -166,7 +168,7 @@ if (-not $webEndpoint) {
   throw "Storage account $StorageAccount does not expose a static website endpoint."
 }
 
-$paths = @('/', '/portal', '/portal/', '/costs', '/costs/', '/agentic', '/agentic/', '/scan', '/scan/', '/markets', '/markets/', '/help')
+$paths = @('/', '/bulk', '/bulk/', '/portal', '/portal/', '/costs', '/costs/', '/agentic', '/agentic/', '/scan', '/scan/', '/markets', '/markets/', '/help')
 $failedRoutes = @($paths | Where-Object { -not (Test-LiveRoute -WebEndpoint $webEndpoint -Path $_) })
 if ($failedRoutes.Count -gt 0) {
   if ($SkipDeploy) {

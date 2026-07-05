@@ -1,6 +1,6 @@
 # CSI Entity Researcher
 
-CSI Entity Researcher is a static web portal plus Node.js proxy for researching Constellation Software Inc. operating groups, vertical markets, acquired entities, investor-document evidence, and source-backed entity dossiers.
+CSI Entity Researcher is a static web portal plus Node.js proxy for researching Constellation Software Inc. operating groups, vertical markets, acquired entities, investor-document evidence, source-backed entity dossiers, and CRM-ready handoff workflows.
 
 ## Live Azure Services
 
@@ -33,8 +33,9 @@ All resources are in `rg-csi-extractor-ca` in `canadacentral`.
 | Route | Static file | Description |
 | --- | --- | --- |
 | `/portal` | `deploy/index.html` | Entity dossier research portal. |
+| `/bulk` | `deploy/bulk-research.html` | Bulk CSV upload/research queue with CRM-ready export. |
 | `/scan` | `deploy/acquisitions.html` | Acquisition and vertical scan view. |
-| `/markets` | `deploy/vertical_market.html` | CSI company and vertical market browser. |
+| `/markets` | `deploy/vertical_market.html` | CSI company, vertical market browser, and market map. |
 | `/dashboard` | `deploy/grafana-dashboard.html` | Portfolio intelligence dashboard. |
 | `/costs` | `deploy/cost-analysis.html` | Azure service cost analysis dashboard. |
 | `/agentic` | `deploy/agentic-workload-api.html` | Agentic workload API contract and examples. |

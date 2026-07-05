@@ -2,6 +2,7 @@
   const routes = {
     '/admin': '/admin.html',
     '/agentic': '/agentic-workload-api.html',
+    '/bulk': '/bulk-research.html',
     '/costs': '/cost-analysis.html',
     '/dashboard': '/grafana-dashboard.html',
     '/entity': '/entity.html',
@@ -22,6 +23,7 @@
     '/admin.html': '/admin',
     '/agentic-workload-api.html': '/agentic',
     '/acquisitions.html': '/scan',
+    '/bulk-research.html': '/bulk',
     '/cost-analysis.html': '/costs',
     '/entity.html': '/markets',
     '/extraction-workflow.html': '/workflow',
@@ -39,6 +41,7 @@
 
   const navItems = [
     { route: '/portal', label: 'User Portal', title: 'Research an entity and generate the intelligence dossier' },
+    { route: '/bulk', label: 'Bulk Research', title: 'Upload entity CSVs and export CRM-ready dossier summaries' },
     { route: '/scan', label: 'New Acquisitions', title: 'Review CSI acquisition and vertical scan results' },
     { route: '/markets', label: 'Search CSI Company', title: 'Browse CSI entities by vertical market and operating group' },
     { route: '/feedback', label: 'Feedback', title: 'Submit a quick correction for an entity' },

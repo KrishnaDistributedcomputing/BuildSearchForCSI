@@ -11,8 +11,10 @@
     .wrap{max-width:1180px;margin:0 auto;padding:24px 18px 56px}.topnav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px;padding:10px 12px;border:1px solid var(--line);border-radius:18px;background:rgba(255,253,248,.88);box-shadow:0 12px 30px rgba(37,54,48,.07)}.brand{font-weight:900}.navlinks{display:flex;gap:8px;flex-wrap:wrap}.navlink{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:7px 14px;border:1px solid #dbe4df;border-radius:12px;background:#fff;color:#334155;text-decoration:none;font-size:13px;font-weight:800}.navlink.active{background:var(--teal);border-color:var(--teal);color:#fff}
     .hero,.panel{border:1px solid var(--line);border-radius:18px;background:rgba(255,253,248,.96);box-shadow:0 16px 38px rgba(37,54,48,.08)}.hero{padding:26px;margin-bottom:14px;background:linear-gradient(135deg,#10231f,#17646b 62%,#d49747);color:#fff}.hero h1{margin:0 0 8px;font-size:clamp(32px,4vw,48px);line-height:1.04;letter-spacing:0}.hero p{margin:0;color:#e8f6f3;line-height:1.5;max-width:780px}.panel{padding:16px;margin-top:14px}.controls{display:grid;grid-template-columns:minmax(0,1fr) 220px 220px 120px;gap:10px;align-items:end}.field{display:grid;gap:5px}.field label{font-size:11px;text-transform:uppercase;letter-spacing:.06em;font-weight:900;color:var(--muted)}input,select{width:100%;border:1px solid #cbd8d2;border-radius:10px;background:#fff;padding:10px 11px;color:#10231f;font:inherit}.btn{border:1px solid var(--blue);border-radius:11px;padding:10px 12px;font-weight:900;background:var(--blue);color:#fff;cursor:pointer}.status{margin-top:10px;color:var(--muted);font-size:13px;font-weight:800}
     .table-wrap{overflow:auto;border:1px solid var(--line);border-radius:14px;background:#fff}.rows{min-width:900px}.row{display:grid;grid-template-columns:minmax(220px,1fr) minmax(180px,.8fr) minmax(170px,.75fr) minmax(220px,1fr);gap:12px;align-items:center;border-bottom:1px solid #e4ebe7;padding:11px 12px}.row:last-child{border-bottom:0}.row.header{position:sticky;top:0;background:#f8f4ec;color:#37504a;font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.06em;z-index:1}.sort-head{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;border:0;background:transparent;color:inherit;padding:0;text-align:left;font:inherit;text-transform:inherit;letter-spacing:inherit;cursor:pointer}.sort-head:hover,.sort-head.active{color:#17646b}.sort-arrow{min-width:12px;text-align:right;color:#17646b}.row:not(.header):hover{background:#f8fbf7}.vertical{font-weight:900;color:#10231f}.entity{font-weight:800;color:#243a35}.entity-link{color:#10231f;text-decoration:none;border-bottom:1px solid rgba(23,100,107,.35)}.entity-link:hover{color:#17646b;border-bottom-color:#17646b}.group{font-weight:900;color:#17646b}.region{font-weight:800;color:#405852}.empty{padding:14px;color:#62726f;font-weight:800}
-    @media(max-width:900px){.controls{grid-template-columns:1fr 1fr}.btn{min-height:42px}}
+    .map-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.map-card{border:1px solid #d9e1d8;border-radius:14px;background:linear-gradient(145deg,#fffdf8,#f5fbf7);padding:13px;box-shadow:0 10px 24px rgba(37,54,48,.06)}.map-card h3{margin:0;color:#10231f;font-size:15px;line-height:1.25}.map-meta{display:flex;flex-wrap:wrap;gap:6px;margin:9px 0}.map-pill{display:inline-flex;padding:4px 7px;border-radius:999px;background:#e8f1e8;color:#14532d;font-size:10px;font-weight:900}.map-score{height:9px;border-radius:999px;background:#e3ebe7;overflow:hidden;margin:8px 0}.map-score span{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#16835d,#1f6feb)}.map-list{margin:9px 0 0;padding:0;list-style:none;display:grid;gap:6px}.map-list li{font-size:12px;color:#405852;line-height:1.35}.map-list strong{color:#10231f}.map-foot{margin-top:9px;color:#62726f;font-size:11px;font-weight:800;line-height:1.35}
+    @media(max-width:900px){.controls{grid-template-columns:1fr 1fr}.btn{min-height:42px}.map-grid{grid-template-columns:1fr 1fr}}
     @media(max-width:760px){.wrap{padding:16px 12px 38px}.controls{grid-template-columns:1fr}.row{grid-template-columns:1fr;gap:4px;min-width:0}.rows{min-width:0}.row.header{gap:8px}.vertical:before{content:"Vertical: ";color:#62726f}.entity:before{content:"Entity: ";color:#62726f}.group:before{content:"Group: ";color:#62726f}.region:before{content:"Region: ";color:#62726f}}
+    @media(max-width:640px){.map-grid{grid-template-columns:1fr}}
   </style>
   <style>
     .navlinks{align-items:center}.navgroup{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;padding:5px;border:1px solid color-mix(in srgb,currentColor 18%,transparent);border-radius:16px;background:rgba(255,255,255,.08)}.navgroup-label{padding:0 4px;color:inherit;opacity:.72;font-size:10px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}@media(max-width:760px){.navgroup{width:100%;align-items:flex-start}.navgroup-label{width:100%;padding:2px 4px}}
@@ -55,6 +57,12 @@
     </section>
 
     <section class="panel">
+      <h2>Market Map</h2>
+      <p style="margin:0 0 10px;color:#62726f;line-height:1.45">Strategic view by vertical, operating group, geography, product type, and estimated opportunity.</p>
+      <div class="map-grid" id="marketMap"><div class="empty">Loading market map...</div></div>
+    </section>
+
+    <section class="panel">
       <div class="table-wrap">
         <div class="rows" id="rows">
           <div class="row header"><button class="sort-head active" type="button" data-sort="entityName">Entity name <span class="sort-arrow">↑</span></button><button class="sort-head" type="button" data-sort="group">Group <span class="sort-arrow"></span></button><button class="sort-head" type="button" data-sort="region">Region <span class="sort-arrow"></span></button><button class="sort-head" type="button" data-sort="vertical">Vertical name <span class="sort-arrow"></span></button></div>
@@ -93,6 +101,44 @@ function filteredRows(){
       return (sortState.direction === 'asc' ? 1 : -1) * (primary || fallback);
     });
 }
+function classifyProductType(vertical){
+  const value = norm(vertical);
+  if(/health|clinical|care|hospital|patient|medical/.test(value)) return 'Healthcare platform';
+  if(/utility|energy|water|meter|municipal/.test(value)) return 'Utility / public-sector system';
+  if(/transport|transit|fleet|mobility|route/.test(value)) return 'Transportation operations';
+  if(/finance|bank|payment|account|advisor|insurance/.test(value)) return 'Financial workflow';
+  if(/hotel|hospitality|club|leisure|restaurant|pos/.test(value)) return 'Hospitality / venue software';
+  if(/education|student|school|campus/.test(value)) return 'Education data system';
+  if(/media|telecom|broadband|network|video/.test(value)) return 'Communications platform';
+  return 'Vertical-market software';
+}
+function renderMarketMap(){
+  const visible = filteredRows();
+  const byVertical = new Map();
+  visible.forEach(row => {
+    const key = row.vertical || 'Unlisted vertical';
+    if(!byVertical.has(key)) byVertical.set(key, []);
+    byVertical.get(key).push(row);
+  });
+  const cards = [...byVertical.entries()].map(([vertical, items]) => {
+    const groups = [...new Set(items.map(row => row.group).filter(Boolean))];
+    const regions = [...new Set(items.map(row => row.region).filter(Boolean))];
+    const productType = classifyProductType(vertical);
+    const opportunity = Math.min(100, Math.round(35 + items.length * 8 + groups.length * 9 + regions.length * 5));
+    return { vertical, items, groups, regions, productType, opportunity };
+  }).sort((a,b) => b.opportunity - a.opportunity || b.items.length - a.items.length).slice(0, 12);
+  document.getElementById('marketMap').innerHTML = cards.length ? cards.map(card => `<article class="map-card">
+    <h3>${esc(card.vertical)}</h3>
+    <div class="map-meta"><span class="map-pill">${esc(card.items.length)} companies</span><span class="map-pill">${esc(card.groups.length)} groups</span><span class="map-pill">${esc(card.regions.length)} geographies</span></div>
+    <div class="map-score" title="Estimated opportunity ${esc(card.opportunity)}"><span style="width:${esc(card.opportunity)}%"></span></div>
+    <ul class="map-list">
+      <li><strong>Product type:</strong> ${esc(card.productType)}</li>
+      <li><strong>Operating groups:</strong> ${esc(card.groups.slice(0,4).join(', ') || 'Unlisted')}</li>
+      <li><strong>Geography:</strong> ${esc(card.regions.slice(0,4).join(', ') || 'Unlisted')}</li>
+    </ul>
+    <div class="map-foot">Estimated opportunity ${esc(card.opportunity)}/100 based on company count, group spread, and geography spread.</div>
+  </article>`).join('') : '<div class="empty">No market-map rows match the current filters.</div>';
+}
 function renderFilters(){
   const groups = [...new Set(rows.map(row => row.group).filter(Boolean))].sort((a,b)=>a.localeCompare(b));
   const regions = [...new Set(rows.map(row => row.region).filter(Boolean))].sort((a,b)=>a.localeCompare(b));
@@ -103,6 +149,7 @@ function renderRows(){
   const visible = filteredRows();
   document.getElementById('status').textContent = `${visible.length} row${visible.length === 1 ? '' : 's'} shown.`;
   document.getElementById('rows').innerHTML = headerHtml() + (visible.length ? visible.map(row => `<div class="row"><span class="entity"><a class="entity-link" href="/entity?name=${encodeURIComponent(row.entityName)}&group=${encodeURIComponent(row.group)}">${esc(row.entityName)}</a></span><span class="group">${esc(row.group)}</span><span class="region">${esc(row.region || 'Unlisted')}</span><span class="vertical">${esc(row.vertical)}</span></div>`).join('') : '<div class="empty">No rows match the current filters.</div>');
+  renderMarketMap();
 }
 async function load(){
   try{

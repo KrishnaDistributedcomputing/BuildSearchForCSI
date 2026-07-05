@@ -2,12 +2,15 @@
 
 ## 1. Purpose
 
-CSI Entity Researcher provides a browser-based research portal and API proxy for source-backed intelligence on Constellation Software Inc. entities, operating groups, vertical markets, acquisitions, leaders, investor evidence, and workflow handoff payloads.
+CSI Entity Researcher provides a browser-based research portal and API proxy for source-backed intelligence on Constellation Software Inc. entities, operating groups, vertical markets, acquisitions, leaders, investor evidence, relationship graphs, market maps, and workflow handoff payloads.
 
 The system is optimized for:
 
 - Entity and company discovery.
 - Evidence-backed dossier generation.
+- Bulk CSV research and asynchronous browser-side enrichment queues.
+- CRM-ready sales handoff exports.
+- Relationship graph and market-map views for directory intelligence.
 - CSI operating-group and vertical-market browsing.
 - Acquisition/news scan triage.
 - Agentic workflow launch contracts.
@@ -72,6 +75,7 @@ Required clean routes:
 | Clean route | File |
 | --- | --- |
 | `/portal` | `index.html` |
+| `/bulk` | `bulk-research.html` |
 | `/scan` | `acquisitions.html` |
 | `/markets` | `vertical_market.html` |
 | `/dashboard` | `grafana-dashboard.html` |
@@ -140,6 +144,22 @@ A dossier should include:
 - Source URLs and evidence snippets.
 - Missing-data section.
 - Usage/cache metadata.
+
+### Bulk Research
+
+Bulk research must allow a user to paste or upload CSV/newline input, queue multiple entity dossier requests against `/api/extract`, show per-row status, and export successful rows as CRM-ready CSV records. The browser worker queue should cap concurrency to avoid overwhelming the proxy.
+
+### CRM Handoff
+
+CRM handoff exports must include account description, parent chain, buying triggers, AI opportunity, outreach angle, and verified links. Exports should be available from both the single-entity dossier page and the bulk research page.
+
+### Relationship Graph
+
+The entity dossier page must expose relationship graph sections for parent/operating group, subsidiary or entity, executives, products, markets, competitors, acquisitions when available, and source documents. The graph is rendered from the returned dossier and deterministic context rather than requiring a separate graph service.
+
+### Market Map
+
+The vertical-market page must group visible companies by vertical and summarize operating groups, geography, inferred product type, and estimated opportunity. The opportunity score is a directional prioritization signal derived from row count, group spread, and geography spread.
 
 ### Agentic Workflow Envelope
 
@@ -219,5 +239,8 @@ npm start
 - `config.js` and local secrets are not committed.
 - Azure resources in `rg-csi-extractor-ca` have the standard tags.
 - Static website root and clean routes return HTTP 200 without Azure `WebContentNotFound`.
+- `/bulk` renders the bulk upload/research workflow and can export CRM-ready rows.
+- `/portal` exposes CRM export and relationship graph sections on rendered dossiers.
+- `/markets` renders a market map from vertical-market data.
 - `/costs` renders a detailed Azure service cost dashboard.
 - Documentation covers architecture, deployment, operations, API surface, tags, and cost analysis.

@@ -714,6 +714,7 @@
           <strong>Key Intelligence Output</strong>
           <div class="btns" style="margin:0">
             <button class="btn" onclick="copyDocument()">Copy</button>
+            <button class="btn" onclick="exportCurrentCrmSummary()">Export CRM</button>
             <button class="btn good" onclick="printDocument()">Print / Save PDF</button>
           </div>
         </div>
@@ -749,6 +750,7 @@ let entitySuggestionCache = [];
 let deletedEntitySuggestionKeys = new Set(JSON.parse(localStorage.getItem(ENTITY_SUGGESTION_DELETED_KEY) || '[]'));
 let activeSuggestionIndex = -1;
 let entitySuggestionTimer = null;
+let lastCrmHandoff = null;
 
 const ENTITY_SUGGESTION_SEEDS = [
   {name:'Constellation Software Inc.', entityType:'parent company', operatingGroup:'Constellation Software'},
@@ -1956,6 +1958,88 @@ function rpCard(cls, title, chipCls, chipText, arr){
   return `<article class="rp-card ${cls}${highClass}"><h3>${displayTitle(title)} <span class="chip ${chipCls}">${displayTitle(chipText)}</span></h3>${bullets(arr)}</article>`;
 }
 
+function plainText(value){
+  const div = document.createElement('div');
+  div.innerHTML = String(value || '');
+  return decodeTextEntities(div.textContent || div.innerText || '').replace(/\s+/g, ' ').trim();
+}
+
+function buildCrmHandoff(displayEntity, d, context){
+  const unit = context.unit || {};
+  const ai = context.ai || {};
+  const aiReady = context.aiReady || {};
+  const ind = context.ind || {};
+  const products = context.products || [];
+  const sources = context.sources || [];
+  const market = asArray(d.market)[0] || ind.sector || 'Vertical-market software';
+  const product = products[0]?.name || asArray(d.software)[0] || 'Core platform';
+  return {
+    account: displayEntity,
+    accountDescription: plainText(d.tagline || d.summary || d.description || `${displayEntity} account research dossier.`),
+    parentChain: plainText(unit.parent || unit.name || 'Validate ownership'),
+    operatingGroup: plainText(unit.name || 'Validate operating group'),
+    market: plainText(market),
+    buyingTriggers: plainText(asArray(d.buyingSignals).filter(Boolean).join('; ') || asArray(d.recentSignals).map(x => x.signal || x).filter(Boolean).slice(0, 3).join('; ') || 'Validate current buying trigger.'),
+    aiOpportunity: plainText(ai.summary || aiReady.note || asArray(ai.opportunities)[0] || 'Assess AI readiness, workflow automation, data quality, and modernization opportunity.'),
+    outreachAngle: plainText(`Lead with ${product} modernization in ${market}; validate ownership under ${unit.name || unit.parent || 'the CSI operating group'} and attach source-backed caveats.`),
+    verifiedLinks: sources.map(s => safeUrl(s.url)).filter(Boolean).slice(0, 8)
+  };
+}
+
+function downloadTextFile(name, type, text){
+  const blob = new Blob([text], { type });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = name;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function exportCurrentCrmSummary(){
+  if(!lastCrmHandoff){ alert('Run or load entity research before exporting a CRM summary.'); return; }
+  const headers = ['account','parentChain','operatingGroup','market','accountDescription','buyingTriggers','aiOpportunity','outreachAngle','verifiedLinks'];
+  const row = headers.map(key => key === 'verifiedLinks' ? lastCrmHandoff[key].join(' ') : lastCrmHandoff[key]);
+  const csv = [headers, row].map(items => items.map(value => `"${String(value ?? '').replace(/"/g, '""')}"`).join(',')).join('\n');
+  downloadTextFile(`${lastCrmHandoff.account.replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '').toLowerCase() || 'entity'}-crm-handoff.csv`, 'text/csv', csv);
+}
+
+function relationshipGraphHtml(displayEntity, d, context){
+  const unit = context.unit || {};
+  const ind = context.ind || {};
+  const products = context.products || [];
+  const sources = context.sources || [];
+  const leadership = context.leadership || [];
+  const competitors = context.competitors || [];
+  const signals = asArray(d.recentSignals).filter(Boolean);
+  const nodes = [
+    ['Parent company', unit.parent || 'Constellation Software / validate'],
+    ['Operating group', unit.name || 'Validate operating group'],
+    ['Subsidiary', displayEntity],
+    ['Executives', leadership.slice(0, 3).map(p => p.name || p.role).filter(Boolean).join(', ') || 'People graph pending'],
+    ['Products', products.slice(0, 3).map(p => p.name).filter(Boolean).join(', ') || asArray(d.software).slice(0, 3).join(', ') || 'Product validation pending'],
+    ['Markets', asArray(d.market).slice(0, 2).join(', ') || ind.sector || 'Market validation pending'],
+    ['Competitors', competitors.slice(0, 3).map(c => c.name || c.note).filter(Boolean).join(', ') || 'Competitive set pending'],
+    ['Acquisitions', signals.slice(0, 2).map(s => s.signal || s).filter(Boolean).join('; ') || 'No acquisition signal returned'],
+    ['Source docs', sources.slice(0, 3).map(s => s.title || urlDomain(s.url)).filter(Boolean).join(', ') || 'Source review pending']
+  ];
+  return `<section class="rp-section company" data-section="KI-04B · Relationship Graph" data-section-id="KI-04B">
+    <div class="live-graph" style="margin:0">
+      <div class="graph-head"><div><strong>Full entity relationship graph</strong><span>Parent · group · subsidiary · people · products · market · evidence</span></div><span class="graph-count">${esc(nodes.length)} nodes</span></div>
+      <div class="graph-lane">
+        ${nodes.map((node, index) => `<div class="graph-node ${index < 3 ? 'done' : index === 3 ? 'active' : ''}"><div class="graph-dot"></div><b>${esc(node[0])}</b><small>${esc(node[1])}</small></div>`).join('')}
+        <span class="packet" aria-hidden="true"></span>
+      </div>
+      <div class="graph-metrics">
+        <div class="graph-metric"><span>Executives</span><b>${esc(leadership.length || 0)}</b></div>
+        <div class="graph-metric"><span>Products</span><b>${esc(products.length || asArray(d.software).length || 0)}</b></div>
+        <div class="graph-metric"><span>Competitors</span><b>${esc(competitors.length || 0)}</b></div>
+        <div class="graph-metric"><span>Sources</span><b>${esc(sources.length || 0)}</b></div>
+      </div>
+    </div>
+  </section>`;
+}
+
 function renderAIDocument(entity, platform, tone, d){
   const displayEntity = displayEntityName(entity, d);
   const profileSummary = firstCleanParagraph(d.tagline || d.summary || d.description || '');
@@ -2267,6 +2351,7 @@ function renderAIDocument(entity, platform, tone, d){
   const marketingPlaysHtml = marketingPlays.length ? `<article class="rp-crm-card"><h3>Marketing growth plays</h3><ul>${marketingPlays.map(x => `<li><strong>${formatted(x.campaign || 'Campaign')}</strong>${x.audience ? `<span class="small">Audience: ${formatted(x.audience)}</span>` : ''}${x.message ? `<span class="small">Message: ${formatted(x.message)}</span>` : ''}${x.channel ? `<span class="small">Channel: ${formatted(x.channel)}</span>` : ''}</li>`).join('')}</ul></article>` : '';
   const strategySourceHtml = strategySources.length ? `<article class="rp-crm-card"><h3>Strategy evidence URLs</h3><div class="rp-cloud-links">${strategySources.map(url => sourceLink(url, urlDomain(url) || 'Strategy source')).join('')}</div></article>` : '';
   const growthStrategyHtml = hasGrowthStrategy ? `${strategy.growthThesis ? `<article class="rp-crm-card"><h3>AI-built growth thesis</h3><p>${linkify(strategy.growthThesis)}</p></article>` : ''}${targetSegmentsHtml}${salesPlaysHtml}${marketingPlaysHtml}${industryPointRows.length ? rpCard('market','Industry points for outreach','assessment','Industry', industryPointRows).replace(/rp-card/g, 'rp-crm-card') : ''}${marketplaceTrendRows.length ? rpCard('technical','Latest marketplace trends','assessment','Trend', marketplaceTrendRows).replace(/rp-card/g, 'rp-crm-card') : ''}${partnerAngleRows.length ? rpCard('software','Partner and marketplace angles','assessment','Partner', partnerAngleRows).replace(/rp-card/g, 'rp-crm-card') : ''}${strategySourceHtml}` : '';
+  lastCrmHandoff = buildCrmHandoff(displayEntity, d, {unit, ai, aiReady, ind, products, sources});
 
   document.getElementById('businessDoc').innerHTML = `
     <div class="print-only"><strong>CSI Entity Technical Business Document</strong></div>
@@ -2306,6 +2391,8 @@ function renderAIDocument(entity, platform, tone, d){
     <section class="rp-section signals" data-section="KI-04 · Key Decision Signals" data-section-id="KI-04">
     ${keyElementsHtml}
     </section>
+
+    ${relationshipGraphHtml(displayEntity, d, {unit, ind, products, sources, leadership, competitors})}
 
     <section class="rp-section tabs-box" data-section="KI-05 · Output Sections Plane" data-section-id="KI-05">
     <div class="rp-tabs">
