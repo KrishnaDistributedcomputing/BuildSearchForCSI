@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GitHub Change Report</title>
+  <script defer src="./assets/static-routes.js"></script>
+  <style>
+    :root{--ink:#10231f;--muted:#53645f;--line:#d9e1d8;--paper:#fffdf8;--blue:#1f6feb;--green:#16835d;--teal:#17646b;--gold:#d49747;--red:#b42318;--shadow:0 14px 34px rgba(37,54,48,.08)}
+    *{box-sizing:border-box}body{margin:0;font-family:Bahnschrift,"Aptos Display","Segoe UI",Arial,sans-serif;background:linear-gradient(135deg,#f7f4ec,#edf5f2 54%,#f8fbff);color:var(--ink)}
+    .wrap{max-width:1240px;margin:0 auto;padding:18px 18px 56px}.topnav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;padding:8px 10px;border:1px solid rgba(15,23,42,.08);border-radius:14px;background:rgba(255,255,255,.94);box-shadow:var(--shadow)}.brand{font-weight:950;text-decoration:none;color:var(--ink)}.navlinks{display:flex;gap:6px;flex-wrap:wrap}.navlink{display:inline-flex;align-items:center;justify-content:center;min-height:32px;padding:6px 10px;border:1px solid rgba(15,23,42,.08);border-radius:10px;background:#fff;color:#253247;text-decoration:none;font-size:12px;font-weight:850}.navlink.active{background:linear-gradient(135deg,var(--teal),#10231f);color:#fff;border-color:transparent}
+    .hero{position:relative;overflow:hidden;border:1px solid rgba(15,23,42,.08);border-radius:18px;background:linear-gradient(135deg,#10231f 0%,#17646b 64%,#d49747 100%);color:#fff;box-shadow:0 22px 54px rgba(37,54,48,.14);padding:28px}.eyebrow{margin:0 0 8px;color:#c8f5ec;font-size:11px;font-weight:950;letter-spacing:.08em;text-transform:uppercase}.hero h1{margin:0;font-size:clamp(30px,4vw,50px);line-height:1.05}.hero p{max-width:940px;margin:12px 0 0;color:#e8f6f3;line-height:1.55}.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:8px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.32);background:rgba(255,255,255,.12);color:#fff;text-decoration:none;font-weight:850}.btn.light{background:#fff;color:#173f45;border-color:#fff}
+    .summary-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0}.metric{border:1px solid var(--line);border-radius:16px;background:rgba(255,253,248,.94);padding:16px;box-shadow:var(--shadow)}.metric span{display:block;color:var(--muted);font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:.05em}.metric strong{display:block;margin-top:6px;font-size:24px}.content-grid{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:16px;align-items:start}.stack{display:grid;gap:16px}.panel{border:1px solid var(--line);border-radius:16px;background:rgba(255,253,248,.94);padding:18px;box-shadow:var(--shadow)}.panel h2{margin:0 0 10px;font-size:22px}.panel p{color:#314842;line-height:1.55}.fix-list{display:grid;gap:12px}.fix-card{border:1px solid #d9e1d8;border-radius:14px;background:#fff;padding:14px}.fix-head{display:flex;justify-content:space-between;gap:10px;align-items:start}.fix-head h3{margin:0;font-size:17px}.badge{display:inline-flex;align-items:center;min-height:24px;padding:3px 8px;border-radius:999px;font-size:11px;font-weight:950;text-transform:uppercase}.critical{background:#fff1f0;color:#9f1f17}.high{background:#fff7ed;color:#9a4b0f}.low{background:#eef7f4;color:#17646b}.fixed{background:#ecfdf5;color:#14532d}.fix-card ul,.panel ul{margin:10px 0 0;padding-left:20px;color:#314842;line-height:1.55}.flow{display:grid;gap:10px}.flow-step{display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start}.flow-step span{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:#e8f1e8;color:#17646b;font-weight:950}.flow-step h3{margin:2px 0 4px;font-size:15px}.flow-step p{margin:0;color:#53645f;font-size:13px}.file-list{display:grid;gap:10px}.file{border:1px solid #d9e1d8;border-radius:12px;background:#fff;padding:12px}.file code{display:block;margin-bottom:6px;color:#1d4ed8;font-weight:900;white-space:normal}.validation{display:grid;gap:10px}.check{display:flex;gap:10px;align-items:flex-start;border:1px solid #c7ded5;border-radius:12px;background:#f3fbf7;padding:11px;color:#294740}.check strong{color:#14532d}.timeline{border-left:3px solid #c7ded5;padding-left:14px;display:grid;gap:12px}.event h3{margin:0;font-size:15px}.event p{margin:4px 0 0;color:#53645f;font-size:13px}.note{border:1px solid #d8c394;border-radius:14px;background:#fff9ed;color:#4f3511;padding:14px;line-height:1.55}.links{display:grid;gap:8px}.links a{color:#1d4ed8;font-weight:900;text-decoration:none}.mono{font-family:Consolas,"Cascadia Mono",monospace}.status-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}@media(max-width:960px){.summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.content-grid{grid-template-columns:1fr}}@media(max-width:620px){.wrap{padding:12px 10px 38px}.summary-grid{grid-template-columns:1fr}.hero{padding:20px}.fix-head{display:block}.badge{margin-top:8px}.topnav{display:block}.navlinks{margin-top:8px}.navlink{flex:1 1 auto}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="topnav" aria-label="Primary">
+      <a class="brand" href="/portal">Entity Researcher</a>
+      <span class="navlinks">
+        <a class="navlink" href="/portal">User Portal</a>
+        <a class="navlink" href="/admin">Admin</a>
+        <a class="navlink" href="/help">Help</a>
+        <a class="navlink active" href="/changes" aria-current="page">GitHub Changes</a>
+      </span>
+    </nav>
+
+    <header class="hero">
+      <p class="eyebrow">GitHub audit and remediation report</p>
+      <h1>Changes completed for review findings</h1>
+      <p>This page summarizes the GitHub work completed so far: confirmed issues, detailed ticket updates, the remediation PR, files changed, validation evidence, and deployment impact for the static site and proxy app.</p>
+      <div class="hero-actions">
+        <a class="btn light" href="https://github.com/KrishnaDistributedcomputing/BuildSearchForCSI/pull/10" target="_blank" rel="noopener noreferrer">Open PR #10</a>
+        <a class="btn" href="https://github.com/KrishnaDistributedcomputing/BuildSearchForCSI/issues" target="_blank" rel="noopener noreferrer">Open issues</a>
+      </div>
+    </header>
+
+    <section class="summary-grid" aria-label="Change summary metrics">
+      <article class="metric"><span>Issues confirmed</span><strong>5</strong></article>
+      <article class="metric"><span>PR opened</span><strong>#10</strong></article>
+      <article class="metric"><span>Files changed</span><strong>4</strong></article>
+      <article class="metric"><span>Validation checks</span><strong>3</strong></article>
+    </section>
+
+    <main class="content-grid" id="main-content">
+      <div class="stack">
+        <section class="panel">
+          <h2>Executive Summary</h2>
+          <p>The review found one critical issue, three high issues, and one low issue. Each was confirmed against the code, documented in GitHub with audit findings and traces, fixed on branch <span class="mono">fix/review-findings-hardening</span>, and opened as PR <span class="mono">#10</span> against <span class="mono">master</span>.</p>
+          <div class="status-row">
+            <span class="badge critical">1 critical</span>
+            <span class="badge high">3 high</span>
+            <span class="badge low">1 low</span>
+            <span class="badge fixed">PR open</span>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2>Issue Fixes</h2>
+          <div class="fix-list">
+            <article class="fix-card">
+              <div class="fix-head"><h3>#1 Protect entity registry delete endpoint</h3><span class="badge critical">critical</span></div>
+              <p><strong>What was fixed:</strong> The destructive registry delete route can no longer mutate data without admin authorization.</p>
+              <ul>
+                <li><span class="mono">POST /api/entity-registry/delete</span> now checks <span class="mono">adminAuthorized(req, body)</span> before writing tombstones or lessons.</li>
+                <li>Unauthorized requests return <span class="mono">401</span> and stop before mutation.</li>
+                <li>The portal purge workflow now sends <span class="mono">x-admin-token</span> and clears cached credentials on <span class="mono">401</span>.</li>
+              </ul>
+            </article>
+
+            <article class="fix-card">
+              <div class="fix-head"><h3>#2 Make Azure endpoints redeployable</h3><span class="badge high">high</span></div>
+              <p><strong>What was fixed:</strong> Static deployment no longer requires hand-editing every HTML page when moving to a new Storage account or proxy host.</p>
+              <ul>
+                <li><span class="mono">deploy-static-ca.ps1</span> now accepts <span class="mono">-ProxyOrigin</span> and <span class="mono">-StaticWebsiteOrigin</span>.</li>
+                <li>The script stages a temporary static copy and rewrites canonical endpoint strings only in uploaded artifacts.</li>
+                <li><span class="mono">repair-static-ca.ps1</span> passes the same endpoint settings through during repair redeploys.</li>
+              </ul>
+            </article>
+
+            <article class="fix-card">
+              <div class="fix-head"><h3>#3 Move mutable state out of app package</h3><span class="badge high">high</span></div>
+              <p><strong>What was fixed:</strong> Hosted runtime writes no longer default to source/package data files.</p>
+              <ul>
+                <li>Added <span class="mono">CSI_MUTABLE_DATA_DIR</span> support.</li>
+                <li>Default hosted mutable path is <span class="mono">$HOME/data/csi-entity-researcher</span>.</li>
+                <li>Explicit file overrides for deleted registry, feedback, and lessons still work.</li>
+              </ul>
+            </article>
+
+            <article class="fix-card">
+              <div class="fix-head"><h3>#4 Fix proxy/static route drift</h3><span class="badge high">high</span></div>
+              <p><strong>What was fixed:</strong> Proxy-hosted and Azure Storage-hosted clean routes now cover the same current site routes.</p>
+              <ul>
+                <li>Added proxy routes for <span class="mono">/bulk</span> and <span class="mono">/costs</span>.</li>
+                <li>Deploy and repair scripts now derive route checks from a complete ordered alias map.</li>
+                <li>Health checks include alias blobs, slash routes, and target HTML files.</li>
+              </ul>
+            </article>
+
+            <article class="fix-card">
+              <div class="fix-head"><h3>#5 Add documented health endpoint</h3><span class="badge low">low</span></div>
+              <p><strong>What was fixed:</strong> Operations can use either health path.</p>
+              <ul>
+                <li><span class="mono">/healthz</span> now returns the same health response as <span class="mono">/health</span>.</li>
+                <li><span class="mono">/health</span> remains backward compatible.</li>
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2>Workflow Completed</h2>
+          <div class="flow">
+            <div class="flow-step"><span>1</span><div><h3>Confirmed the issues</h3><p>Reviewed the code paths for delete authorization, endpoint configuration, mutable data writes, route mapping, and health endpoints.</p></div></div>
+            <div class="flow-step"><span>2</span><div><h3>Updated GitHub tickets</h3><p>Added audit comments to issues #1 through #5 with findings, context, traces, plan, and validation status.</p></div></div>
+            <div class="flow-step"><span>3</span><div><h3>Applied fixes</h3><p>Committed the remediation changes on <span class="mono">fix/review-findings-hardening</span>.</p></div></div>
+            <div class="flow-step"><span>4</span><div><h3>Opened PR</h3><p>Opened PR #10 and expanded the body with what changed, how each issue was fixed, files changed, and validation evidence.</p></div></div>
+            <div class="flow-step"><span>5</span><div><h3>Added resolution comments</h3><p>Each issue now has a resolution update linking to PR #10 and explaining the exact fix.</p></div></div>
+          </div>
+        </section>
+      </div>
+
+      <aside class="stack" aria-label="Supporting details">
+        <section class="panel">
+          <h2>Files Changed</h2>
+          <div class="file-list">
+            <div class="file"><code>proxy-app/server.js</code><p>Delete auth, mutable data directory, health alias, and proxy route parity.</p></div>
+            <div class="file"><code>deploy/index.html</code><p>Admin token prompt/header for portal purge workflow.</p></div>
+            <div class="file"><code>deploy-static-ca.ps1</code><p>Target endpoint parameters, staged upload rewriting, and full route verification.</p></div>
+            <div class="file"><code>repair-static-ca.ps1</code><p>Endpoint pass-through and complete alias/route repair checks.</p></div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2>Validation</h2>
+          <div class="validation">
+            <div class="check"><strong>OK</strong><span><span class="mono">node --check proxy-app/server.js</span></span></div>
+            <div class="check"><strong>OK</strong><span>PowerShell parser check for deploy and repair scripts.</span></div>
+            <div class="check"><strong>OK</strong><span>Local proxy probe: <span class="mono">health=200 healthz=200 bulk=200 costs=200 deleteWithoutToken=401</span>.</span></div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2>GitHub Links</h2>
+          <div class="links">
+            <a href="https://github.com/KrishnaDistributedcomputing/BuildSearchForCSI/pull/10" target="_blank" rel="noopener noreferrer">Pull request #10</a>
+            <a href="https://github.com/KrishnaDistributedcomputing/BuildSearchForCSI/issues/1" target="_blank" rel="noopener noreferrer">Issue #1 critical auth fix</a>
+            <a href="https://github.com/KrishnaDistributedcomputing/BuildSearchForCSI/issues/2" target="_blank" rel="noopener noreferrer">Issue #2 endpoint redeployability</a>
+            <a href="https://github.com/KrishnaDistributedcomputing/BuildSearchForCSI/issues/3" target="_blank" rel="noopener noreferrer">Issue #3 mutable state</a>
+            <a href="https://github.com/KrishnaDistributedcomputing/BuildSearchForCSI/issues/4" target="_blank" rel="noopener noreferrer">Issue #4 route drift</a>
+            <a href="https://github.com/KrishnaDistributedcomputing/BuildSearchForCSI/issues/5" target="_blank" rel="noopener noreferrer">Issue #5 health endpoint</a>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2>Timeline</h2>
+          <div class="timeline">
+            <div class="event"><h3>Audit</h3><p>Issues #1-#5 confirmed and enriched.</p></div>
+            <div class="event"><h3>Implementation</h3><p>Fix branch created and four files changed.</p></div>
+            <div class="event"><h3>Verification</h3><p>Syntax checks and local proxy probes passed.</p></div>
+            <div class="event"><h3>PR</h3><p>PR #10 opened against master.</p></div>
+          </div>
+        </section>
+
+        <section class="note">
+          <strong>Deployment note:</strong> When deploying to a new target, pass the target proxy origin to <span class="mono">deploy-static-ca.ps1 -ProxyOrigin</span>. If the static website origin differs from the storage endpoint, pass <span class="mono">-StaticWebsiteOrigin</span> too.
+        </section>
+      </aside>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,6 +1,8 @@
 param(
   [string]$StorageAccount = 'csiwebca18145',
   [string]$Source = 'deploy',
+  [string]$ProxyOrigin = 'https://csi-proxy-ca-18145.azurewebsites.net',
+  [string]$StaticWebsiteOrigin = '',
   [switch]$SkipHealthCheck
 )
 
@@ -53,6 +55,38 @@ function Enable-StaticWebsitePublicAccess {
 
 $account = Enable-StaticWebsitePublicAccess -StorageAccountName $StorageAccount
 
+function New-StagedStaticSource {
+  param(
+    [Parameter(Mandatory = $true)]
+    [string]$SourcePath,
+
+    [Parameter(Mandatory = $true)]
+    [string]$WebEndpoint,
+
+    [Parameter(Mandatory = $true)]
+    [string]$ProxyEndpoint,
+
+    [string]$StaticEndpoint = ''
+  )
+
+  $stagedPath = Join-Path ([System.IO.Path]::GetTempPath()) "csi-static-deploy-$([guid]::NewGuid().ToString('N'))"
+  New-Item -ItemType Directory -Force -Path $stagedPath | Out-Null
+  Copy-Item -Path (Join-Path $SourcePath '*') -Destination $stagedPath -Recurse -Force
+
+  $targetStaticEndpoint = if ($StaticEndpoint) { $StaticEndpoint.TrimEnd('/') } else { $WebEndpoint.TrimEnd('/') }
+  $targetProxyEndpoint = $ProxyEndpoint.TrimEnd('/')
+  $canonicalStaticEndpoint = 'https://csiwebca18145.z9.web.core.windows.net'
+  $canonicalProxyEndpoint = 'https://csi-proxy-ca-18145.azurewebsites.net'
+
+  Get-ChildItem -Path $stagedPath -Recurse -File | Where-Object { $_.Extension -in @('.html', '.js', '.json') } | ForEach-Object {
+    $content = Get-Content -Path $_.FullName -Raw
+    $content = $content.Replace($canonicalProxyEndpoint, $targetProxyEndpoint).Replace($canonicalStaticEndpoint, $targetStaticEndpoint)
+    Set-Content -Path $_.FullName -Value $content -Encoding UTF8
+  }
+
+  return $stagedPath
+}
+
 $staticWebsite = az storage blob service-properties show `
   --account-name $StorageAccount `
   --auth-mode login `
@@ -76,6 +110,9 @@ if (-not $staticWebsite.enabled -or $staticWebsite.indexDocument -ne 'index.html
   }
 }
 
+$account = Enable-StaticWebsitePublicAccess -StorageAccountName $StorageAccount
+$uploadSource = New-StagedStaticSource -SourcePath $Source -WebEndpoint $account.primaryEndpoints.web -ProxyEndpoint $ProxyOrigin -StaticEndpoint $StaticWebsiteOrigin
+
 function Invoke-AzWithRetry {
   param(
     [Parameter(Mandatory = $true)]
@@ -94,10 +131,11 @@ function Invoke-AzWithRetry {
   throw "Azure CLI command failed after $Attempts attempts with exit code $lastExitCode."
 }
 
-$routeAliases = @{
+$routeAliases = [ordered]@{
   'admin' = 'admin.html'
   'agentic' = 'agentic-workload-api.html'
   'bulk' = 'bulk-research.html'
+  'changes' = 'github-changes.html'
   'costs' = 'cost-analysis.html'
   'dashboard' = 'grafana-dashboard.html'
   'entity' = 'entity.html'
@@ -119,12 +157,12 @@ Invoke-AzWithRetry {
     --account-name $StorageAccount `
     --auth-mode login `
     --destination '$web' `
-    --source $Source `
+    --source $uploadSource `
     --overwrite true
 }
 
 foreach ($alias in $routeAliases.Keys) {
-  $file = Join-Path $Source $routeAliases[$alias]
+  $file = Join-Path $uploadSource $routeAliases[$alias]
   if (-not (Test-Path $file)) {
     throw "Route alias target not found: $file"
   }
@@ -190,29 +228,15 @@ function Test-StaticWebsiteHealth {
     throw "Storage account $StorageAccountName does not expose a static website endpoint."
   }
 
-  $paths = @(
-    '/',
-    '/index.html',
-    '/bulk',
-    '/bulk/',
-    '/portal',
-    '/portal/',
-    '/agentic',
-    '/agentic/',
-    '/costs',
-    '/costs/',
-    '/scan',
-    '/scan/',
-    '/markets',
-    '/markets/',
-    '/help',
-    '/help/',
-    '/acquisitions.html',
-    '/agentic-workload-api.html',
-    '/bulk-research.html',
-    '/cost-analysis.html',
-    '/vertical_market.html'
-  )
+  $paths = @('/', '/index.html')
+  foreach ($alias in $routeAliases.Keys) {
+    $paths += "/$alias"
+    $paths += "/$alias/"
+  }
+  foreach ($file in ($routeAliases.Values | Select-Object -Unique)) {
+    $paths += "/$file"
+  }
+
   $cacheBust = [DateTimeOffset]::UtcNow.ToUnixTimeSeconds()
   $failures = @()
 

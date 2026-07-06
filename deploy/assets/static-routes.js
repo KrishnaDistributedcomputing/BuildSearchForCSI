@@ -3,6 +3,7 @@
     '/admin': '/admin.html',
     '/agentic': '/agentic-workload-api.html',
     '/bulk': '/bulk-research.html',
+    '/changes': '/github-changes.html',
     '/costs': '/cost-analysis.html',
     '/dashboard': '/grafana-dashboard.html',
     '/entity': '/entity.html',
@@ -29,6 +30,7 @@
     '/extraction-workflow.html': '/workflow',
     '/feedback.html': '/feedback',
     '/grafana-dashboard.html': '/dashboard',
+    '/github-changes.html': '/changes',
     '/help.html': '/help',
     '/index.html': '/portal',
     '/leadership.html': '/people',
@@ -45,6 +47,7 @@
     { route: '/scan', label: 'New Acquisitions', title: 'Review CSI acquisition and vertical scan results' },
     { route: '/markets', label: 'Search CSI Company', title: 'Browse CSI entities by vertical market and operating group' },
     { route: '/feedback', label: 'Feedback', title: 'Submit a quick correction for an entity' },
+    { route: '/changes', label: 'GitHub Changes', title: 'Review GitHub issues, PR fixes, validation, and deployment changes' },
     { route: '/agentic', label: 'Agentic API', title: 'View the agentic workload data model and test samples' }
   ];
 

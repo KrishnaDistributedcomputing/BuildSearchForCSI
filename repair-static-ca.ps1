@@ -1,6 +1,8 @@
 param(
   [string]$StorageAccount = 'csiwebca18145',
   [string]$Source = 'deploy',
+  [string]$ProxyOrigin = 'https://csi-proxy-ca-18145.azurewebsites.net',
+  [string]$StaticWebsiteOrigin = '',
   [switch]$SkipDeploy
 )
 
@@ -131,23 +133,38 @@ function Test-LiveRoute {
   }
 }
 
+$routeAliases = [ordered]@{
+  'admin' = 'admin.html'
+  'agentic' = 'agentic-workload-api.html'
+  'bulk' = 'bulk-research.html'
+  'changes' = 'github-changes.html'
+  'costs' = 'cost-analysis.html'
+  'dashboard' = 'grafana-dashboard.html'
+  'entity' = 'entity.html'
+  'feedback' = 'feedback.html'
+  'flow' = 'solution.html'
+  'help' = 'help.html'
+  'lessons' = 'lessons.html'
+  'markets' = 'vertical_market.html'
+  'people' = 'leadership.html'
+  'portal' = 'index.html'
+  'research' = 'index.html'
+  'scan' = 'acquisitions.html'
+  'usage' = 'token-usage.html'
+  'workflow' = 'extraction-workflow.html'
+}
+
 Enable-StaticWebsitePublicAccess -StorageAccountName $StorageAccount | Out-Null
 Enable-StaticWebsiteHosting -StorageAccountName $StorageAccount
 
 $requiredBlobs = @(
   'index.html',
-  'bulk',
-  'bulk/index.html',
-  'portal',
-  'portal/index.html',
-  'costs',
-  'costs/index.html',
-  'agentic',
-  'agentic/index.html',
-  'scan',
-  'scan/index.html',
   'assets/static-routes.js'
 )
+foreach ($alias in $routeAliases.Keys) {
+  $requiredBlobs += $alias
+  $requiredBlobs += "$alias/index.html"
+}
 
 $missingBlobs = @($requiredBlobs | Where-Object { -not (Test-RequiredBlob -StorageAccountName $StorageAccount -Name $_) })
 if ($missingBlobs.Count -gt 0) {
@@ -156,7 +173,7 @@ if ($missingBlobs.Count -gt 0) {
   }
 
   Write-Host "Required blobs are missing; redeploying static site..."
-  & (Join-Path $PSScriptRoot 'deploy-static-ca.ps1') -StorageAccount $StorageAccount -Source $Source
+  & (Join-Path $PSScriptRoot 'deploy-static-ca.ps1') -StorageAccount $StorageAccount -Source $Source -ProxyOrigin $ProxyOrigin -StaticWebsiteOrigin $StaticWebsiteOrigin
   if ($LASTEXITCODE -ne 0) {
     throw 'Static site redeploy failed.'
   }
@@ -168,7 +185,11 @@ if (-not $webEndpoint) {
   throw "Storage account $StorageAccount does not expose a static website endpoint."
 }
 
-$paths = @('/', '/bulk', '/bulk/', '/portal', '/portal/', '/costs', '/costs/', '/agentic', '/agentic/', '/scan', '/scan/', '/markets', '/markets/', '/help')
+$paths = @('/')
+foreach ($alias in $routeAliases.Keys) {
+  $paths += "/$alias"
+  $paths += "/$alias/"
+}
 $failedRoutes = @($paths | Where-Object { -not (Test-LiveRoute -WebEndpoint $webEndpoint -Path $_) })
 if ($failedRoutes.Count -gt 0) {
   if ($SkipDeploy) {
@@ -176,7 +197,7 @@ if ($failedRoutes.Count -gt 0) {
   }
 
   Write-Host "Static routes failed health checks; redeploying static site..."
-  & (Join-Path $PSScriptRoot 'deploy-static-ca.ps1') -StorageAccount $StorageAccount -Source $Source
+  & (Join-Path $PSScriptRoot 'deploy-static-ca.ps1') -StorageAccount $StorageAccount -Source $Source -ProxyOrigin $ProxyOrigin -StaticWebsiteOrigin $StaticWebsiteOrigin
   if ($LASTEXITCODE -ne 0) {
     throw 'Static site redeploy failed.'
   }
