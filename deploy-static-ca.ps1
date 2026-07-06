@@ -135,6 +135,7 @@ $routeAliases = [ordered]@{
   'admin' = 'admin.html'
   'agentic' = 'agentic-workload-api.html'
   'bulk' = 'bulk-research.html'
+  'changes' = 'github-changes.html'
   'costs' = 'cost-analysis.html'
   'dashboard' = 'grafana-dashboard.html'
   'entity' = 'entity.html'
