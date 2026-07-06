@@ -742,6 +742,7 @@ const today = new Date().toLocaleDateString(undefined,{year:'numeric',month:'sho
 const UI_STATE_KEY = 'csiEntityProfiler.uiState.v2';
 const OUTPUT_FLOW_VERSION = 3;
 const ENTITY_SUGGESTION_DELETED_KEY = 'csiEntityProfiler.deletedSuggestions.v1';
+const ADMIN_TOKEN_KEY = 'csiEntityProfiler.adminToken.v1';
 let restoringUiState = false;
 let researchInFlight = false;
 let researchRunId = 0;
@@ -891,10 +892,16 @@ async function deleteEntitySuggestion(item, reason, lesson){
   if(!confirm(`Purge "${name}" from the User Portal registry data?\n\nThis removes it from typeahead suggestions and dataset-backed lookups.`)) return;
   const learning = lesson || prompt(`What should future data generation learn from purging "${name}"?`, `Do not include ${name} as an active CSI entity unless a current official source verifies the relationship.`);
   if(learning === null) return;
+  let adminToken = localStorage.getItem(ADMIN_TOKEN_KEY) || '';
+  if(!adminToken){
+    adminToken = prompt('Enter ADMIN_PORTAL_TOKEN to purge registry data:') || '';
+    if(!adminToken.trim()) return;
+    localStorage.setItem(ADMIN_TOKEN_KEY, adminToken.trim());
+  }
   try{
     const res = await fetch(ENTITY_DELETE_URL, {
       method:'POST',
-      headers:{'Content-Type':'application/json'},
+      headers:{'Content-Type':'application/json','x-admin-token':adminToken.trim()},
       body:JSON.stringify({
         name,
         operatingGroup,
@@ -904,6 +911,7 @@ async function deleteEntitySuggestion(item, reason, lesson){
       })
     });
     const data = await res.json().catch(() => ({}));
+    if(res.status === 401) localStorage.removeItem(ADMIN_TOKEN_KEY);
     if(!res.ok || data.error) throw new Error(data.error || `Delete failed with HTTP ${res.status}`);
     const key = suggestionDeleteKey({name, operatingGroup});
     deletedEntitySuggestionKeys.add(key);

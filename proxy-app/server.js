@@ -22,12 +22,13 @@ const OLLAMA_URL = process.env.OLLAMA_URL;                         // e.g. http:
 const OLLAMA_MODEL = process.env.OLLAMA_MODEL || 'phi4-mini:latest';
 // Static dir lets the proxy also serve the frontend for fully-local runs.
 const STATIC_DIR = path.resolve(process.env.STATIC_DIR || path.join(__dirname, '..', 'deploy'));
+const MUTABLE_DATA_DIR = path.resolve(process.env.CSI_MUTABLE_DATA_DIR || (process.env.HOME ? path.join(process.env.HOME, 'data', 'csi-entity-researcher') : path.join(__dirname, 'data')));
 const DATASET_PATH = process.env.CSI_DATASET_PATH || path.join(__dirname, 'data', 'csi_entity_registry.json');
 const SEED_DATASET_PATH = path.join(__dirname, 'data', 'csi_entity_registry_seed.json');
 const AIF_GROUNDING_PATH = process.env.CSI_AIF_GROUNDING_PATH || path.join(__dirname, 'data', 'csi_aif_2026_grounding.json');
-const DELETED_DATASET_PATH = process.env.CSI_ENTITY_REGISTRY_DELETED_PATH || path.join(__dirname, 'data', 'csi_entity_registry_deleted.json');
-const FEEDBACK_DATASET_PATH = process.env.CSI_DATA_QUALITY_FEEDBACK_PATH || path.join(__dirname, 'data', 'csi_data_quality_feedback.json');
-const LESSONS_DATASET_PATH = process.env.CSI_DATA_QUALITY_LESSONS_PATH || path.join(__dirname, 'data', 'csi_data_quality_lessons.json');
+const DELETED_DATASET_PATH = process.env.CSI_ENTITY_REGISTRY_DELETED_PATH || path.join(MUTABLE_DATA_DIR, 'csi_entity_registry_deleted.json');
+const FEEDBACK_DATASET_PATH = process.env.CSI_DATA_QUALITY_FEEDBACK_PATH || path.join(MUTABLE_DATA_DIR, 'csi_data_quality_feedback.json');
+const LESSONS_DATASET_PATH = process.env.CSI_DATA_QUALITY_LESSONS_PATH || path.join(MUTABLE_DATA_DIR, 'csi_data_quality_lessons.json');
 const CSI_REFERENCE_TABLE = process.env.CSI_REFERENCE_TABLE || 'CsiVerticalReference';
 const CSI_DOSSIER_CACHE_TABLE = process.env.CSI_DOSSIER_CACHE_TABLE || 'CsiEntityDossierCache';
 const CSI_DOSSIER_CACHE_CONTAINER = process.env.CSI_DOSSIER_CACHE_CONTAINER || 'csi-entity-dossiers';
@@ -42,6 +43,8 @@ const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css
 const STATIC_ROUTE_MAP = {
   '/admin': '/admin.html',
   '/agentic': '/agentic-workload-api.html',
+  '/bulk': '/bulk-research.html',
+  '/costs': '/cost-analysis.html',
   '/dashboard': '/grafana-dashboard.html',
   '/entity': '/entity.html',
   '/feedback': '/feedback.html',
@@ -2590,9 +2593,8 @@ function queryVerticalMarkets() {
   };
 }
 
-async function deleteEntityRegistryEntry(req) {
+async function deleteEntityRegistryEntry(body) {
   if (!ENABLE_ENTITY_REGISTRY_DELETE) return { ok: false, disabled: true, deleted: 0 };
-  const body = await readJsonBody(req);
   const requestedName = String(body.name || body.canonicalName || '').trim();
   const requestedGroup = String(body.operatingGroup || '').trim();
   if (!requestedName) throw new Error('Missing entity name.');
@@ -2751,7 +2753,7 @@ const server = http.createServer((req, res) => {
   cors(req, res);
   if (req.method === 'OPTIONS') { res.statusCode = 204; res.end(); return; }
 
-  if (req.method === 'GET' && (req.url === '/health' || req.url.startsWith('/health?'))) {
+  if (req.method === 'GET' && (req.url === '/health' || req.url.startsWith('/health?') || req.url === '/healthz' || req.url.startsWith('/healthz?'))) {
     return send(res, 200, { status: 'ok', service: 'csi-extractor-proxy', mode: 'azure-ai-agent+bing', enhancement: OLLAMA_URL ? INTEL_PANEL.map(p => p.model) : 'disabled' });
   }
 
@@ -2818,7 +2820,10 @@ const server = http.createServer((req, res) => {
   }
 
   if (req.method === 'POST' && req.url.startsWith('/api/entity-registry/delete')) {
-    deleteEntityRegistryEntry(req).then(result => send(res, result.disabled ? 403 : 200, result)).catch(e => send(res, 400, { error: e.message }));
+    readJsonBody(req).then(body => {
+      if (!adminAuthorized(req, body)) return send(res, 401, { error: 'Admin token required.' });
+      return deleteEntityRegistryEntry(body).then(result => send(res, result.disabled ? 403 : 200, result));
+    }).catch(e => send(res, 400, { error: e.message }));
     return;
   }
 
